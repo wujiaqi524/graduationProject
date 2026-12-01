@@ -1,0 +1,128 @@
+-- The CXX compiler identification is GNU 13.3.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE  
+-- Found Protobuf: /home/zx/.local/share/graduationProject/sysroot/usr/lib/x86_64-linux-gnu/libprotobuf.so (found version "3.21.12") 
+-- Found ZLIB: /usr/lib/x86_64-linux-gnu/libz.so (found version "1.3")  
+-- Found OpenSSL: /home/zx/.local/share/graduationProject/sysroot/usr/lib/x86_64-linux-gnu/libcrypto.a (found version "3.0.13")  
+-- Found c-ares: /home/zx/.local/share/graduationProject/sysroot/usr/lib/x86_64-linux-gnu/cmake/c-ares/c-ares-config.cmake (found version "1.27.0") 
+-- Found re2: /home/zx/.local/share/graduationProject/sysroot/usr/include  
+-- Performing Test HAVE_STDATOMIC
+-- Performing Test HAVE_STDATOMIC - Success
+-- Found WrapAtomic: TRUE  
+-- Found OpenGL: /usr/lib/x86_64-linux-gnu/libOpenGL.so   
+-- Found WrapOpenGL: TRUE  
+-- Found XKB: /usr/lib/x86_64-linux-gnu/libxkbcommon.so (found suitable version "1.6.0", minimum required is "0.5.0") 
+-- Found WrapVulkanHeaders: /usr/include  
+-- Found Python3: /usr/bin/python3 (found version "3.12.3") found components: Interpreter 
+-- Configuring done (12.9s)
+-- Generating done (0.2s)
+-- Build files have been written to: /tmp/graduation-s15-clean 中文/build
+[1/79] Generating generated/palletizing/v1/robot.pb.cc, generated/palletizing/v1/robot.pb.h, generated/palletizing/v1/robot.grpc.pb.cc, generated/palletizing/v1/robot.grpc.pb.h
+[2/79] Generating generated/palletizing/v1/types.pb.cc, generated/palletizing/v1/types.pb.h, generated/palletizing/v1/types.grpc.pb.cc, generated/palletizing/v1/types.grpc.pb.h
+[3/79] Generating generated/palletizing/v1/management.pb.cc, generated/palletizing/v1/management.pb.h, generated/palletizing/v1/management.grpc.pb.cc, generated/palletizing/v1/management.grpc.pb.h
+[4/79] Automatic MOC for target palletizing_common
+[5/79] Building CXX object proto/CMakeFiles/palletizing_proto.dir/generated/palletizing/v1/types.grpc.pb.cc.o
+[6/79] Building CXX object proto/CMakeFiles/palletizing_proto.dir/generated/palletizing/v1/types.pb.cc.o
+[7/79] Building CXX object proto/CMakeFiles/palletizing_proto.dir/generated/palletizing/v1/robot.pb.cc.o
+[8/79] Building CXX object proto/CMakeFiles/palletizing_proto.dir/generated/palletizing/v1/robot.grpc.pb.cc.o
+[9/79] Building CXX object proto/CMakeFiles/palletizing_proto.dir/generated/palletizing/v1/management.pb.cc.o
+[10/79] Automatic RCC for ../../migrations/migrations.qrc
+[11/79] Building CXX object src/common/CMakeFiles/palletizing_common.dir/palletizing_common_autogen/mocs_compilation.cpp.o
+[12/79] Building CXX object src/common/CMakeFiles/palletizing_common.dir/sqlite_store.cpp.o
+[13/79] Building CXX object src/common/CMakeFiles/palletizing_common.dir/database.cpp.o
+[14/79] Building CXX object proto/CMakeFiles/palletizing_proto.dir/generated/palletizing/v1/management.grpc.pb.cc.o
+[15/79] Linking CXX static library proto/libpalletizing_proto.a
+[16/79] Building CXX object src/common/CMakeFiles/palletizing_common.dir/palletizing_common_autogen/M6ZXBVXEHM/qrc_migrations.cpp.o
+[17/79] Building CXX object src/domain/CMakeFiles/palletizing_domain.dir/models.cpp.o
+[18/79] Building CXX object src/domain/CMakeFiles/palletizing_domain.dir/rpc_policy.cpp.o
+[19/79] Linking CXX static library src/domain/libpalletizing_domain.a
+[20/79] Building CXX object src/common/CMakeFiles/palletizing_common.dir/migrations.cpp.o
+[21/79] Linking CXX static library src/common/libpalletizing_common.a
+[22/79] Automatic MOC for target palletizing_simulator
+[23/79] Building CXX object src/simulator/CMakeFiles/palletizing_simulator.dir/palletizing_simulator_autogen/mocs_compilation.cpp.o
+[24/79] Building CXX object src/simulator/CMakeFiles/palletizing_simulator.dir/robot_registry.cpp.o
+[25/79] Linking CXX static library src/simulator/libpalletizing_simulator.a
+[26/79] Automatic MOC for target palletizing_service
+[27/79] Building CXX object src/server/CMakeFiles/palletizing_service.dir/palletizing_service_autogen/mocs_compilation.cpp.o
+[28/79] Building CXX object src/protocol/CMakeFiles/palletizing_protocol_rules.dir/command_fingerprint.cpp.o
+[29/79] Linking CXX static library src/protocol/libpalletizing_protocol_rules.a
+[30/79] Automatic MOC for target palletizing_client_ui
+[31/79] Building CXX object src/server/CMakeFiles/palletizing_service.dir/robot_service.cpp.o
+[32/79] Linking CXX static library src/server/libpalletizing_service.a
+[33/79] Automatic MOC for target palletizing_server
+[34/79] Building CXX object src/server/CMakeFiles/palletizing_server.dir/palletizing_server_autogen/mocs_compilation.cpp.o
+[35/79] Building CXX object src/client/CMakeFiles/palletizing_client_ui.dir/palletizing_client_ui_autogen/mocs_compilation.cpp.o
+[36/79] Building CXX object src/server/CMakeFiles/palletizing_server.dir/main.cpp.o
+[37/79] Linking CXX executable bin/palletizing_server
+[38/79] Automatic MOC for target capabilities_probe
+[39/79] Building CXX object tools/scenario_runner/CMakeFiles/capabilities_probe.dir/capabilities_probe_autogen/mocs_compilation.cpp.o
+[40/79] Building CXX object src/client/CMakeFiles/palletizing_client_ui.dir/monitor_window.cpp.o
+[41/79] Linking CXX static library src/client/libpalletizing_client_ui.a
+[42/79] Automatic MOC for target palletizing_client
+[43/79] Building CXX object src/client/CMakeFiles/palletizing_client.dir/palletizing_client_autogen/mocs_compilation.cpp.o
+[44/79] Building CXX object tools/scenario_runner/CMakeFiles/capabilities_probe.dir/capabilities_probe.cpp.o
+[45/79] Linking CXX executable bin/capabilities_probe
+[46/79] Automatic MOC for target sqlite_probe
+[47/79] Building CXX object tests/CMakeFiles/sqlite_probe.dir/sqlite_probe_autogen/mocs_compilation.cpp.o
+[48/79] Building CXX object tests/CMakeFiles/sqlite_probe.dir/unit/sqlite_probe.cpp.o
+[49/79] Linking CXX executable bin/sqlite_probe
+[50/79] Automatic MOC for target chart_test
+[51/79] Building CXX object src/client/CMakeFiles/palletizing_client.dir/main.cpp.o
+[52/79] Building CXX object tests/CMakeFiles/chart_test.dir/chart_test_autogen/mocs_compilation.cpp.o
+[53/79] Linking CXX executable bin/palletizing_client
+[54/79] Automatic MOC for target domain_test
+[55/79] Building CXX object tests/CMakeFiles/domain_test.dir/domain_test_autogen/mocs_compilation.cpp.o
+[56/79] Building CXX object tests/CMakeFiles/domain_test.dir/unit/domain_test.cpp.o
+[57/79] Linking CXX executable bin/domain_test
+[58/79] Automatic MOC for target migration_test
+[59/79] Building CXX object tests/CMakeFiles/migration_test.dir/migration_test_autogen/mocs_compilation.cpp.o
+[60/79] Building CXX object tests/CMakeFiles/chart_test.dir/unit/chart_test.cpp.o
+[61/79] Linking CXX executable bin/chart_test
+[62/79] Automatic MOC for target migration_probe
+[63/79] Building CXX object tests/CMakeFiles/migration_probe.dir/migration_probe_autogen/mocs_compilation.cpp.o
+[64/79] Building CXX object tests/CMakeFiles/migration_probe.dir/unit/migration_probe.cpp.o
+[65/79] Linking CXX executable bin/migration_probe
+[66/79] Building CXX object tests/CMakeFiles/migration_test.dir/unit/migration_test.cpp.o
+[67/79] Linking CXX executable bin/migration_test
+[68/79] Automatic MOC for target contract_probe
+[69/79] Building CXX object tests/CMakeFiles/contract_probe.dir/contract_probe_autogen/mocs_compilation.cpp.o
+[70/79] Automatic MOC for target protocol_test
+[71/79] Building CXX object tests/CMakeFiles/protocol_test.dir/protocol_test_autogen/mocs_compilation.cpp.o
+[72/79] Building CXX object tests/CMakeFiles/contract_probe.dir/unit/contract_probe.cpp.o
+[73/79] Linking CXX executable bin/contract_probe
+[74/79] Automatic MOC for target consistency_test
+[75/79] Building CXX object tests/CMakeFiles/consistency_test.dir/consistency_test_autogen/mocs_compilation.cpp.o
+[76/79] Building CXX object tests/CMakeFiles/protocol_test.dir/unit/protocol_test.cpp.o
+[77/79] Linking CXX executable bin/protocol_test
+[78/79] Building CXX object tests/CMakeFiles/consistency_test.dir/unit/consistency_test.cpp.o
+[79/79] Linking CXX executable bin/consistency_test
+Internal ctest changing into directory: /tmp/graduation-s15-clean 中文/build
+Test project /tmp/graduation-s15-clean 中文/build
+    Start 1: sqlite_process_reopen
+1/9 Test #1: sqlite_process_reopen ............   Passed    0.36 sec
+    Start 2: server_invalid_endpoint
+2/9 Test #2: server_invalid_endpoint ..........   Passed    0.05 sec
+    Start 3: chart_render
+3/9 Test #3: chart_render .....................   Passed    0.37 sec
+    Start 4: rpc_and_client_smoke
+4/9 Test #4: rpc_and_client_smoke .............   Passed    5.07 sec
+    Start 5: domain_rules
+5/9 Test #5: domain_rules .....................   Passed    0.01 sec
+    Start 6: database_migrations
+6/9 Test #6: database_migrations ..............   Passed    0.22 sec
+    Start 7: concurrent_migration_processes
+7/9 Test #7: concurrent_migration_processes ...   Passed    0.28 sec
+    Start 8: protocol_contract
+8/9 Test #8: protocol_contract ................   Passed    0.02 sec
+    Start 9: idempotency_policy_rules
+9/9 Test #9: idempotency_policy_rules .........   Passed    0.02 sec
+
+100% tests passed, 0 tests failed out of 9
+
+Total Test time (real) =   6.42 sec

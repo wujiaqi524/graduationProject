@@ -1,0 +1,103 @@
+{
+  "base_commit": "f501158fc393a0e9f34f0ca6075bc960d5701ad7",
+  "scope": "S11-S15 design/implementation foundation; business RPCs unimplemented",
+  "clean_build_exit": 0,
+  "final_review_build_exit": 0,
+  "ctest": {
+    "passed": 9,
+    "failed": 0
+  },
+  "separate_build": [
+    {
+      "label": "server-only configure",
+      "command": [
+        "bash",
+        "scripts/dev.sh",
+        "configure",
+        "-DBUILD_CLIENT=OFF",
+        "-DBUILD_TESTING=OFF"
+      ],
+      "exit_code": 0,
+      "seconds": 6.864
+    },
+    {
+      "label": "server-only build",
+      "command": [
+        "bash",
+        "scripts/dev.sh",
+        "build"
+      ],
+      "exit_code": 0,
+      "seconds": 42.095
+    },
+    {
+      "label": "server-only install",
+      "command": [
+        "cmake",
+        "--install",
+        "/tmp/graduation-final 中文/build-server",
+        "--prefix",
+        "/tmp/graduation-final 中文/install-server"
+      ],
+      "exit_code": 0,
+      "seconds": 0.093
+    },
+    {
+      "label": "client-only configure",
+      "command": [
+        "bash",
+        "scripts/dev.sh",
+        "configure",
+        "-DBUILD_SERVER=OFF",
+        "-DBUILD_TESTING=OFF"
+      ],
+      "exit_code": 0,
+      "seconds": 6.144
+    },
+    {
+      "label": "client-only build",
+      "command": [
+        "bash",
+        "scripts/dev.sh",
+        "build"
+      ],
+      "exit_code": 0,
+      "seconds": 44.655
+    },
+    {
+      "label": "client-only install",
+      "command": [
+        "cmake",
+        "--install",
+        "/tmp/graduation-final 中文/build-client",
+        "--prefix",
+        "/tmp/graduation-final 中文/install-client"
+      ],
+      "exit_code": 0,
+      "seconds": 0.088
+    },
+    {
+      "label": "separate installed programs RPC/SQLite migration/GUI compatibility",
+      "command": [
+        "python3",
+        "tests/integration/rpc_smoke.py",
+        "/tmp/graduation-final 中文/install-server/bin/palletizing_server",
+        "/tmp/graduation-final 中文/install-server/bin/capabilities_probe",
+        "/tmp/graduation-final 中文/install-client/bin/palletizing_client",
+        "/mnt/c/Users/HC2026071403/Desktop/graduationProject/docs/evidence/s11-s15/separate-runtime",
+        "/tmp/graduation-s15-clean 中文/build/bin/contract_probe"
+      ],
+      "exit_code": 0,
+      "seconds": 5.453
+    }
+  ],
+  "windows_qt_probe": {
+    "chart_points": 3,
+    "msvc_full_version": "195136252",
+    "qt_version": "6.8.3",
+    "screenshot_saved": true,
+    "sqlite_reopen": true,
+    "sqlite_version": "3.49.1"
+  },
+  "windows_full_product": "in_progress_not_passed"
+}

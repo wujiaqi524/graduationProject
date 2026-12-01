@@ -1,0 +1,121 @@
+
+server-only configure
+["bash", "scripts/dev.sh", "configure", "-DBUILD_CLIENT=OFF", "-DBUILD_TESTING=OFF"]
+-- Configuring done (6.1s)
+-- Generating done (0.1s)
+-- Build files have been written to: /tmp/graduation-final 中文/build-server
+
+server-only build
+["bash", "scripts/dev.sh", "build"]
+[1/21] Generating generated/palletizing/v1/robot.pb.cc, generated/palletizing/v1/robot.pb.h, generated/palletizing/v1/robot.grpc.pb.cc, generated/palletizing/v1/robot.grpc.pb.h
+[2/21] Generating generated/palletizing/v1/types.pb.cc, generated/palletizing/v1/types.pb.h, generated/palletizing/v1/types.grpc.pb.cc, generated/palletizing/v1/types.grpc.pb.h
+[3/21] Automatic RCC for ../../migrations/migrations.qrc
+[4/21] Generating generated/palletizing/v1/management.pb.cc, generated/palletizing/v1/management.pb.h, generated/palletizing/v1/management.grpc.pb.cc, generated/palletizing/v1/management.grpc.pb.h
+[5/21] Building CXX object src/common/CMakeFiles/palletizing_common.dir/palletizing_common_autogen/M6ZXBVXEHM/qrc_migrations.cpp.o
+[6/21] Building CXX object proto/CMakeFiles/palletizing_proto.dir/generated/palletizing/v1/types.grpc.pb.cc.o
+[7/21] Building CXX object proto/CMakeFiles/palletizing_proto.dir/generated/palletizing/v1/types.pb.cc.o
+[8/21] Building CXX object proto/CMakeFiles/palletizing_proto.dir/generated/palletizing/v1/robot.pb.cc.o
+[9/21] Building CXX object proto/CMakeFiles/palletizing_proto.dir/generated/palletizing/v1/robot.grpc.pb.cc.o
+[10/21] Building CXX object proto/CMakeFiles/palletizing_proto.dir/generated/palletizing/v1/management.pb.cc.o
+[11/21] Linking CXX static library src/common/libpalletizing_common.a
+[12/21] Building CXX object src/protocol/CMakeFiles/palletizing_protocol_rules.dir/command_fingerprint.cpp.o
+[13/21] Building CXX object proto/CMakeFiles/palletizing_proto.dir/generated/palletizing/v1/management.grpc.pb.cc.o
+[14/21] Linking CXX static library proto/libpalletizing_proto.a
+[15/21] Linking CXX static library src/protocol/libpalletizing_protocol_rules.a
+[16/21] Building CXX object src/server/CMakeFiles/palletizing_service.dir/robot_service.cpp.o
+[17/21] Linking CXX static library src/server/libpalletizing_service.a
+[18/21] Building CXX object tools/scenario_runner/CMakeFiles/capabilities_probe.dir/capabilities_probe.cpp.o
+[19/21] Linking CXX executable bin/capabilities_probe
+[20/21] Building CXX object src/server/CMakeFiles/palletizing_server.dir/main.cpp.o
+[21/21] Linking CXX executable bin/palletizing_server
+
+server-only install
+["cmake", "--install", "/tmp/graduation-final 中文/build-server", "--prefix", "/tmp/graduation-final 中文/install-server"]
+-- Install configuration: "Debug"
+-- Installing: /tmp/graduation-final 中文/install-server/bin/palletizing_server
+-- Set non-toolchain portion of runtime path of "/tmp/graduation-final 中文/install-server/bin/palletizing_server" to ""
+-- Installing: /tmp/graduation-final 中文/install-server/bin/capabilities_probe
+-- Set non-toolchain portion of runtime path of "/tmp/graduation-final 中文/install-server/bin/capabilities_probe" to ""
+
+client-only configure
+["bash", "scripts/dev.sh", "configure", "-DBUILD_SERVER=OFF", "-DBUILD_TESTING=OFF"]
+-- Configuring done (5.6s)
+-- Generating done (0.1s)
+-- Build files have been written to: /tmp/graduation-final 中文/build-client
+
+client-only build
+["bash", "scripts/dev.sh", "build"]
+[1/23] Generating generated/palletizing/v1/robot.pb.cc, generated/palletizing/v1/robot.pb.h, generated/palletizing/v1/robot.grpc.pb.cc, generated/palletizing/v1/robot.grpc.pb.h
+[2/23] Generating generated/palletizing/v1/types.pb.cc, generated/palletizing/v1/types.pb.h, generated/palletizing/v1/types.grpc.pb.cc, generated/palletizing/v1/types.grpc.pb.h
+[3/23] Automatic RCC for ../../migrations/migrations.qrc
+[4/23] Generating generated/palletizing/v1/management.pb.cc, generated/palletizing/v1/management.pb.h, generated/palletizing/v1/management.grpc.pb.cc, generated/palletizing/v1/management.grpc.pb.h
+[5/23] Building CXX object src/common/CMakeFiles/palletizing_common.dir/palletizing_common_autogen/M6ZXBVXEHM/qrc_migrations.cpp.o
+[6/23] Building CXX object proto/CMakeFiles/palletizing_proto.dir/generated/palletizing/v1/types.grpc.pb.cc.o
+[7/23] Building CXX object proto/CMakeFiles/palletizing_proto.dir/generated/palletizing/v1/types.pb.cc.o
+[8/23] Building CXX object proto/CMakeFiles/palletizing_proto.dir/generated/palletizing/v1/robot.pb.cc.o
+[9/23] Building CXX object proto/CMakeFiles/palletizing_proto.dir/generated/palletizing/v1/robot.grpc.pb.cc.o
+[10/23] Building CXX object proto/CMakeFiles/palletizing_proto.dir/generated/palletizing/v1/management.pb.cc.o
+[11/23] Linking CXX static library src/common/libpalletizing_common.a
+[12/23] Building CXX object src/protocol/CMakeFiles/palletizing_protocol_rules.dir/command_fingerprint.cpp.o
+[13/23] Building CXX object proto/CMakeFiles/palletizing_proto.dir/generated/palletizing/v1/management.grpc.pb.cc.o
+[14/23] Linking CXX static library proto/libpalletizing_proto.a
+[15/23] Linking CXX static library src/protocol/libpalletizing_protocol_rules.a
+[16/23] Automatic MOC for target palletizing_client_ui
+[17/23] Building CXX object tools/scenario_runner/CMakeFiles/capabilities_probe.dir/capabilities_probe.cpp.o
+[18/23] Building CXX object src/client/CMakeFiles/palletizing_client_ui.dir/palletizing_client_ui_autogen/mocs_compilation.cpp.o
+[19/23] Linking CXX executable bin/capabilities_probe
+[20/23] Building CXX object src/client/CMakeFiles/palletizing_client_ui.dir/monitor_window.cpp.o
+[21/23] Linking CXX static library src/client/libpalletizing_client_ui.a
+[22/23] Building CXX object src/client/CMakeFiles/palletizing_client.dir/main.cpp.o
+[23/23] Linking CXX executable bin/palletizing_client
+
+client-only install
+["cmake", "--install", "/tmp/graduation-final 中文/build-client", "--prefix", "/tmp/graduation-final 中文/install-client"]
+-- Install configuration: "Debug"
+-- Installing: /tmp/graduation-final 中文/install-client/bin/palletizing_client
+-- Set non-toolchain portion of runtime path of "/tmp/graduation-final 中文/install-client/bin/palletizing_client" to ""
+-- Installing: /tmp/graduation-final 中文/install-client/bin/capabilities_probe
+-- Set non-toolchain portion of runtime path of "/tmp/graduation-final 中文/install-client/bin/capabilities_probe" to ""
+
+separate installed programs RPC/SQLite migration/GUI compatibility
+["python3", "tests/integration/rpc_smoke.py", "/tmp/graduation-final 中文/install-server/bin/palletizing_server", "/tmp/graduation-final 中文/install-server/bin/capabilities_probe", "/tmp/graduation-final 中文/install-client/bin/palletizing_client", "/mnt/c/Users/HC2026071403/Desktop/graduationProject/docs/evidence/s11-s15/separate-runtime", "/tmp/graduation-s15-clean 中文/build/bin/contract_probe"]
+{
+  "checks": [
+    "new contract RPCs explicitly return UNIMPLEMENTED; not advertised as ready",
+    "two identities, filtered identity, NOT_FOUND, INVALID_ARGUMENT, protocol mismatch",
+    "12 concurrent independent probe processes return consistent metadata",
+    "GUI queries actual server, displays metadata, renders screenshot, persists endpoint",
+    "offline endpoint causes explicit client failure; bounded exit",
+    "server auto shutdown and restart with persisted DB; stable identities"
+  ],
+  "server": {
+    "endpoint": "127.0.0.1:45355",
+    "event": "server_ready",
+    "robots": 2,
+    "version": "0.1.0"
+  },
+  "capabilities": {
+    "error": "",
+    "grpc_code": 0,
+    "ok": true,
+    "protocol_major": 1,
+    "robots": [
+      {
+        "axis_count": 6,
+        "name": "仿真码垛机器人 01",
+        "robot_id": "robot-001",
+        "simulated": true
+      },
+      {
+        "axis_count": 6,
+        "name": "仿真码垛机器人 02",
+        "robot_id": "robot-002",
+        "simulated": true
+      }
+    ],
+    "server_version": "0.1.0"
+  },
+  "client_stdout": "CLIENT_SMOKE_PASS",
+  "server_exit": 0,
+  "server_stderr": ""
+}

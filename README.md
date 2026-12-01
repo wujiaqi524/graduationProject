@@ -2,9 +2,10 @@
 
 毕业设计：基于gRPC的码垛机器人监控与远程任务管理系统设计与实现。
 
-当前版本 0.1.0 接续原方案 S01—S10：独立 C++17 / Qt6 / gRPC 工程；两台仿真设备的只读 GetCapabilities；Qt Widgets 显示设备编号、名称和服务端版本；Qt Charts 合成曲线；SQLite 持久化冒烟。本轮尚未实现任务执行、遥测、账号权限、报警、统计CSV、TLS或恢复业务。
+当前应用仍为0.1.0技术骨架，已接续到S11—S15设计基线V0.2：任务状态/配方/左右进度领域规则，服务端16表与客户端7表的事务迁移，8服务30方法的正式v1协议骨架，RPC权限策略与任务命令指纹规则。两台仿真设备仍只提供GetCapabilities；Qt客户端显示设备信息和合成曲线。任务执行、实时遥测、登录权限处理器、报警、CSV、TLS和恢复业务尚未实现，新定义RPC返回UNIMPLEMENTED。
 
 原始资料：[Markdown方案](docs/毕业设计全流程实施方案.md)、[Word方案](docs/毕业设计全流程实施方案.docx)、[架构图](docs/figures/系统架构图.png)、[任务状态图](docs/figures/任务状态图.png)。
+设计：[总体与详细设计](docs/02_总体与详细设计.md)、[数据库字典](docs/数据库设计与数据字典.md)、[接口基线](docs/03_gRPC接口说明.md)、[安全与一致性](docs/04_安全与一致性设计.md)。
 开发记录：[需求说明](docs/01_需求说明书.md)、[追踪矩阵](docs/需求追踪矩阵.md)、[进度与验收](docs/进度与验收记录.md)、[环境](docs/环境与构建记录.md)、[问题与决策](docs/问题与决策记录.md)。
 
 ## WSL 构建与运行
@@ -41,25 +42,35 @@ GRADUATION_BUILD_DIR=/tmp/graduation-client bash scripts/dev.sh build
 
 也可 `source scripts/wsl-env.sh` 后运行 `cmake --preset wsl-debug`、`cmake --build --preset wsl-debug`、`ctest --preset wsl-debug`；默认产物在工作区 `build/`。测试使用 offscreen，证据在构建目录 `evidence/`，不要求桌面显示。本轮WSLg xcb原生图形窗口也已通过冒烟，截图保存于 `docs/evidence/client-wslg.png`。在限制回环监听的沙箱中运行集成测试会失败，需在允许本地监听的普通WSL终端执行。
 
-## Windows 准备与入口（尚未完成产品构建验证）
+## Windows 准备与入口
 
-本机发现 VS2026、MSVC工具目录14.51.36231和附带CMake4.3.1。现有Qt5.11.1 MinGW32不可与MSVC x64混用。需先安装兼容的Qt6 MSVC x64（Core/Widgets/Charts/Sql/Concurrent/Test）、Windows SDK、独立vcpkg和Python3；在x64开发命令环境中使用CMake/Ninja。`vcpkg.json` 已将官方远程HEAD固定为 baseline `5c8b3700af43c3ea5f3f8ddc864ad5dd5b9f372e`（本轮真实查询），声明grpc/protobuf；尚未安装验证，禁止据此称Windows构建已通过。
+本机发现 VS2026、MSVC工具目录14.51.36231和附带CMake4.3.1。现有Qt5.11.1 MinGW32不可与MSVC x64混用。本轮已在D盘独立目录安装官方Qt6.8.3 MSVC2022 x64的base/charts包，并完成MSVC19.51原生编译、窗口曲线与SQLite3.49.1重开验证。Windows SDK与Python3.13.14可用；完整产品的gRPC依赖构建结果另见进度记录。`vcpkg.json` 已将官方远程HEAD固定为 baseline `5c8b3700af43c3ea5f3f8ddc864ad5dd5b9f372e`（本轮真实查询），声明grpc/protobuf；独立vcpkg已checkout此提交，完整产品依赖安装/构建进行中，不据Qt独立冒烟宣布产品通过。
 
 ```powershell
 Set-Location 'C:\Users\HC2026071403\Desktop\graduationProject'
-$env:QT_MSVC_ROOT = 'D:\Qt\6.x.x\msvc2022_64' # 替换为实际已安装且验证的兼容套件
-$env:VCPKG_ROOT = 'D:\deps\vcpkg-graduation'   # 独立checkout，建议checkout清单中的固定baseline
+$env:QT_MSVC_ROOT = 'D:\graduationProject-deps\Qt' # 本机独立Qt6.8.3；其他机器替换实际路径
+$env:VCPKG_ROOT = 'D:\graduationProject-deps\vcpkg' # 独立固定baseline checkout
 # 在 x64 Visual Studio Developer PowerShell 中
 .\scripts\dev.ps1 -Action Verify
 .\scripts\dev.ps1 -Action Server
 .\scripts\dev.ps1 -Action Client
 ```
 
+本机可从普通PowerShell直接初始化VS环境并验证：
+
+```powershell
+.\scripts\prepare-windows.ps1 -VsRoot 'D:\vs\vs2026' -QtRoot $env:QT_MSVC_ROOT -VcpkgRoot $env:VCPKG_ROOT -BuildDir 'D:\graduationProject-deps\build\product-debug'
+# 单独检查Qt/C++17/Charts/SQLite，不依赖gRPC：
+.\scripts\check-qt-toolchain.ps1 -VsRoot 'D:\vs\vs2026' -QtRoot $env:QT_MSVC_ROOT -BuildDir 'D:\graduationProject-deps\build\qt-smoke'
+```
+
+WSL下可核验或重建相同Qt包：`python3 scripts/fetch-windows-qt.py --verify-only`；首次安装去掉`--verify-only`，默认写D盘独立目录，可用`--base`调整。包URL/大小/SHA-256固定于`config/dependencies/windows-qt-6.8.3.json`；不改旧Qt、全局代理或证书校验。新机器vcpkg需单独克隆官方仓库并checkout manifest中的baseline，示例代理仅对命令进程生效。
+
 PowerShell脚本接受 `-QtRoot`、`-VcpkgRoot`、`-BuildDir`、`-ProgramArgs`，不包含机器固定路径。`windows-msvc-debug` preset使用相同环境变量。Windows缺少依赖时脚本应报错，不能将仅检查语法视为编译通过。发布时仍需后续windeployqt及运行库收集/干净环境验证。
 
 ## 测试与排错
 
-CTest覆盖独立进程SQLite写入/重开/更新/中文路径、真实gRPC多设备身份与错误码/并发查询、服务端退出重启、客户端成功/离线提示、Charts像素渲染及截图。它们是G1技术测试，不替代FT01—FT30完整业务验收或性能实验。本轮实际结果：WSL干净构建成功，CTest 4/4通过，两端分别构建/安装后互通，WSLg原生窗口通过。实际运行报告见进度记录与 `docs/evidence/`。
+CTest覆盖独立进程SQLite写入/重开/更新/中文路径、真实gRPC多设备身份与错误码/并发查询、服务端退出重启、客户端成功/离线提示、Charts像素渲染及截图。新增领域状态矩阵/配方边界、迁移失败回滚/校验漂移/并发及约束、协议兼容、权限策略与指纹黄金样例测试。它们不替代FT01—FT30完整业务验收或性能实验。本轮实际结果：WSL干净构建及最终9/9 CTest通过，两端分别构建/安装后互通；原有WSLg原生窗口验证保留。Windows原生Qt独立冒烟通过，完整产品另行记录。实际运行报告见进度记录与 `docs/evidence/`。
 
 | 错误 | 处理 |
 | --- | --- |

@@ -1,0 +1,2007 @@
+{
+  "server": {
+    "probe": {
+      "event": "migration_ok",
+      "kind": "server",
+      "schema_version": 1,
+      "sqlite_version": "3.45.1"
+    },
+    "tables": {
+      "alarms": {
+        "columns": [
+          [
+            0,
+            "alarm_id",
+            "TEXT",
+            1,
+            null,
+            1
+          ],
+          [
+            1,
+            "robot_id",
+            "TEXT",
+            1,
+            null,
+            0
+          ],
+          [
+            2,
+            "task_id",
+            "TEXT",
+            0,
+            null,
+            0
+          ],
+          [
+            3,
+            "code",
+            "TEXT",
+            1,
+            null,
+            0
+          ],
+          [
+            4,
+            "severity",
+            "TEXT",
+            1,
+            null,
+            0
+          ],
+          [
+            5,
+            "blocking",
+            "INTEGER",
+            1,
+            null,
+            0
+          ],
+          [
+            6,
+            "occurred_at_ms",
+            "INTEGER",
+            1,
+            null,
+            0
+          ],
+          [
+            7,
+            "version",
+            "INTEGER",
+            1,
+            "1",
+            0
+          ],
+          [
+            8,
+            "acknowledged_at_ms",
+            "INTEGER",
+            0,
+            null,
+            0
+          ],
+          [
+            9,
+            "acknowledged_by",
+            "TEXT",
+            0,
+            null,
+            0
+          ],
+          [
+            10,
+            "recovered_at_ms",
+            "INTEGER",
+            0,
+            null,
+            0
+          ]
+        ],
+        "foreign_keys": [
+          [
+            0,
+            0,
+            "tasks",
+            "task_id",
+            "task_id",
+            "NO ACTION",
+            "NO ACTION",
+            "NONE"
+          ],
+          [
+            0,
+            1,
+            "tasks",
+            "robot_id",
+            "robot_id",
+            "NO ACTION",
+            "NO ACTION",
+            "NONE"
+          ],
+          [
+            1,
+            0,
+            "users",
+            "acknowledged_by",
+            "user_id",
+            "NO ACTION",
+            "NO ACTION",
+            "NONE"
+          ],
+          [
+            2,
+            0,
+            "robots",
+            "robot_id",
+            "robot_id",
+            "NO ACTION",
+            "NO ACTION",
+            "NONE"
+          ]
+        ],
+        "indexes": [
+          "alarms_robot_time",
+          "one_active_alarm_code",
+          "sqlite_autoindex_alarms_1"
+        ]
+      },
+      "bootstrap_settings": {
+        "columns": [
+          [
+            0,
+            "key",
+            "TEXT",
+            1,
+            null,
+            1
+          ],
+          [
+            1,
+            "value",
+            "TEXT",
+            1,
+            null,
+            0
+          ]
+        ],
+        "foreign_keys": [],
+        "indexes": [
+          "sqlite_autoindex_bootstrap_settings_1"
+        ]
+      },
+      "business_events": {
+        "columns": [
+          [
+            0,
+            "event_seq",
+            "INTEGER",
+            0,
+            null,
+            1
+          ],
+          [
+            1,
+            "event_id",
+            "TEXT",
+            1,
+            null,
+            0
+          ],
+          [
+            2,
+            "robot_id",
+            "TEXT",
+            0,
+            null,
+            0
+          ],
+          [
+            3,
+            "task_id",
+            "TEXT",
+            0,
+            null,
+            0
+          ],
+          [
+            4,
+            "kind",
+            "TEXT",
+            1,
+            null,
+            0
+          ],
+          [
+            5,
+            "payload_json",
+            "TEXT",
+            1,
+            null,
+            0
+          ],
+          [
+            6,
+            "occurred_at_ms",
+            "INTEGER",
+            1,
+            null,
+            0
+          ]
+        ],
+        "foreign_keys": [
+          [
+            0,
+            0,
+            "tasks",
+            "task_id",
+            "task_id",
+            "NO ACTION",
+            "NO ACTION",
+            "NONE"
+          ],
+          [
+            0,
+            1,
+            "tasks",
+            "robot_id",
+            "robot_id",
+            "NO ACTION",
+            "NO ACTION",
+            "NONE"
+          ],
+          [
+            1,
+            0,
+            "robots",
+            "robot_id",
+            "robot_id",
+            "NO ACTION",
+            "NO ACTION",
+            "NONE"
+          ]
+        ],
+        "indexes": [
+          "events_task_time",
+          "events_robot_seq",
+          "sqlite_autoindex_business_events_2",
+          "sqlite_autoindex_business_events_1"
+        ]
+      },
+      "command_results": {
+        "columns": [
+          [
+            0,
+            "user_id",
+            "TEXT",
+            1,
+            null,
+            1
+          ],
+          [
+            1,
+            "request_id",
+            "TEXT",
+            1,
+            null,
+            2
+          ],
+          [
+            2,
+            "method",
+            "TEXT",
+            1,
+            null,
+            0
+          ],
+          [
+            3,
+            "payload_hash",
+            "BLOB",
+            1,
+            null,
+            0
+          ],
+          [
+            4,
+            "payload_hash_algorithm",
+            "TEXT",
+            1,
+            null,
+            0
+          ],
+          [
+            5,
+            "payload_hash_key_id",
+            "TEXT",
+            0,
+            null,
+            0
+          ],
+          [
+            6,
+            "canonical_version",
+            "INTEGER",
+            1,
+            "1",
+            0
+          ],
+          [
+            7,
+            "result_code",
+            "TEXT",
+            1,
+            null,
+            0
+          ],
+          [
+            8,
+            "grpc_code",
+            "INTEGER",
+            1,
+            null,
+            0
+          ],
+          [
+            9,
+            "result_body",
+            "BLOB",
+            1,
+            null,
+            0
+          ],
+          [
+            10,
+            "entity_id",
+            "TEXT",
+            1,
+            null,
+            0
+          ],
+          [
+            11,
+            "entity_version",
+            "INTEGER",
+            1,
+            null,
+            0
+          ],
+          [
+            12,
+            "server_time_ms",
+            "INTEGER",
+            1,
+            null,
+            0
+          ]
+        ],
+        "foreign_keys": [
+          [
+            0,
+            0,
+            "users",
+            "user_id",
+            "user_id",
+            "NO ACTION",
+            "NO ACTION",
+            "NONE"
+          ]
+        ],
+        "indexes": [
+          "sqlite_autoindex_command_results_1"
+        ]
+      },
+      "operation_logs": {
+        "columns": [
+          [
+            0,
+            "log_id",
+            "INTEGER",
+            0,
+            null,
+            1
+          ],
+          [
+            1,
+            "actor_id",
+            "TEXT",
+            0,
+            null,
+            0
+          ],
+          [
+            2,
+            "request_id",
+            "TEXT",
+            0,
+            null,
+            0
+          ],
+          [
+            3,
+            "robot_id",
+            "TEXT",
+            0,
+            null,
+            0
+          ],
+          [
+            4,
+            "task_id",
+            "TEXT",
+            0,
+            null,
+            0
+          ],
+          [
+            5,
+            "action",
+            "TEXT",
+            1,
+            null,
+            0
+          ],
+          [
+            6,
+            "before_after_json",
+            "TEXT",
+            1,
+            null,
+            0
+          ],
+          [
+            7,
+            "result_code",
+            "TEXT",
+            1,
+            null,
+            0
+          ],
+          [
+            8,
+            "occurred_at_ms",
+            "INTEGER",
+            1,
+            null,
+            0
+          ]
+        ],
+        "foreign_keys": [
+          [
+            0,
+            0,
+            "tasks",
+            "task_id",
+            "task_id",
+            "NO ACTION",
+            "NO ACTION",
+            "NONE"
+          ],
+          [
+            0,
+            1,
+            "tasks",
+            "robot_id",
+            "robot_id",
+            "NO ACTION",
+            "NO ACTION",
+            "NONE"
+          ],
+          [
+            1,
+            0,
+            "robots",
+            "robot_id",
+            "robot_id",
+            "NO ACTION",
+            "NO ACTION",
+            "NONE"
+          ],
+          [
+            2,
+            0,
+            "users",
+            "actor_id",
+            "user_id",
+            "NO ACTION",
+            "NO ACTION",
+            "NONE"
+          ]
+        ],
+        "indexes": [
+          "audit_request",
+          "audit_actor_time"
+        ]
+      },
+      "production_records": {
+        "columns": [
+          [
+            0,
+            "record_id",
+            "TEXT",
+            1,
+            null,
+            1
+          ],
+          [
+            1,
+            "task_id",
+            "TEXT",
+            1,
+            null,
+            0
+          ],
+          [
+            2,
+            "robot_id",
+            "TEXT",
+            1,
+            null,
+            0
+          ],
+          [
+            3,
+            "side",
+            "TEXT",
+            1,
+            null,
+            0
+          ],
+          [
+            4,
+            "placement_seq",
+            "INTEGER",
+            1,
+            null,
+            0
+          ],
+          [
+            5,
+            "box_delta",
+            "INTEGER",
+            1,
+            null,
+            0
+          ],
+          [
+            6,
+            "pallet_delta",
+            "INTEGER",
+            1,
+            null,
+            0
+          ],
+          [
+            7,
+            "completed_at_ms",
+            "INTEGER",
+            1,
+            null,
+            0
+          ],
+          [
+            8,
+            "event_id",
+            "TEXT",
+            1,
+            null,
+            0
+          ]
+        ],
+        "foreign_keys": [
+          [
+            0,
+            0,
+            "task_pallets",
+            "task_id",
+            "task_id",
+            "NO ACTION",
+            "NO ACTION",
+            "NONE"
+          ],
+          [
+            0,
+            1,
+            "task_pallets",
+            "side",
+            "side",
+            "NO ACTION",
+            "NO ACTION",
+            "NONE"
+          ],
+          [
+            1,
+            0,
+            "tasks",
+            "task_id",
+            "task_id",
+            "NO ACTION",
+            "NO ACTION",
+            "NONE"
+          ],
+          [
+            1,
+            1,
+            "tasks",
+            "robot_id",
+            "robot_id",
+            "NO ACTION",
+            "NO ACTION",
+            "NONE"
+          ],
+          [
+            2,
+            0,
+            "business_events",
+            "event_id",
+            "event_id",
+            "NO ACTION",
+            "NO ACTION",
+            "NONE"
+          ],
+          [
+            2,
+            1,
+            "business_events",
+            "robot_id",
+            "robot_id",
+            "NO ACTION",
+            "NO ACTION",
+            "NONE"
+          ],
+          [
+            2,
+            2,
+            "business_events",
+            "task_id",
+            "task_id",
+            "NO ACTION",
+            "NO ACTION",
+            "NONE"
+          ],
+          [
+            3,
+            0,
+            "business_events",
+            "event_id",
+            "event_id",
+            "NO ACTION",
+            "NO ACTION",
+            "NONE"
+          ]
+        ],
+        "indexes": [
+          "production_robot_time",
+          "sqlite_autoindex_production_records_3",
+          "sqlite_autoindex_production_records_2",
+          "sqlite_autoindex_production_records_1"
+        ]
+      },
+      "recipe_versions": {
+        "columns": [
+          [
+            0,
+            "recipe_id",
+            "TEXT",
+            1,
+            null,
+            1
+          ],
+          [
+            1,
+            "version",
+            "INTEGER",
+            1,
+            null,
+            2
+          ],
+          [
+            2,
+            "box_length_mm",
+            "INTEGER",
+            1,
+            null,
+            0
+          ],
+          [
+            3,
+            "box_width_mm",
+            "INTEGER",
+            1,
+            null,
+            0
+          ],
+          [
+            4,
+            "box_height_mm",
+            "INTEGER",
+            1,
+            null,
+            0
+          ],
+          [
+            5,
+            "pallet_length_mm",
+            "INTEGER",
+            1,
+            null,
+            0
+          ],
+          [
+            6,
+            "pallet_width_mm",
+            "INTEGER",
+            1,
+            null,
+            0
+          ],
+          [
+            7,
+            "boxes_per_layer",
+            "INTEGER",
+            1,
+            null,
+            0
+          ],
+          [
+            8,
+            "default_layers",
+            "INTEGER",
+            1,
+            null,
+            0
+          ],
+          [
+            9,
+            "max_height_mm",
+            "INTEGER",
+            1,
+            null,
+            0
+          ],
+          [
+            10,
+            "cycle_ms",
+            "INTEGER",
+            1,
+            null,
+            0
+          ],
+          [
+            11,
+            "rotate_boxes",
+            "INTEGER",
+            1,
+            null,
+            0
+          ],
+          [
+            12,
+            "created_at_ms",
+            "INTEGER",
+            1,
+            null,
+            0
+          ]
+        ],
+        "foreign_keys": [
+          [
+            0,
+            0,
+            "recipes",
+            "recipe_id",
+            "recipe_id",
+            "NO ACTION",
+            "NO ACTION",
+            "NONE"
+          ]
+        ],
+        "indexes": [
+          "sqlite_autoindex_recipe_versions_2",
+          "sqlite_autoindex_recipe_versions_1"
+        ]
+      },
+      "recipes": {
+        "columns": [
+          [
+            0,
+            "recipe_id",
+            "TEXT",
+            1,
+            null,
+            1
+          ],
+          [
+            1,
+            "name",
+            "TEXT",
+            1,
+            null,
+            0
+          ],
+          [
+            2,
+            "archived",
+            "INTEGER",
+            1,
+            "0",
+            0
+          ],
+          [
+            3,
+            "latest_version",
+            "INTEGER",
+            1,
+            null,
+            0
+          ],
+          [
+            4,
+            "created_at_ms",
+            "INTEGER",
+            1,
+            null,
+            0
+          ],
+          [
+            5,
+            "version",
+            "INTEGER",
+            1,
+            "1",
+            0
+          ]
+        ],
+        "foreign_keys": [
+          [
+            0,
+            0,
+            "recipe_versions",
+            "recipe_id",
+            "recipe_id",
+            "NO ACTION",
+            "NO ACTION",
+            "NONE"
+          ],
+          [
+            0,
+            1,
+            "recipe_versions",
+            "latest_version",
+            "version",
+            "NO ACTION",
+            "NO ACTION",
+            "NONE"
+          ]
+        ],
+        "indexes": [
+          "sqlite_autoindex_recipes_1"
+        ]
+      },
+      "robots": {
+        "columns": [
+          [
+            0,
+            "robot_id",
+            "TEXT",
+            1,
+            null,
+            1
+          ],
+          [
+            1,
+            "name",
+            "TEXT",
+            1,
+            null,
+            0
+          ],
+          [
+            2,
+            "group_name",
+            "TEXT",
+            1,
+            "''",
+            0
+          ],
+          [
+            3,
+            "mode",
+            "TEXT",
+            1,
+            null,
+            0
+          ],
+          [
+            4,
+            "axis_config_json",
+            "TEXT",
+            1,
+            null,
+            0
+          ],
+          [
+            5,
+            "simulated",
+            "INTEGER",
+            1,
+            null,
+            0
+          ],
+          [
+            6,
+            "version",
+            "INTEGER",
+            1,
+            "1",
+            0
+          ]
+        ],
+        "foreign_keys": [],
+        "indexes": [
+          "sqlite_autoindex_robots_1"
+        ]
+      },
+      "schema_migrations": {
+        "columns": [
+          [
+            0,
+            "version",
+            "INTEGER",
+            0,
+            null,
+            1
+          ],
+          [
+            1,
+            "name",
+            "TEXT",
+            1,
+            null,
+            0
+          ],
+          [
+            2,
+            "checksum",
+            "TEXT",
+            1,
+            null,
+            0
+          ],
+          [
+            3,
+            "applied_at_ms",
+            "INTEGER",
+            1,
+            null,
+            0
+          ]
+        ],
+        "foreign_keys": [],
+        "indexes": []
+      },
+      "sessions": {
+        "columns": [
+          [
+            0,
+            "session_id",
+            "TEXT",
+            1,
+            null,
+            1
+          ],
+          [
+            1,
+            "token_hash",
+            "BLOB",
+            1,
+            null,
+            0
+          ],
+          [
+            2,
+            "user_id",
+            "TEXT",
+            1,
+            null,
+            0
+          ],
+          [
+            3,
+            "auth_version",
+            "INTEGER",
+            1,
+            null,
+            0
+          ],
+          [
+            4,
+            "created_at_ms",
+            "INTEGER",
+            1,
+            null,
+            0
+          ],
+          [
+            5,
+            "expires_at_ms",
+            "INTEGER",
+            1,
+            null,
+            0
+          ],
+          [
+            6,
+            "revoked",
+            "INTEGER",
+            1,
+            "0",
+            0
+          ]
+        ],
+        "foreign_keys": [
+          [
+            0,
+            0,
+            "users",
+            "user_id",
+            "user_id",
+            "NO ACTION",
+            "NO ACTION",
+            "NONE"
+          ]
+        ],
+        "indexes": [
+          "sessions_user_expiry",
+          "sqlite_autoindex_sessions_2",
+          "sqlite_autoindex_sessions_1"
+        ]
+      },
+      "task_pallets": {
+        "columns": [
+          [
+            0,
+            "task_id",
+            "TEXT",
+            1,
+            null,
+            1
+          ],
+          [
+            1,
+            "side",
+            "TEXT",
+            1,
+            null,
+            2
+          ],
+          [
+            2,
+            "enabled",
+            "INTEGER",
+            1,
+            null,
+            0
+          ],
+          [
+            3,
+            "target_layers",
+            "INTEGER",
+            1,
+            null,
+            0
+          ],
+          [
+            4,
+            "boxes_per_layer",
+            "INTEGER",
+            1,
+            null,
+            0
+          ],
+          [
+            5,
+            "completed_boxes",
+            "INTEGER",
+            1,
+            "0",
+            0
+          ]
+        ],
+        "foreign_keys": [
+          [
+            0,
+            0,
+            "tasks",
+            "task_id",
+            "task_id",
+            "NO ACTION",
+            "NO ACTION",
+            "NONE"
+          ],
+          [
+            0,
+            1,
+            "tasks",
+            "boxes_per_layer",
+            "boxes_per_layer",
+            "NO ACTION",
+            "NO ACTION",
+            "NONE"
+          ]
+        ],
+        "indexes": [
+          "sqlite_autoindex_task_pallets_1"
+        ]
+      },
+      "task_run_segments": {
+        "columns": [
+          [
+            0,
+            "segment_id",
+            "TEXT",
+            1,
+            null,
+            1
+          ],
+          [
+            1,
+            "task_id",
+            "TEXT",
+            1,
+            null,
+            0
+          ],
+          [
+            2,
+            "started_at_ms",
+            "INTEGER",
+            1,
+            null,
+            0
+          ],
+          [
+            3,
+            "ended_at_ms",
+            "INTEGER",
+            0,
+            null,
+            0
+          ],
+          [
+            4,
+            "checkpoint_at_ms",
+            "INTEGER",
+            1,
+            null,
+            0
+          ],
+          [
+            5,
+            "duration_ms",
+            "INTEGER",
+            1,
+            null,
+            0
+          ]
+        ],
+        "foreign_keys": [
+          [
+            0,
+            0,
+            "tasks",
+            "task_id",
+            "task_id",
+            "NO ACTION",
+            "NO ACTION",
+            "NONE"
+          ]
+        ],
+        "indexes": [
+          "one_open_run_segment",
+          "sqlite_autoindex_task_run_segments_1"
+        ]
+      },
+      "tasks": {
+        "columns": [
+          [
+            0,
+            "task_id",
+            "TEXT",
+            1,
+            null,
+            1
+          ],
+          [
+            1,
+            "robot_id",
+            "TEXT",
+            1,
+            null,
+            0
+          ],
+          [
+            2,
+            "recipe_id",
+            "TEXT",
+            1,
+            null,
+            0
+          ],
+          [
+            3,
+            "recipe_version",
+            "INTEGER",
+            1,
+            null,
+            0
+          ],
+          [
+            4,
+            "recipe_snapshot_json",
+            "TEXT",
+            1,
+            null,
+            0
+          ],
+          [
+            5,
+            "boxes_per_layer",
+            "INTEGER",
+            1,
+            null,
+            0
+          ],
+          [
+            6,
+            "status",
+            "TEXT",
+            1,
+            null,
+            0
+          ],
+          [
+            7,
+            "version",
+            "INTEGER",
+            1,
+            "1",
+            0
+          ],
+          [
+            8,
+            "created_by",
+            "TEXT",
+            1,
+            null,
+            0
+          ],
+          [
+            9,
+            "source_task_id",
+            "TEXT",
+            0,
+            null,
+            0
+          ],
+          [
+            10,
+            "created_at_ms",
+            "INTEGER",
+            1,
+            null,
+            0
+          ],
+          [
+            11,
+            "started_at_ms",
+            "INTEGER",
+            0,
+            null,
+            0
+          ],
+          [
+            12,
+            "ended_at_ms",
+            "INTEGER",
+            0,
+            null,
+            0
+          ],
+          [
+            13,
+            "reason",
+            "TEXT",
+            1,
+            "''",
+            0
+          ]
+        ],
+        "foreign_keys": [
+          [
+            0,
+            0,
+            "recipe_versions",
+            "recipe_id",
+            "recipe_id",
+            "NO ACTION",
+            "NO ACTION",
+            "NONE"
+          ],
+          [
+            0,
+            1,
+            "recipe_versions",
+            "recipe_version",
+            "version",
+            "NO ACTION",
+            "NO ACTION",
+            "NONE"
+          ],
+          [
+            0,
+            2,
+            "recipe_versions",
+            "boxes_per_layer",
+            "boxes_per_layer",
+            "NO ACTION",
+            "NO ACTION",
+            "NONE"
+          ],
+          [
+            1,
+            0,
+            "tasks",
+            "source_task_id",
+            "task_id",
+            "NO ACTION",
+            "NO ACTION",
+            "NONE"
+          ],
+          [
+            2,
+            0,
+            "users",
+            "created_by",
+            "user_id",
+            "NO ACTION",
+            "NO ACTION",
+            "NONE"
+          ],
+          [
+            3,
+            0,
+            "robots",
+            "robot_id",
+            "robot_id",
+            "NO ACTION",
+            "NO ACTION",
+            "NONE"
+          ]
+        ],
+        "indexes": [
+          "tasks_robot_created",
+          "one_active_task_per_robot",
+          "sqlite_autoindex_tasks_3",
+          "sqlite_autoindex_tasks_2",
+          "sqlite_autoindex_tasks_1"
+        ]
+      },
+      "telemetry_samples": {
+        "columns": [
+          [
+            0,
+            "robot_id",
+            "TEXT",
+            1,
+            null,
+            1
+          ],
+          [
+            1,
+            "boot_id",
+            "TEXT",
+            1,
+            null,
+            2
+          ],
+          [
+            2,
+            "sample_seq",
+            "INTEGER",
+            1,
+            null,
+            3
+          ],
+          [
+            3,
+            "sampled_at_ms",
+            "INTEGER",
+            1,
+            null,
+            0
+          ],
+          [
+            4,
+            "task_id",
+            "TEXT",
+            0,
+            null,
+            0
+          ],
+          [
+            5,
+            "state_payload_json",
+            "TEXT",
+            1,
+            null,
+            0
+          ]
+        ],
+        "foreign_keys": [
+          [
+            0,
+            0,
+            "tasks",
+            "task_id",
+            "task_id",
+            "NO ACTION",
+            "NO ACTION",
+            "NONE"
+          ],
+          [
+            0,
+            1,
+            "tasks",
+            "robot_id",
+            "robot_id",
+            "NO ACTION",
+            "NO ACTION",
+            "NONE"
+          ],
+          [
+            1,
+            0,
+            "robots",
+            "robot_id",
+            "robot_id",
+            "NO ACTION",
+            "NO ACTION",
+            "NONE"
+          ]
+        ],
+        "indexes": [
+          "telemetry_task_time",
+          "telemetry_robot_time",
+          "sqlite_autoindex_telemetry_samples_1"
+        ]
+      },
+      "users": {
+        "columns": [
+          [
+            0,
+            "user_id",
+            "TEXT",
+            1,
+            null,
+            1
+          ],
+          [
+            1,
+            "username",
+            "TEXT",
+            1,
+            null,
+            0
+          ],
+          [
+            2,
+            "display_name",
+            "TEXT",
+            1,
+            null,
+            0
+          ],
+          [
+            3,
+            "password_hash",
+            "BLOB",
+            1,
+            null,
+            0
+          ],
+          [
+            4,
+            "salt",
+            "BLOB",
+            1,
+            null,
+            0
+          ],
+          [
+            5,
+            "kdf_algorithm",
+            "TEXT",
+            1,
+            null,
+            0
+          ],
+          [
+            6,
+            "kdf_iterations",
+            "INTEGER",
+            1,
+            null,
+            0
+          ],
+          [
+            7,
+            "role",
+            "TEXT",
+            1,
+            null,
+            0
+          ],
+          [
+            8,
+            "enabled",
+            "INTEGER",
+            1,
+            "1",
+            0
+          ],
+          [
+            9,
+            "auth_version",
+            "INTEGER",
+            1,
+            "1",
+            0
+          ],
+          [
+            10,
+            "created_at_ms",
+            "INTEGER",
+            1,
+            null,
+            0
+          ],
+          [
+            11,
+            "version",
+            "INTEGER",
+            1,
+            "1",
+            0
+          ]
+        ],
+        "foreign_keys": [],
+        "indexes": [
+          "sqlite_autoindex_users_3",
+          "sqlite_autoindex_users_2",
+          "sqlite_autoindex_users_1"
+        ]
+      }
+    },
+    "integrity": "ok",
+    "application_id": 1196446550,
+    "migrations": [
+      [
+        1,
+        "server_initial",
+        "9cfe866761cd5e77e804053a148420d7d1bf337ba4dbc530ec81dee0f443f124"
+      ]
+    ]
+  },
+  "client": {
+    "probe": {
+      "event": "migration_ok",
+      "kind": "client",
+      "schema_version": 1,
+      "sqlite_version": "3.45.1"
+    },
+    "tables": {
+      "bootstrap_settings": {
+        "columns": [
+          [
+            0,
+            "key",
+            "TEXT",
+            1,
+            null,
+            1
+          ],
+          [
+            1,
+            "value",
+            "TEXT",
+            1,
+            null,
+            0
+          ]
+        ],
+        "foreign_keys": [],
+        "indexes": [
+          "sqlite_autoindex_bootstrap_settings_1"
+        ]
+      },
+      "event_cache": {
+        "columns": [
+          [
+            0,
+            "connection_id",
+            "TEXT",
+            1,
+            null,
+            1
+          ],
+          [
+            1,
+            "event_seq",
+            "INTEGER",
+            1,
+            null,
+            2
+          ],
+          [
+            2,
+            "event_id",
+            "TEXT",
+            1,
+            null,
+            0
+          ],
+          [
+            3,
+            "robot_id",
+            "TEXT",
+            1,
+            null,
+            0
+          ],
+          [
+            4,
+            "payload_json",
+            "TEXT",
+            1,
+            null,
+            0
+          ],
+          [
+            5,
+            "occurred_at_ms",
+            "INTEGER",
+            1,
+            null,
+            0
+          ]
+        ],
+        "foreign_keys": [
+          [
+            0,
+            0,
+            "robot_cache",
+            "connection_id",
+            "connection_id",
+            "NO ACTION",
+            "NO ACTION",
+            "NONE"
+          ],
+          [
+            0,
+            1,
+            "robot_cache",
+            "robot_id",
+            "robot_id",
+            "NO ACTION",
+            "NO ACTION",
+            "NONE"
+          ],
+          [
+            1,
+            0,
+            "server_connections",
+            "connection_id",
+            "connection_id",
+            "NO ACTION",
+            "NO ACTION",
+            "NONE"
+          ]
+        ],
+        "indexes": [
+          "sqlite_autoindex_event_cache_2",
+          "sqlite_autoindex_event_cache_1"
+        ]
+      },
+      "robot_cache": {
+        "columns": [
+          [
+            0,
+            "connection_id",
+            "TEXT",
+            1,
+            null,
+            1
+          ],
+          [
+            1,
+            "robot_id",
+            "TEXT",
+            1,
+            null,
+            2
+          ],
+          [
+            2,
+            "snapshot_json",
+            "TEXT",
+            1,
+            null,
+            0
+          ],
+          [
+            3,
+            "task_version",
+            "INTEGER",
+            1,
+            null,
+            0
+          ],
+          [
+            4,
+            "boot_id",
+            "TEXT",
+            1,
+            null,
+            0
+          ],
+          [
+            5,
+            "last_sample_seq",
+            "INTEGER",
+            1,
+            null,
+            0
+          ],
+          [
+            6,
+            "updated_at_ms",
+            "INTEGER",
+            1,
+            null,
+            0
+          ]
+        ],
+        "foreign_keys": [
+          [
+            0,
+            0,
+            "server_connections",
+            "connection_id",
+            "connection_id",
+            "NO ACTION",
+            "NO ACTION",
+            "NONE"
+          ]
+        ],
+        "indexes": [
+          "sqlite_autoindex_robot_cache_1"
+        ]
+      },
+      "schema_migrations": {
+        "columns": [
+          [
+            0,
+            "version",
+            "INTEGER",
+            0,
+            null,
+            1
+          ],
+          [
+            1,
+            "name",
+            "TEXT",
+            1,
+            null,
+            0
+          ],
+          [
+            2,
+            "checksum",
+            "TEXT",
+            1,
+            null,
+            0
+          ],
+          [
+            3,
+            "applied_at_ms",
+            "INTEGER",
+            1,
+            null,
+            0
+          ]
+        ],
+        "foreign_keys": [],
+        "indexes": []
+      },
+      "server_connections": {
+        "columns": [
+          [
+            0,
+            "connection_id",
+            "TEXT",
+            1,
+            null,
+            1
+          ],
+          [
+            1,
+            "label",
+            "TEXT",
+            1,
+            null,
+            0
+          ],
+          [
+            2,
+            "endpoint",
+            "TEXT",
+            1,
+            null,
+            0
+          ],
+          [
+            3,
+            "tls_ca_path",
+            "TEXT",
+            1,
+            "''",
+            0
+          ],
+          [
+            4,
+            "expected_server_id",
+            "TEXT",
+            1,
+            "''",
+            0
+          ],
+          [
+            5,
+            "expected_robot_id",
+            "TEXT",
+            1,
+            "''",
+            0
+          ],
+          [
+            6,
+            "enabled",
+            "INTEGER",
+            1,
+            null,
+            0
+          ]
+        ],
+        "foreign_keys": [],
+        "indexes": [
+          "sqlite_autoindex_server_connections_1"
+        ]
+      },
+      "sync_cursors": {
+        "columns": [
+          [
+            0,
+            "connection_id",
+            "TEXT",
+            1,
+            null,
+            1
+          ],
+          [
+            1,
+            "robot_id",
+            "TEXT",
+            1,
+            null,
+            2
+          ],
+          [
+            2,
+            "last_event_seq",
+            "INTEGER",
+            1,
+            null,
+            0
+          ],
+          [
+            3,
+            "boot_id",
+            "TEXT",
+            1,
+            null,
+            0
+          ],
+          [
+            4,
+            "saved_at_ms",
+            "INTEGER",
+            1,
+            null,
+            0
+          ]
+        ],
+        "foreign_keys": [
+          [
+            0,
+            0,
+            "robot_cache",
+            "connection_id",
+            "connection_id",
+            "NO ACTION",
+            "NO ACTION",
+            "NONE"
+          ],
+          [
+            0,
+            1,
+            "robot_cache",
+            "robot_id",
+            "robot_id",
+            "NO ACTION",
+            "NO ACTION",
+            "NONE"
+          ],
+          [
+            1,
+            0,
+            "server_connections",
+            "connection_id",
+            "connection_id",
+            "NO ACTION",
+            "NO ACTION",
+            "NONE"
+          ]
+        ],
+        "indexes": [
+          "sqlite_autoindex_sync_cursors_1"
+        ]
+      },
+      "ui_preferences": {
+        "columns": [
+          [
+            0,
+            "key",
+            "TEXT",
+            1,
+            null,
+            1
+          ],
+          [
+            1,
+            "value_json",
+            "TEXT",
+            1,
+            null,
+            0
+          ]
+        ],
+        "foreign_keys": [],
+        "indexes": [
+          "sqlite_autoindex_ui_preferences_1"
+        ]
+      }
+    },
+    "integrity": "ok",
+    "application_id": 1196442444,
+    "migrations": [
+      [
+        1,
+        "client_initial",
+        "cd3c380dcf73b7337eb3eb8689cbc5f5217457d673be4a00a62b5462e3a2cef3"
+      ]
+    ]
+  }
+}

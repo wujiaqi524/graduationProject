@@ -1,0 +1,51 @@
+**********************************************************************
+** Visual Studio 2026 Developer PowerShell v18.8.2
+** Copyright (c) 2026 Microsoft Corporation
+**********************************************************************
+Downloading https://github.com/microsoft/vcpkg-tool/releases/download/2026-10-29/vcpkg.exe -> D:\graduationProject-deps\vcpkg\vcpkg.exe (using proxy: socks5h://127.0.0.1:7897)... done.
+Validating signature... done.
+
+vcpkg package management program version 2026-10-29-139f2e53438b1529e178f6295bc563f4e0de734f
+
+See LICENSE.txt for license information.
+-- Running vcpkg install
+A suitable version of cmake was not found (required v4.4.5).
+Downloading https://github.com/Kitware/CMake/releases/download/v4.4.5/cmake-4.4.5-windows-x86_64.zip -> cmake-4.4.5-windows-x86_64.zip
+Successfully downloaded cmake-4.4.5-windows-x86_64.zip
+Extracting cmake...
+A suitable version of 7zip was not found (required v26.06).
+Downloading https://github.com/ip7z/7zip/releases/download/26.06/7z2606-x64.exe -> 7z2606-x64.7z.exe
+Successfully downloaded 7z2606-x64.7z.exe
+Extracting 7zip...
+A suitable version of 7zr was not found (required v26.06).
+Downloading https://github.com/ip7z/7zip/releases/download/26.06/7zr.exe -> 4660038b-7zr.exe
+error: curl operation failed with error code 35 (SSL connect error).
+error: Not a transient network error, won't retry download from https://github.com/ip7z/7zip/releases/download/26.06/7zr.exe
+note: If you are using a proxy, please ensure your proxy settings are correct.
+Possible causes are:
+1. You are actually using an HTTP proxy, but setting HTTPS_PROXY variable to `https://address:port`.
+This is not correct, because `https://` prefix claims the proxy is an HTTPS proxy, while your proxy (v2ray, shadowsocksr, etc...) is an HTTP proxy.
+Try setting `http://address:port` to both HTTP_PROXY and HTTPS_PROXY instead.
+2. If you are using Windows, vcpkg will automatically use your Windows IE Proxy Settings set by your proxy software. See: https://github.com/microsoft/vcpkg-tool/pull/77
+The value set by your proxy might be wrong, or have same `https://` prefix issue.
+3. Your proxy's remote server is out of service.
+If you believe this is not a temporary download server failure and vcpkg needs to be changed to download this file from a different location, please submit an issue to https://github.com/Microsoft/vcpkg/issues
+-- Running vcpkg install - failed
+CMake Error at D:/graduationProject-deps/vcpkg/scripts/buildsystems/vcpkg.cmake:1002 (message):
+  vcpkg install failed.  See logs for more information:
+  D:\graduationProject-deps\build\product-debug\vcpkg-manifest-install.log
+Call Stack (most recent call first):
+  D:/vs/vs2026/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-4.3/Modules/CMakeDetermineSystem.cmake:146 (include)
+  CMakeLists.txt:2 (project)
+
+
+CMake Error: CMake was unable to find a build program corresponding to "Ninja".  CMAKE_MAKE_PROGRAM is not set.  You probably need to select a different build tool.
+CMake Error: CMAKE_CXX_COMPILER not set, after EnableLanguage
+-- Configuring incomplete, errors occurred!
+cmake failed (exit 1)
+ËùÔÚÎ»ÖÃ C:\Users\HC2026071403\Desktop\graduationProject\scripts\dev.ps1:15 ×Ö·û: 32
++ ... STEXITCODE -ne 0) { throw "$Executable failed (exit $LASTEXITCODE)" }
++                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (cmake failed (exit 1):String) [], RuntimeException
+    + FullyQualifiedErrorId : cmake failed (exit 1)
+ 

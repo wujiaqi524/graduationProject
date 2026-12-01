@@ -1,5 +1,6 @@
 #include "client/monitor_window.h"
 #include "common/sqlite_store.h"
+#include "common/migrations.h"
 #include <QApplication>
 #include <QCommandLineParser>
 #include <QDir>
@@ -17,6 +18,9 @@ int main(int argc, char** argv) {
     const auto database = parser.value("database");
     if (!QDir().mkpath(QFileInfo(database).absolutePath())) return 3;
     QString endpoint = parser.value("endpoint"), cached, error;
+    if (!palletizing::initializeDatabase(database, palletizing::DatabaseKind::Client, &error)) {
+        std::cerr << "Client database initialization failed: " << error.toStdString() << std::endl; return 3;
+    }
     if (!parser.isSet("endpoint") && QFileInfo::exists(database) &&
         palletizing::readSetting(database, "last_endpoint", &cached, &error)) endpoint = cached;
     palletizing::MonitorWindow window(endpoint, database);

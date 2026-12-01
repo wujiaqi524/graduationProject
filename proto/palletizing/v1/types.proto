@@ -1,0 +1,90 @@
+syntax = "proto3";
+package palletizing.v1;
+// Timestamps are signed Unix UTC milliseconds. Durations use milliseconds, not wall-clock deltas.
+// All persisted versions/sequences must be in [1, INT64_MAX]. Unspecified enums are invalid input.
+enum Role { ROLE_UNSPECIFIED = 0; ROLE_ADMIN = 1; ROLE_OPERATOR = 2; ROLE_VIEWER = 3; }
+enum TaskStatus { TASK_STATUS_UNSPECIFIED = 0; TASK_STATUS_QUEUED = 1; TASK_STATUS_RUNNING = 2;
+  TASK_STATUS_PAUSED = 3; TASK_STATUS_COMPLETED = 4; TASK_STATUS_CANCELED = 5; TASK_STATUS_FAILED = 6; }
+enum TaskCommand { TASK_COMMAND_UNSPECIFIED = 0; TASK_COMMAND_START = 1; TASK_COMMAND_PAUSE = 2;
+  TASK_COMMAND_RESUME = 3; TASK_COMMAND_CANCEL = 4; }
+enum RobotMode { ROBOT_MODE_UNSPECIFIED = 0; ROBOT_MODE_AUTO = 1; ROBOT_MODE_MANUAL = 2; ROBOT_MODE_MAINTENANCE = 3; }
+enum RobotState { ROBOT_STATE_UNSPECIFIED = 0; ROBOT_STATE_IDLE = 1; ROBOT_STATE_RUNNING = 2;
+  ROBOT_STATE_PAUSED = 3; ROBOT_STATE_FAULT = 4; }
+enum AxisKind { AXIS_KIND_UNSPECIFIED = 0; AXIS_KIND_ROTARY_DEG = 1; AXIS_KIND_LINEAR_MM = 2; }
+enum PalletSide { PALLET_SIDE_UNSPECIFIED = 0; PALLET_SIDE_LEFT = 1; PALLET_SIDE_RIGHT = 2; }
+enum AlarmSeverity { ALARM_SEVERITY_UNSPECIFIED = 0; ALARM_SEVERITY_INFO = 1; ALARM_SEVERITY_WARNING = 2;
+  ALARM_SEVERITY_ERROR = 3; ALARM_SEVERITY_CRITICAL = 4; }
+enum BusinessCode { BUSINESS_CODE_UNSPECIFIED = 0; BUSINESS_CODE_OK = 1; BUSINESS_CODE_INVALID_ARGUMENT = 2;
+  BUSINESS_CODE_INVALID_STATE = 3; BUSINESS_CODE_VERSION_CONFLICT = 4; BUSINESS_CODE_ROBOT_BUSY = 5;
+  BUSINESS_CODE_WRONG_MODE = 6; BUSINESS_CODE_BLOCKING_ALARM = 7; BUSINESS_CODE_TARGET_NOT_REACHED = 8;
+  BUSINESS_CODE_PERMISSION_DENIED = 9; BUSINESS_CODE_NOT_FOUND = 10; BUSINESS_CODE_REQUEST_ID_REUSED = 11;
+  BUSINESS_CODE_STORAGE_FAILURE = 12; BUSINESS_CODE_SESSION_EXPIRED = 13; BUSINESS_CODE_RESYNC_REQUIRED = 14; }
+message Empty {}
+message MutationContext {
+  string request_id = 1; // Unique per authenticated user, <=128 bytes. Never accepted as user identity.
+  optional uint64 expected_version = 2; // Required and positive on edits; absent for creation.
+}
+message MutationResult {
+  string entity_id = 1; uint64 latest_version = 2; int64 server_time_utc_ms = 3;
+  string request_id = 4; BusinessCode code = 5; string message = 6;
+}
+// Serialized in trailing metadata "palletizing-error-bin" with a non-OK gRPC status.
+message ErrorDetail { BusinessCode code = 1; string message = 2; string request_id = 3;
+  string entity_id = 4; uint64 latest_version = 5; bool retryable = 6; }
+message PageRequest { uint32 page_size = 1; string page_token = 2; }
+message PageResult { string next_page_token = 1; }
+message TimeRange { optional int64 from_utc_ms = 1; optional int64 to_utc_ms = 2; } // [from,to)
+message UserInfo { string user_id = 1; string username = 2; string display_name = 3;
+  Role role = 4; bool enabled = 5; uint64 auth_version = 6; uint64 version = 7; }
+message RobotInfo { string robot_id = 1; string name = 2; string group = 3; RobotMode mode = 4;
+  uint32 axis_count = 5; bool simulated = 6; uint64 version = 7; }
+message AxisPosition { string axis_id = 1; AxisKind kind = 2; double position = 3; }
+message RecipeParameters {
+  int32 box_length_mm = 1; int32 box_width_mm = 2; int32 box_height_mm = 3;
+  int32 pallet_length_mm = 4; int32 pallet_width_mm = 5; uint32 boxes_per_layer = 6;
+  uint32 default_layers = 7; int32 max_height_mm = 8; uint32 cycle_ms = 9; bool rotate_boxes = 10;
+}
+message RecipeVersion { string recipe_id = 1; uint64 version = 2; string name = 3;
+  RecipeParameters parameters = 4; bool archived = 5; int64 created_at_utc_ms = 6; uint64 metadata_version = 7; }
+message PalletTarget { bool enabled = 1; uint32 target_layers = 2; }
+message PalletProgress { PalletTarget target = 1; uint64 target_boxes = 2; uint64 completed_boxes = 3;
+  uint32 completed_layers = 4; uint32 current_layer = 5; uint32 boxes_in_current_layer = 6; bool complete = 7; }
+message TaskSnapshot {
+  string task_id = 1; string robot_id = 2; RecipeVersion recipe_snapshot = 3;
+  TaskStatus status = 4; uint64 version = 5; PalletProgress left = 6; PalletProgress right = 7;
+  string created_by = 8; int64 created_at_utc_ms = 9; optional int64 started_at_utc_ms = 10;
+  optional int64 ended_at_utc_ms = 11; uint64 effective_run_ms = 12; uint64 natural_elapsed_ms = 13;
+  string reason = 14; string source_task_id = 15;
+}
+message Alarm {
+  string alarm_id = 1; string robot_id = 2; string task_id = 3; string code = 4;
+  AlarmSeverity severity = 5; bool blocking = 6; int64 occurred_at_utc_ms = 7;
+  optional int64 acknowledged_at_utc_ms = 8; string acknowledged_by = 9;
+  optional int64 recovered_at_utc_ms = 10; uint64 version = 11;
+}
+message RobotSnapshot {
+  RobotInfo robot = 1; RobotState state = 2; repeated AxisPosition axes = 3;
+  double speed_mm_per_s = 4; TaskSnapshot active_task = 5; repeated Alarm active_alarms = 6;
+  int64 sampled_at_utc_ms = 7; string server_id = 8; string boot_id = 9;
+  uint64 sample_seq = 10; uint64 event_seq = 11;
+}
+message BusinessEvent { uint64 event_seq = 1; string event_id = 2; string robot_id = 3;
+  string task_id = 4; string kind = 5; bytes payload_json_utf8 = 6; int64 occurred_at_utc_ms = 7; }
+message TelemetrySample { string robot_id = 1; string boot_id = 2; uint64 sample_seq = 3;
+  int64 sampled_at_utc_ms = 4; RobotState state = 5; repeated AxisPosition axes = 6; double speed_mm_per_s = 7;
+  PalletProgress left = 8; PalletProgress right = 9; string task_id = 10; }
+message SnapshotBoundary { RobotSnapshot snapshot = 1; uint64 event_cursor = 2;
+  uint64 replay_from_exclusive = 3; bool replay_required = 4; uint64 earliest_retained_event_seq = 5; }
+message Heartbeat { int64 server_time_utc_ms = 1; string boot_id = 2; uint64 event_cursor = 3; }
+message ResyncRequired { string reason = 1; uint64 earliest_retained_event_seq = 2; string server_id = 3; }
+message RobotStreamMessage {
+  oneof payload { SnapshotBoundary snapshot = 1; TelemetrySample telemetry = 2;
+    BusinessEvent event = 3; Heartbeat heartbeat = 4; ResyncRequired resync_required = 5; }
+}
+message ProductionRecord { string record_id = 1; string task_id = 2; string robot_id = 3;
+  PalletSide side = 4; uint64 placement_seq = 5; uint32 box_delta = 6; uint32 pallet_delta = 7;
+  int64 completed_at_utc_ms = 8; string event_id = 9; }
+message AuditEntry { uint64 log_id = 1; string actor_id = 2; string request_id = 3;
+  string robot_id = 4; string task_id = 5; string action = 6; bytes before_after_json_utf8 = 7;
+  BusinessCode result = 8; int64 occurred_at_utc_ms = 9; }
+message HistoryFilter { string robot_id = 1; string task_id = 2; TimeRange time = 3; PageRequest page = 4; }

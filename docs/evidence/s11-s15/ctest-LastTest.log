@@ -1,0 +1,232 @@
+Start testing: Dec 01 10:59 CST
+----------------------------------------------------------
+1/9 Testing: sqlite_process_reopen
+1/9 Test: sqlite_process_reopen
+Command: "/usr/bin/python3" "/mnt/c/Users/HC2026071403/Desktop/graduationProject/tests/integration/sqlite_reopen.py" "/tmp/graduation-s15-clean 中文/build/bin/sqlite_probe"
+Directory: /tmp/graduation-s15-clean 中文/build/tests
+"sqlite_process_reopen" start time: Dec 01 10:59 CST
+Output:
+----------------------------------------------------------
+PASS: distinct processes write/reopen/read/upsert UTF-8 values; missing key and unwritable path rejected
+<end of output>
+Test time =   0.45 sec
+----------------------------------------------------------
+Test Passed.
+"sqlite_process_reopen" end time: Dec 01 10:59 CST
+"sqlite_process_reopen" time elapsed: 00:00:00
+----------------------------------------------------------
+
+2/9 Testing: server_invalid_endpoint
+2/9 Test: server_invalid_endpoint
+Command: "/tmp/graduation-s15-clean 中文/build/bin/palletizing_server" "--listen" "0.0.0.0:50051"
+Directory: /tmp/graduation-s15-clean 中文/build/tests
+"server_invalid_endpoint" start time: Dec 01 10:59 CST
+Output:
+----------------------------------------------------------
+Invalid loopback endpoint or run duration
+<end of output>
+Test time =   0.05 sec
+----------------------------------------------------------
+Test Passed.
+"server_invalid_endpoint" end time: Dec 01 10:59 CST
+"server_invalid_endpoint" time elapsed: 00:00:00
+----------------------------------------------------------
+
+3/9 Testing: chart_render
+3/9 Test: chart_render
+Command: "/tmp/graduation-s15-clean 中文/build/bin/chart_test"
+Directory: /tmp/graduation-s15-clean 中文/build/tests
+"chart_render" start time: Dec 01 10:59 CST
+Output:
+----------------------------------------------------------
+********* Start testing of ChartTest *********
+Config: Using QtTest library 6.4.2, Qt 6.4.2 (x86_64-little_endian-lp64 shared (dynamic) release build; by GCC 13.2.0), ubuntu 24.04
+PASS   : ChartTest::initTestCase()
+QWARN  : ChartTest::renderCurve() This plugin does not support propagateSizeHints()
+QWARN  : ChartTest::renderCurve() This plugin does not support propagateSizeHints()
+PASS   : ChartTest::renderCurve()
+PASS   : ChartTest::cleanupTestCase()
+Totals: 3 passed, 0 failed, 0 skipped, 0 blacklisted, 270ms
+********* Finished testing of ChartTest *********
+<end of output>
+Test time =   0.40 sec
+----------------------------------------------------------
+Test Passed.
+"chart_render" end time: Dec 01 10:59 CST
+"chart_render" time elapsed: 00:00:00
+----------------------------------------------------------
+
+4/9 Testing: rpc_and_client_smoke
+4/9 Test: rpc_and_client_smoke
+Command: "/usr/bin/python3" "/mnt/c/Users/HC2026071403/Desktop/graduationProject/tests/integration/rpc_smoke.py" "/tmp/graduation-s15-clean 中文/build/bin/palletizing_server" "/tmp/graduation-s15-clean 中文/build/bin/capabilities_probe" "/tmp/graduation-s15-clean 中文/build/bin/palletizing_client" "/tmp/graduation-s15-clean 中文/build/evidence" "/tmp/graduation-s15-clean 中文/build/bin/contract_probe"
+Directory: /tmp/graduation-s15-clean 中文/build/tests
+"rpc_and_client_smoke" start time: Dec 01 10:59 CST
+Output:
+----------------------------------------------------------
+{
+  "checks": [
+    "new contract RPCs explicitly return UNIMPLEMENTED; not advertised as ready",
+    "two identities, filtered identity, NOT_FOUND, INVALID_ARGUMENT, protocol mismatch",
+    "12 concurrent independent probe processes return consistent metadata",
+    "GUI queries actual server, displays metadata, renders screenshot, persists endpoint",
+    "offline endpoint causes explicit client failure; bounded exit",
+    "server auto shutdown and restart with persisted DB; stable identities"
+  ],
+  "server": {
+    "endpoint": "127.0.0.1:46089",
+    "event": "server_ready",
+    "robots": 2,
+    "version": "0.1.0"
+  },
+  "capabilities": {
+    "error": "",
+    "grpc_code": 0,
+    "ok": true,
+    "protocol_major": 1,
+    "robots": [
+      {
+        "axis_count": 6,
+        "name": "仿真码垛机器人 01",
+        "robot_id": "robot-001",
+        "simulated": true
+      },
+      {
+        "axis_count": 6,
+        "name": "仿真码垛机器人 02",
+        "robot_id": "robot-002",
+        "simulated": true
+      }
+    ],
+    "server_version": "0.1.0"
+  },
+  "client_stdout": "CLIENT_SMOKE_PASS",
+  "server_exit": 0,
+  "server_stderr": ""
+}
+<end of output>
+Test time =   5.47 sec
+----------------------------------------------------------
+Test Passed.
+"rpc_and_client_smoke" end time: Dec 01 10:59 CST
+"rpc_and_client_smoke" time elapsed: 00:00:05
+----------------------------------------------------------
+
+5/9 Testing: domain_rules
+5/9 Test: domain_rules
+Command: "/tmp/graduation-s15-clean 中文/build/bin/domain_test"
+Directory: /tmp/graduation-s15-clean 中文/build/tests
+"domain_rules" start time: Dec 01 10:59 CST
+Output:
+----------------------------------------------------------
+********* Start testing of DomainTest *********
+Config: Using QtTest library 6.4.2, Qt 6.4.2 (x86_64-little_endian-lp64 shared (dynamic) release build; by GCC 13.2.0), ubuntu 24.04
+PASS   : DomainTest::initTestCase()
+PASS   : DomainTest::transitionMatrix()
+PASS   : DomainTest::rejectionReasons()
+PASS   : DomainTest::layoutAndBounds()
+PASS   : DomainTest::fiftyBoxExampleAndCompletion()
+PASS   : DomainTest::permissions()
+PASS   : DomainTest::cleanupTestCase()
+Totals: 7 passed, 0 failed, 0 skipped, 0 blacklisted, 2ms
+********* Finished testing of DomainTest *********
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"domain_rules" end time: Dec 01 10:59 CST
+"domain_rules" time elapsed: 00:00:00
+----------------------------------------------------------
+
+6/9 Testing: database_migrations
+6/9 Test: database_migrations
+Command: "/tmp/graduation-s15-clean 中文/build/bin/migration_test"
+Directory: /tmp/graduation-s15-clean 中文/build/tests
+"database_migrations" start time: Dec 01 10:59 CST
+Output:
+----------------------------------------------------------
+********* Start testing of MigrationTest *********
+Config: Using QtTest library 6.4.2, Qt 6.4.2 (x86_64-little_endian-lp64 shared (dynamic) release build; by GCC 13.2.0), ubuntu 24.04
+PASS   : MigrationTest::initTestCase()
+PASS   : MigrationTest::freshReopenAndLegacyAdoption()
+PASS   : MigrationTest::failingUpgradeRollsBackEverythingPending()
+PASS   : MigrationTest::failedFirstInstallIsEmptyAndRecoverable()
+PASS   : MigrationTest::driftFutureVersionAndUnknownDatabaseRejected()
+PASS   : MigrationTest::idempotencyKeyAndCursorScope()
+PASS   : MigrationTest::schemaGuardsAndTransactionRollback()
+PASS   : MigrationTest::cleanupTestCase()
+Totals: 8 passed, 0 failed, 0 skipped, 0 blacklisted, 209ms
+********* Finished testing of MigrationTest *********
+<end of output>
+Test time =   0.23 sec
+----------------------------------------------------------
+Test Passed.
+"database_migrations" end time: Dec 01 10:59 CST
+"database_migrations" time elapsed: 00:00:00
+----------------------------------------------------------
+
+7/9 Testing: concurrent_migration_processes
+7/9 Test: concurrent_migration_processes
+Command: "/usr/bin/python3" "/mnt/c/Users/HC2026071403/Desktop/graduationProject/tests/integration/migration_process.py" "/tmp/graduation-s15-clean 中文/build/bin/migration_probe"
+Directory: /tmp/graduation-s15-clean 中文/build/tests
+"concurrent_migration_processes" start time: Dec 01 10:59 CST
+Output:
+----------------------------------------------------------
+PASS: 4 concurrent migration processes, reopen ledger/integrity, client/server kind isolation
+<end of output>
+Test time =   0.31 sec
+----------------------------------------------------------
+Test Passed.
+"concurrent_migration_processes" end time: Dec 01 10:59 CST
+"concurrent_migration_processes" time elapsed: 00:00:00
+----------------------------------------------------------
+
+8/9 Testing: protocol_contract
+8/9 Test: protocol_contract
+Command: "/tmp/graduation-s15-clean 中文/build/bin/protocol_test"
+Directory: /tmp/graduation-s15-clean 中文/build/tests
+"protocol_contract" start time: Dec 01 10:59 CST
+Output:
+----------------------------------------------------------
+********* Start testing of ProtocolTest *********
+Config: Using QtTest library 6.4.2, Qt 6.4.2 (x86_64-little_endian-lp64 shared (dynamic) release build; by GCC 13.2.0), ubuntu 24.04
+PASS   : ProtocolTest::initTestCase()
+PASS   : ProtocolTest::legacyCapabilitiesWireContract()
+PASS   : ProtocolTest::methodsAndMutationContexts()
+PASS   : ProtocolTest::roundTripPresenceAndLargeCounters()
+PASS   : ProtocolTest::stateVocabularyMatchesDomain()
+PASS   : ProtocolTest::cleanupTestCase()
+Totals: 6 passed, 0 failed, 0 skipped, 0 blacklisted, 8ms
+********* Finished testing of ProtocolTest *********
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"protocol_contract" end time: Dec 01 10:59 CST
+"protocol_contract" time elapsed: 00:00:00
+----------------------------------------------------------
+
+9/9 Testing: idempotency_policy_rules
+9/9 Test: idempotency_policy_rules
+Command: "/tmp/graduation-s15-clean 中文/build/bin/consistency_test"
+Directory: /tmp/graduation-s15-clean 中文/build/tests
+"idempotency_policy_rules" start time: Dec 01 10:59 CST
+Output:
+----------------------------------------------------------
+********* Start testing of ConsistencyTest *********
+Config: Using QtTest library 6.4.2, Qt 6.4.2 (x86_64-little_endian-lp64 shared (dynamic) release build; by GCC 13.2.0), ubuntu 24.04
+PASS   : ConsistencyTest::initTestCase()
+PASS   : ConsistencyTest::idempotencyAndPayloadReuse()
+PASS   : ConsistencyTest::invalidCommandEnvelope()
+PASS   : ConsistencyTest::policyDefaultsAndRoleChanges()
+PASS   : ConsistencyTest::cleanupTestCase()
+Totals: 5 passed, 0 failed, 0 skipped, 0 blacklisted, 3ms
+********* Finished testing of ConsistencyTest *********
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"idempotency_policy_rules" end time: Dec 01 10:59 CST
+"idempotency_policy_rules" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Dec 01 10:59 CST

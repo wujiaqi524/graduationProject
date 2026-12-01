@@ -1,0 +1,4 @@
+add_library(palletizing_protocol_rules command_fingerprint.cpp)
+set_target_properties(palletizing_protocol_rules PROPERTIES AUTOMOC OFF)
+target_include_directories(palletizing_protocol_rules PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/..")
+target_link_libraries(palletizing_protocol_rules PUBLIC palletizing_proto palletizing_domain Qt6::Core)

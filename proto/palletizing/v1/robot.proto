@@ -1,8 +1,13 @@
 syntax = "proto3";
 package palletizing.v1;
-// Bootstrap query only. Mutating APIs/authentication follow in S11-S20.
+import "palletizing/v1/types.proto";
+// GetCapabilities is implemented. The additional RPCs are the S13 contract, not advertised capabilities.
 service RobotService {
   rpc GetCapabilities(GetCapabilitiesRequest) returns (GetCapabilitiesResponse);
+  rpc ListRobots(ListRobotsRequest) returns (ListRobotsResponse);
+  rpc GetRobotSnapshot(GetRobotSnapshotRequest) returns (RobotSnapshot);
+  rpc UpdateRobotMetadata(UpdateRobotMetadataRequest) returns (UpdateRobotMetadataResponse);
+  rpc SubscribeRobot(SubscribeRobotRequest) returns (stream RobotStreamMessage);
 }
 message GetCapabilitiesRequest {
   string robot_id = 1; // Empty: list all; otherwise require this stable identity.
@@ -21,3 +26,11 @@ message GetCapabilitiesResponse {
   repeated RobotCapability robots = 3;
   repeated string features = 4; // Only features actually implemented.
 }
+
+message ListRobotsRequest { PageRequest page = 1; string group = 2; }
+message ListRobotsResponse { repeated RobotInfo robots = 1; PageResult page = 2; }
+message GetRobotSnapshotRequest { string robot_id = 1; }
+message UpdateRobotMetadataRequest { MutationContext context = 1; string robot_id = 2; string name = 3; string group = 4; }
+message UpdateRobotMetadataResponse { MutationResult result = 1; RobotInfo robot = 2; }
+message SubscribeRobotRequest { string robot_id = 1; uint64 last_event_seq = 2; string known_boot_id = 3;
+  string expected_server_id = 4; bool include_telemetry = 5; }

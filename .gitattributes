@@ -9,3 +9,6 @@
 *.docx binary
 *.png binary
 docs/evidence/*.log -whitespace
+*.sql text eol=lf
+*.qrc text eol=lf
+docs/evidence/**/*.log -whitespace

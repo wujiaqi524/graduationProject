@@ -1,0 +1,24 @@
+Internal ctest changing into directory: /tmp/graduation-s15-clean 中文/build
+Test project /tmp/graduation-s15-clean 中文/build
+    Start 1: sqlite_process_reopen
+1/9 Test #1: sqlite_process_reopen ............   Passed    0.45 sec
+    Start 2: server_invalid_endpoint
+2/9 Test #2: server_invalid_endpoint ..........   Passed    0.05 sec
+    Start 3: chart_render
+3/9 Test #3: chart_render .....................   Passed    0.40 sec
+    Start 4: rpc_and_client_smoke
+4/9 Test #4: rpc_and_client_smoke .............   Passed    5.47 sec
+    Start 5: domain_rules
+5/9 Test #5: domain_rules .....................   Passed    0.02 sec
+    Start 6: database_migrations
+6/9 Test #6: database_migrations ..............   Passed    0.23 sec
+    Start 7: concurrent_migration_processes
+7/9 Test #7: concurrent_migration_processes ...   Passed    0.31 sec
+    Start 8: protocol_contract
+8/9 Test #8: protocol_contract ................   Passed    0.02 sec
+    Start 9: idempotency_policy_rules
+9/9 Test #9: idempotency_policy_rules .........   Passed    0.02 sec
+
+100% tests passed, 0 tests failed out of 9
+
+Total Test time (real) =   7.01 sec

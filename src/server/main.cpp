@@ -1,5 +1,6 @@
 #include "server/robot_service.h"
 #include "common/sqlite_store.h"
+#include "common/migrations.h"
 #include "common/version.h"
 #include <grpcpp/grpcpp.h>
 #include <QCoreApplication>
@@ -37,6 +38,7 @@ int main(int argc, char** argv) {
     const auto path = parser.value("database");
     QString error;
     if (!QDir().mkpath(QFileInfo(path).absolutePath()) ||
+        !palletizing::initializeDatabase(path, palletizing::DatabaseKind::Server, &error) ||
         !palletizing::writeSetting(path, "server_version", palletizing::kServerVersion, &error)) {
         std::cerr << "Database initialization failed: " << error.toStdString() << '\n'; return 3;
     }

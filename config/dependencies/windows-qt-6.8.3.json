@@ -1,0 +1,26 @@
+{
+  "qt_version": "6.8.3",
+  "architecture": "win64_msvc2022_64",
+  "archives": [
+    {
+      "url": "https://download.qt.io/online/qtsdkrepository/windows_x86/desktop/qt6_683/qt6_683/qt.qt6.683.addons.qtcharts.win64_msvc2022_64/6.8.3-0-202503201308qtcharts-Windows-Windows_11_23H2-MSVC2022-Windows-Windows_11_23H2-X86_64.7z",
+      "file": "6.8.3-0-202503201308qtcharts-Windows-Windows_11_23H2-MSVC2022-Windows-Windows_11_23H2-X86_64.7z",
+      "sha1": "55b29e670855088d160921e166c34af8d87b8f5c",
+      "sha256": "ed75d36682042c2e4a97576b0b8f92fdb8ef43e40489566e4e44fc469ee7903c",
+      "bytes": 1779031
+    },
+    {
+      "url": "https://download.qt.io/online/qtsdkrepository/windows_x86/desktop/qt6_683/qt6_683/qt.qt6.683.win64_msvc2022_64/6.8.3-0-202503201308qtbase-Windows-Windows_11_23H2-MSVC2022-Windows-Windows_11_23H2-X86_64.7z",
+      "file": "6.8.3-0-202503201308qtbase-Windows-Windows_11_23H2-MSVC2022-Windows-Windows_11_23H2-X86_64.7z",
+      "sha1": "ab0bd2551618f7128ef30c6d74fe45b6a76e2296",
+      "sha256": "41688269fac0565db956c66d9eecae777d16197e0c02cd81b88640c1f5d73d3f",
+      "bytes": 39484220
+    }
+  ],
+  "extractor_package": {
+    "url": "https://archive.ubuntu.com/ubuntu/pool/universe/7/7zip/7zip_23.01%2bdfsg-11_amd64.deb",
+    "file": "7zip_23.01+dfsg-11_amd64.deb",
+    "bytes": 1846156,
+    "sha512": "ad98665092f93b16534184ec64c3325f5f3019a8af9c45fa15199380d9e23a79ed3eceea175c4ba477de1174a790ed29c42eec66a48991c9cf36c0141e3f10f1"
+  }
+}

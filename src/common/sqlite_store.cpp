@@ -1,4 +1,5 @@
 #include "common/sqlite_store.h"
+#include "common/database.h"
 #include <QSqlDatabase>
 #include <QSqlError>
 #include <QSqlQuery>
@@ -6,25 +7,8 @@
 #include <QVariant>
 #include <functional>
 namespace palletizing {
-namespace {
-bool withDatabase(const QString& path, QString* error,
-                  const std::function<bool(QSqlDatabase&, QString*)>& action) {
-    const auto name = QUuid::createUuid().toString(QUuid::WithoutBraces);
-    bool ok = false;
-    {
-        auto db = QSqlDatabase::addDatabase(QStringLiteral("QSQLITE"), name);
-        db.setDatabaseName(path);
-        db.setConnectOptions(QStringLiteral("QSQLITE_BUSY_TIMEOUT=2000"));
-        if (!db.open()) *error = db.lastError().text();
-        else ok = action(db, error);
-        db.close();
-    }
-    QSqlDatabase::removeDatabase(name);
-    return ok;
-}
-}
 bool writeSetting(const QString& path, const QString& key, const QString& value, QString* error) {
-    return withDatabase(path, error, [&](QSqlDatabase& db, QString* e) {
+    return withSqliteDatabase(path, error, [&](QSqlDatabase& db, QString* e) {
         if (!db.transaction()) { *e = db.lastError().text(); return false; }
         QSqlQuery query(db);
         bool ok = query.exec(QStringLiteral("CREATE TABLE IF NOT EXISTS bootstrap_settings ("
@@ -42,7 +26,7 @@ bool writeSetting(const QString& path, const QString& key, const QString& value,
     });
 }
 bool readSetting(const QString& path, const QString& key, QString* value, QString* error) {
-    return withDatabase(path, error, [&](QSqlDatabase& db, QString* e) {
+    return withSqliteDatabase(path, error, [&](QSqlDatabase& db, QString* e) {
         QSqlQuery query(db);
         query.prepare(QStringLiteral("SELECT value FROM bootstrap_settings WHERE key=?"));
         query.addBindValue(key);

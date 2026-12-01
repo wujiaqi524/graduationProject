@@ -1,0 +1,43 @@
+[1/47] Generating generated/palletizing/v1/robot.pb.cc, generated/palletizing/v1/robot.pb.h, generated/palletizing/v1/robot.grpc.pb.cc, generated/palletizing/v1/robot.grpc.pb.h
+[2/47] Generating generated/palletizing/v1/types.pb.cc, generated/palletizing/v1/types.pb.h, generated/palletizing/v1/types.grpc.pb.cc, generated/palletizing/v1/types.grpc.pb.h
+[3/47] Automatic RCC for ../../migrations/migrations.qrc
+[4/47] Generating generated/palletizing/v1/management.pb.cc, generated/palletizing/v1/management.pb.h, generated/palletizing/v1/management.grpc.pb.cc, generated/palletizing/v1/management.grpc.pb.h
+[5/47] Building CXX object src/common/CMakeFiles/palletizing_common.dir/palletizing_common_autogen/M6ZXBVXEHM/qrc_migrations.cpp.o
+[6/47] Building CXX object proto/CMakeFiles/palletizing_proto.dir/generated/palletizing/v1/types.grpc.pb.cc.o
+[7/47] Building CXX object proto/CMakeFiles/palletizing_proto.dir/generated/palletizing/v1/types.pb.cc.o
+[8/47] Building CXX object proto/CMakeFiles/palletizing_proto.dir/generated/palletizing/v1/robot.pb.cc.o
+[9/47] Building CXX object proto/CMakeFiles/palletizing_proto.dir/generated/palletizing/v1/robot.grpc.pb.cc.o
+[10/47] Building CXX object proto/CMakeFiles/palletizing_proto.dir/generated/palletizing/v1/management.pb.cc.o
+[11/47] Linking CXX static library src/common/libpalletizing_common.a
+[12/47] Building CXX object src/protocol/CMakeFiles/palletizing_protocol_rules.dir/command_fingerprint.cpp.o
+[13/47] Linking CXX executable bin/sqlite_probe
+[14/47] Automatic MOC for target migration_test
+[15/46] Building CXX object proto/CMakeFiles/palletizing_proto.dir/generated/palletizing/v1/management.grpc.pb.cc.o
+[16/46] Linking CXX static library proto/libpalletizing_proto.a
+[17/46] Linking CXX static library src/protocol/libpalletizing_protocol_rules.a
+[18/46] Building CXX object src/server/CMakeFiles/palletizing_service.dir/robot_service.cpp.o
+[19/46] Linking CXX static library src/server/libpalletizing_service.a
+[20/46] Building CXX object tests/CMakeFiles/migration_test.dir/unit/migration_test.cpp.o
+[21/46] Automatic MOC for target palletizing_client_ui
+[22/46] Building CXX object src/server/CMakeFiles/palletizing_server.dir/main.cpp.o
+[23/46] Linking CXX executable bin/palletizing_server
+[24/46] Building CXX object src/client/CMakeFiles/palletizing_client_ui.dir/palletizing_client_ui_autogen/mocs_compilation.cpp.o
+[25/46] Building CXX object tools/scenario_runner/CMakeFiles/capabilities_probe.dir/capabilities_probe.cpp.o
+[26/46] Linking CXX executable bin/capabilities_probe
+[27/46] Linking CXX executable bin/migration_test
+[28/46] Linking CXX executable bin/migration_probe
+[29/46] Building CXX object src/client/CMakeFiles/palletizing_client_ui.dir/monitor_window.cpp.o
+[30/46] Linking CXX static library src/client/libpalletizing_client_ui.a
+[31/46] Automatic MOC for target protocol_test
+[32/45] Automatic MOC for target chart_test
+[33/44] Building CXX object src/client/CMakeFiles/palletizing_client.dir/main.cpp.o
+[34/44] Linking CXX executable bin/palletizing_client
+[35/44] Building CXX object tests/CMakeFiles/chart_test.dir/unit/chart_test.cpp.o
+[36/44] Linking CXX executable bin/chart_test
+[37/44] Building CXX object tests/CMakeFiles/contract_probe.dir/unit/contract_probe.cpp.o
+[38/44] Building CXX object tests/CMakeFiles/protocol_test.dir/unit/protocol_test.cpp.o
+[39/44] Linking CXX executable bin/contract_probe
+[40/44] Linking CXX executable bin/protocol_test
+[41/44] Automatic MOC for target consistency_test
+[42/43] Building CXX object tests/CMakeFiles/consistency_test.dir/unit/consistency_test.cpp.o
+[43/43] Linking CXX executable bin/consistency_test

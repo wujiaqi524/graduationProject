@@ -1,0 +1,78 @@
+# gRPC接口基线 V0.2（S13）
+
+`proto/palletizing/v1/types.proto` 为公共消息，`robot.proto` 保留既有能力查询并扩展设备接口，`management.proto` 定义账号/配方/任务/报警/历史/仿真。共8服务、30方法。当前只实现GetCapabilities；其他定义编译生成且实际调用返回UNIMPLEMENTED。features仍只公布已实现能力。
+
+## 调用、错误与兼容
+
+传输：gRPC一元及服务端流。生产连接TLS与Bearer会话；本轮bootstrap只允许回环、无TLS的能力查询。请求设置deadline；样例一元默认2秒。Query分页默认50、范围1—200，非法范围返回INVALID_ARGUMENT；page_token为服务端不透明游标，绑定筛选、排序、用户与首批水位，不接受客户端SQL。时间区间[from,to)使用UTC毫秒，反向/负值拒绝，缺省表示单边无界；实际性能时间使用单调时钟。
+
+成功返回对应消息，MutationResult.code=OK。拒绝使用非OK gRPC状态，尾部`palletizing-error-bin`可携带序列化ErrorDetail；客户端即使没有详情也必须处理状态，不从消息文本解析业务码。任务指令结果查询作用域只来自当前会话用户。
+
+| BusinessCode | gRPC状态 |
+| --- | --- |
+| INVALID_ARGUMENT | INVALID_ARGUMENT |
+| INVALID_STATE / WRONG_MODE / BLOCKING_ALARM / TARGET_NOT_REACHED / RESYNC_REQUIRED | FAILED_PRECONDITION |
+| VERSION_CONFLICT / ROBOT_BUSY | ABORTED |
+| REQUEST_ID_REUSED | ALREADY_EXISTS |
+| PERMISSION_DENIED | PERMISSION_DENIED |
+| SESSION_EXPIRED / 无效会话 | UNAUTHENTICATED |
+| NOT_FOUND | NOT_FOUND |
+| STORAGE_FAILURE | UNAVAILABLE（结果未知，先核对） |
+| 尚未实现方法 | UNIMPLEMENTED |
+
+GetCapabilities原字段号不变；协议major维持1，传0仅能力发现，传非1/0拒绝。新字段追加，已发布字段不复用/变义，删除需reserved。proto3未指定枚举值0不作为合法业务输入；optional字段区分缺失与0/false。各version/seq虽然wire为uint64，持久化只接受≤INT64_MAX；target_boxes可超过32位。资源实体ID精确区分大小写，不因endpoint相同而合并身份。
+
+## 方法策略与实现状态
+
+下面由当前`src/domain/rpc_policy.cpp`生成；Read允许三角色，ManageUsers/ManageConnections/InjectFault仅管理员，EditRecipe/ControlTask/AcknowledgeAlarm为管理员或操作员。开发模式标志还需服务端配置检查。策略表本轮未接入运行鉴权，不能因此宣布权限功能完成。
+
+| 完整方法 | 权限 | 会话 | 修改 | 必需expected_version | 持久幂等设计 | 仅开发模式 |
+| --- | --- | --- | --- | --- | --- | --- |
+| /palletizing.v1.AuthService/Login | Read | 否 | 是 | 否 | 否 | 否 |
+| /palletizing.v1.AuthService/Logout | Read | 是 | 是 | 否 | 否 | 否 |
+| /palletizing.v1.AuthService/GetCurrentUser | Read | 是 | 否 | 否 | 否 | 否 |
+| /palletizing.v1.UserService/ListUsers | ManageUsers | 是 | 否 | 否 | 否 | 否 |
+| /palletizing.v1.UserService/CreateUser | ManageUsers | 是 | 是 | 否 | 是 | 否 |
+| /palletizing.v1.UserService/UpdateUser | ManageUsers | 是 | 是 | 是 | 是 | 否 |
+| /palletizing.v1.RobotService/GetCapabilities | Read | 否 | 否 | 否 | 否 | 否 |
+| /palletizing.v1.RobotService/ListRobots | Read | 是 | 否 | 否 | 否 | 否 |
+| /palletizing.v1.RobotService/GetRobotSnapshot | Read | 是 | 否 | 否 | 否 | 否 |
+| /palletizing.v1.RobotService/SubscribeRobot | Read | 是 | 否 | 否 | 否 | 否 |
+| /palletizing.v1.RobotService/UpdateRobotMetadata | ManageConnections | 是 | 是 | 是 | 是 | 否 |
+| /palletizing.v1.RecipeService/ListRecipes | Read | 是 | 否 | 否 | 否 | 否 |
+| /palletizing.v1.RecipeService/GetRecipe | Read | 是 | 否 | 否 | 否 | 否 |
+| /palletizing.v1.RecipeService/SaveRecipe | EditRecipe | 是 | 是 | 否 | 是 | 否 |
+| /palletizing.v1.RecipeService/ArchiveRecipe | EditRecipe | 是 | 是 | 是 | 是 | 否 |
+| /palletizing.v1.TaskService/GetTask | Read | 是 | 否 | 否 | 否 | 否 |
+| /palletizing.v1.TaskService/ListTasks | Read | 是 | 否 | 否 | 否 | 否 |
+| /palletizing.v1.TaskService/GetCommandResult | Read | 是 | 否 | 否 | 否 | 否 |
+| /palletizing.v1.TaskService/CreateTask | ControlTask | 是 | 是 | 否 | 是 | 否 |
+| /palletizing.v1.TaskService/ExecuteTaskCommand | ControlTask | 是 | 是 | 是 | 是 | 否 |
+| /palletizing.v1.AlarmService/ListAlarms | Read | 是 | 否 | 否 | 否 | 否 |
+| /palletizing.v1.AlarmService/AcknowledgeAlarm | AcknowledgeAlarm | 是 | 是 | 是 | 是 | 否 |
+| /palletizing.v1.HistoryService/QueryEvents | Read | 是 | 否 | 否 | 否 | 否 |
+| /palletizing.v1.HistoryService/QueryTelemetry | Read | 是 | 否 | 否 | 否 | 否 |
+| /palletizing.v1.HistoryService/QueryAudit | Read | 是 | 否 | 否 | 否 | 否 |
+| /palletizing.v1.HistoryService/QueryProduction | Read | 是 | 否 | 否 | 否 | 否 |
+| /palletizing.v1.HistoryService/GetProductionStatistics | Read | 是 | 否 | 否 | 否 | 否 |
+| /palletizing.v1.SimulatorService/LoadScenario | InjectFault | 是 | 是 | 否 | 是 | 是 |
+| /palletizing.v1.SimulatorService/InjectFault | InjectFault | 是 | 是 | 否 | 是 | 是 |
+| /palletizing.v1.SimulatorService/ClearFault | InjectFault | 是 | 是 | 是 | 是 | 是 |
+
+SaveRecipe创建时recipe_id为空、无expected_version；编辑时recipe_id必填且expected_version=recipes.version，不能把参数版本当元数据版本。ArchiveRecipe同样使用metadata_version。User.Update使用users.version，并在安全属性变化时另提升auth_version。Task.Execute使用状态revision；Alarm.Acknowledge/ClearFault使用alarm.version；Robot.Update使用robot.version。LoadScenario要求全局串行、无活动任务，InjectFault创建/复用活动报警，无已有报警revision前置。
+
+Login为认证例外，无MutationContext，不重放含token回执。Logout有request_id但按会话安全重复撤销，不进入通用结果表。所有其他修改类都具有MutationContext，角色、操作者不能由请求自报。
+
+## 业务消息与使用约定
+
+- RecipeVersion保存选定方向与完整参数；任务携带不可变快照。TaskCommand只含START/PAUSE/RESUME/CANCEL，不能客户端指定完成/失败/重启恢复。
+- PalletProgress满托盘/禁用时current_layer=0、boxes_in_current_layer=0；完成整层与当前层区分。仿真加速场景显式标识，不作为性能数据。
+- RobotStreamMessage为snapshot/telemetry/event/heartbeat/resync_required的oneof。遥测附带task_id（空闲为空），boot_id+sample_seq用于样本新旧判断，持久event_seq用于重放；详见安全与一致性设计。
+- Task.GetCommandResult返回提交时的结果与快照，不保证等于当前任务；客户端再GetRobotSnapshot核对当前状态。
+- History.QueryProduction按completed_at事件时间筛选。统计actual_boxes=completed_task_boxes+partial_task_boxes，前者按查询时任务是否COMPLETED分类，后者含运行/取消/失败任务中的实际产量；分类可能随任务终态变化，但实际总箱数不变。completed_pallets只按已实际满侧增量。终态任务数量与自然/有效耗时按任务ended_at落入区间统计，界面明确标注与箱数事件口径不同。分页明细在首批水位下保持排序稳定；跨页持续变化需要刷新，不能声称全库快照永久不变。
+- CSV由客户端后台分页读取相同筛选并正确转义，不额外提供远程文件路径写接口。
+- QueryAudit只返回脱敏操作字段；可按actor_id筛选不意味着可模拟该用户。登录/账号维护审计不含密码、token或KDF秘密。
+
+## 验证边界
+
+协议测试锁定旧字段号、30方法策略覆盖、12个带context的修改接口、服务端流方向、oneof、optional presence、64位计数及领域状态词汇。真实RPC测试检查新增Robot.ListRobots与Task.CreateTask均返回UNIMPLEMENTED。此结果证明骨架与兼容性，不代表30方法均已业务实现。

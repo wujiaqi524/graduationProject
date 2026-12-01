@@ -18,7 +18,30 @@ if(BUILD_CLIENT AND BUILD_SERVER)
   add_test(NAME rpc_and_client_smoke COMMAND "${Python3_EXECUTABLE}"
     "${CMAKE_CURRENT_SOURCE_DIR}/integration/rpc_smoke.py"
     $<TARGET_FILE:palletizing_server> $<TARGET_FILE:capabilities_probe> $<TARGET_FILE:palletizing_client>
-    "${CMAKE_BINARY_DIR}/evidence")
+    "${CMAKE_BINARY_DIR}/evidence" $<TARGET_FILE:contract_probe>)
   set_tests_properties(rpc_and_client_smoke PROPERTIES TIMEOUT 35 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
 endif()
 set_tests_properties(sqlite_process_reopen PROPERTIES TIMEOUT 15)
+
+add_executable(domain_test unit/domain_test.cpp)
+target_link_libraries(domain_test PRIVATE palletizing_domain Qt6::Test)
+add_test(NAME domain_rules COMMAND domain_test)
+
+add_executable(migration_test unit/migration_test.cpp)
+target_link_libraries(migration_test PRIVATE palletizing_common Qt6::Test)
+add_test(NAME database_migrations COMMAND migration_test)
+add_executable(migration_probe unit/migration_probe.cpp)
+target_link_libraries(migration_probe PRIVATE palletizing_common)
+add_test(NAME concurrent_migration_processes COMMAND "${Python3_EXECUTABLE}"
+  "${CMAKE_CURRENT_SOURCE_DIR}/integration/migration_process.py" $<TARGET_FILE:migration_probe>)
+set_tests_properties(concurrent_migration_processes PROPERTIES TIMEOUT 20)
+
+add_executable(protocol_test unit/protocol_test.cpp)
+target_link_libraries(protocol_test PRIVATE palletizing_proto palletizing_domain Qt6::Test)
+add_test(NAME protocol_contract COMMAND protocol_test)
+add_executable(contract_probe unit/contract_probe.cpp)
+target_link_libraries(contract_probe PRIVATE palletizing_proto)
+
+add_executable(consistency_test unit/consistency_test.cpp)
+target_link_libraries(consistency_test PRIVATE palletizing_protocol_rules Qt6::Test)
+add_test(NAME idempotency_policy_rules COMMAND consistency_test)

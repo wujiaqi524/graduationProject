@@ -1,5 +1,6 @@
 import concurrent.futures, json, os, pathlib, queue, signal, sqlite3, subprocess, sys, tempfile, threading
-server_bin, probe, client, evidence = sys.argv[1:]
+server_bin, probe, client, evidence = sys.argv[1:5]
+contract_probe = sys.argv[5] if len(sys.argv) > 5 else None
 evidence = pathlib.Path(evidence); evidence.mkdir(parents=True, exist_ok=True)
 report = {"checks": []}
 with tempfile.TemporaryDirectory(prefix="毕业设计 RPC ") as temp:
@@ -23,6 +24,10 @@ with tempfile.TemporaryDirectory(prefix="毕业设计 RPC ") as temp:
         assert [r["robot_id"] for r in result["robots"]] == ["robot-001", "robot-002"]
         assert all(r["simulated"] and r["axis_count"] == 6 and "仿真" in r["name"] for r in result["robots"])
         report["capabilities"] = result
+        if contract_probe:
+            contract = subprocess.run([contract_probe,endpoint],capture_output=True,text=True,encoding="utf-8",timeout=5)
+            assert contract.returncode == 0, (contract.stdout,contract.stderr)
+            report["checks"].append("new contract RPCs explicitly return UNIMPLEMENTED; not advertised as ready")
         assert len(call("--robot-id", "robot-002")["robots"]) == 1
         call("--robot-id", "missing", code=5)
         call("--robot-id", "x"*129, code=3)

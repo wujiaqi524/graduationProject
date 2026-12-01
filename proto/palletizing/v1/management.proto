@@ -1,0 +1,94 @@
+syntax = "proto3";
+package palletizing.v1;
+import "palletizing/v1/types.proto";
+// S13 contract: these services are not registered by the current bootstrap server.
+// Authentication uses "authorization: Bearer <token>" metadata; no request can self-assert a role/user_id.
+service AuthService {
+  rpc Login(LoginRequest) returns (LoginResponse);
+  rpc Logout(LogoutRequest) returns (Empty);
+  rpc GetCurrentUser(Empty) returns (UserInfo);
+}
+message LoginRequest { string username = 1; string password = 2; }
+message LoginResponse { string session_token = 1; int64 expires_at_utc_ms = 2; UserInfo user = 3; }
+message LogoutRequest { MutationContext context = 1; }
+service UserService {
+  rpc ListUsers(ListUsersRequest) returns (ListUsersResponse);
+  rpc CreateUser(CreateUserRequest) returns (CreateUserResponse);
+  rpc UpdateUser(UpdateUserRequest) returns (UpdateUserResponse);
+}
+message ListUsersRequest { PageRequest page = 1; }
+message ListUsersResponse { repeated UserInfo users = 1; PageResult page = 2; }
+message CreateUserRequest { MutationContext context = 1; string username = 2; string display_name = 3;
+  string initial_password = 4; Role role = 5; }
+message CreateUserResponse { MutationResult result = 1; UserInfo user = 2; }
+message UpdateUserRequest { MutationContext context = 1; string user_id = 2;
+  optional Role role = 3; optional bool enabled = 4; optional string new_password = 5; optional string display_name = 6; }
+message UpdateUserResponse { MutationResult result = 1; UserInfo user = 2; }
+service RecipeService {
+  rpc ListRecipes(ListRecipesRequest) returns (ListRecipesResponse);
+  rpc GetRecipe(GetRecipeRequest) returns (RecipeVersion);
+  rpc SaveRecipe(SaveRecipeRequest) returns (SaveRecipeResponse);
+  rpc ArchiveRecipe(ArchiveRecipeRequest) returns (MutationResult);
+}
+message ListRecipesRequest { PageRequest page = 1; bool include_archived = 2; }
+message ListRecipesResponse { repeated RecipeVersion recipes = 1; PageResult page = 2; }
+message GetRecipeRequest { string recipe_id = 1; optional uint64 version = 2; }
+message SaveRecipeRequest { MutationContext context = 1; string recipe_id = 2; string name = 3; RecipeParameters parameters = 4; }
+message SaveRecipeResponse { MutationResult result = 1; RecipeVersion recipe = 2; }
+message ArchiveRecipeRequest { MutationContext context = 1; string recipe_id = 2; }
+service TaskService {
+  rpc CreateTask(CreateTaskRequest) returns (CreateTaskResponse);
+  rpc ExecuteTaskCommand(ExecuteTaskCommandRequest) returns (ExecuteTaskCommandResponse);
+  rpc GetTask(GetTaskRequest) returns (TaskSnapshot);
+  rpc ListTasks(ListTasksRequest) returns (ListTasksResponse);
+  rpc GetCommandResult(GetCommandResultRequest) returns (GetCommandResultResponse);
+}
+message CreateTaskRequest { MutationContext context = 1; string robot_id = 2; string recipe_id = 3;
+  uint64 recipe_version = 4; PalletTarget left = 5; PalletTarget right = 6; string source_task_id = 7; }
+message CreateTaskResponse { MutationResult result = 1; TaskSnapshot task = 2; }
+message ExecuteTaskCommandRequest { MutationContext context = 1; string robot_id = 2; string task_id = 3;
+  TaskCommand command = 4; string reason = 5; }
+message ExecuteTaskCommandResponse { MutationResult result = 1; TaskSnapshot task = 2; }
+message GetTaskRequest { string task_id = 1; string expected_robot_id = 2; }
+message ListTasksRequest { HistoryFilter filter = 1; repeated TaskStatus statuses = 2; }
+message ListTasksResponse { repeated TaskSnapshot tasks = 1; PageResult page = 2; }
+message GetCommandResultRequest { string request_id = 1; } // Scope is always the authenticated user.
+message GetCommandResultResponse { string request_id = 1; string method = 2; int32 grpc_code = 3;
+  ErrorDetail error = 4; MutationResult result = 5; TaskSnapshot task_at_commit = 6; }
+service AlarmService {
+  rpc ListAlarms(ListAlarmsRequest) returns (ListAlarmsResponse);
+  rpc AcknowledgeAlarm(AcknowledgeAlarmRequest) returns (AcknowledgeAlarmResponse);
+}
+message ListAlarmsRequest { HistoryFilter filter = 1; optional bool active = 2; optional bool acknowledged = 3; }
+message ListAlarmsResponse { repeated Alarm alarms = 1; PageResult page = 2; }
+message AcknowledgeAlarmRequest { MutationContext context = 1; string alarm_id = 2; string expected_robot_id = 3; }
+message AcknowledgeAlarmResponse { MutationResult result = 1; Alarm alarm = 2; }
+service HistoryService {
+  rpc QueryEvents(QueryEventsRequest) returns (QueryEventsResponse);
+  rpc QueryTelemetry(QueryTelemetryRequest) returns (QueryTelemetryResponse);
+  rpc QueryAudit(QueryAuditRequest) returns (QueryAuditResponse);
+  rpc QueryProduction(QueryProductionRequest) returns (QueryProductionResponse);
+  rpc GetProductionStatistics(GetProductionStatisticsRequest) returns (ProductionStatistics);
+}
+message QueryEventsRequest { HistoryFilter filter = 1; uint64 after_event_seq = 2; }
+message QueryEventsResponse { repeated BusinessEvent events = 1; PageResult page = 2; }
+message QueryTelemetryRequest { HistoryFilter filter = 1; }
+message QueryTelemetryResponse { repeated TelemetrySample samples = 1; PageResult page = 2; }
+message QueryAuditRequest { HistoryFilter filter = 1; string actor_id = 2; string request_id = 3; }
+message QueryAuditResponse { repeated AuditEntry entries = 1; PageResult page = 2; }
+message QueryProductionRequest { HistoryFilter filter = 1; }
+message QueryProductionResponse { repeated ProductionRecord records = 1; PageResult page = 2; }
+message GetProductionStatisticsRequest { string robot_id = 1; TimeRange time = 2; }
+message ProductionStatistics {
+  uint64 actual_boxes = 1; uint64 completed_task_boxes = 2; uint64 partial_task_boxes = 3;
+  uint64 completed_pallets = 4; uint64 terminal_tasks = 5; uint64 task_effective_run_ms = 6;
+  uint64 task_natural_elapsed_ms = 7;
+}
+service SimulatorService {
+  rpc LoadScenario(LoadScenarioRequest) returns (MutationResult);
+  rpc InjectFault(InjectFaultRequest) returns (MutationResult);
+  rpc ClearFault(ClearFaultRequest) returns (MutationResult);
+}
+message LoadScenarioRequest { MutationContext context = 1; bytes scenario_json_utf8 = 2; uint64 seed = 3; bool accelerated = 4; }
+message InjectFaultRequest { MutationContext context = 1; string robot_id = 2; string code = 3; bool blocking = 4; }
+message ClearFaultRequest { MutationContext context = 1; string robot_id = 2; string alarm_id = 3; }
