@@ -1,0 +1,39 @@
+{
+  "checks": [
+    "two identities, filtered identity, NOT_FOUND, INVALID_ARGUMENT, protocol mismatch",
+    "12 concurrent independent probe processes return consistent metadata",
+    "GUI queries actual server, displays metadata, renders screenshot, persists endpoint",
+    "offline endpoint causes explicit client failure; bounded exit",
+    "server auto shutdown and restart with persisted DB; stable identities"
+  ],
+  "server": {
+    "endpoint": "127.0.0.1:45639",
+    "event": "server_ready",
+    "robots": 2,
+    "version": "0.1.0"
+  },
+  "capabilities": {
+    "error": "",
+    "grpc_code": 0,
+    "ok": true,
+    "protocol_major": 1,
+    "robots": [
+      {
+        "axis_count": 6,
+        "name": "仿真码垛机器人 01",
+        "robot_id": "robot-001",
+        "simulated": true
+      },
+      {
+        "axis_count": 6,
+        "name": "仿真码垛机器人 02",
+        "robot_id": "robot-002",
+        "simulated": true
+      }
+    ],
+    "server_version": "0.1.0"
+  },
+  "client_stdout": "CLIENT_SMOKE_PASS",
+  "server_exit": 0,
+  "server_stderr": ""
+}

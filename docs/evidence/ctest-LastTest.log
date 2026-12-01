@@ -1,0 +1,113 @@
+Start testing: Dec 01 10:11 CST
+----------------------------------------------------------
+1/4 Testing: sqlite_process_reopen
+1/4 Test: sqlite_process_reopen
+Command: "/usr/bin/python3" "/mnt/c/Users/HC2026071403/Desktop/graduationProject/tests/integration/sqlite_reopen.py" "/tmp/graduation-final 中文/build-full/bin/sqlite_probe"
+Directory: /tmp/graduation-final 中文/build-full/tests
+"sqlite_process_reopen" start time: Dec 01 10:11 CST
+Output:
+----------------------------------------------------------
+PASS: distinct processes write/reopen/read/upsert UTF-8 values; missing key and unwritable path rejected
+<end of output>
+Test time =   0.36 sec
+----------------------------------------------------------
+Test Passed.
+"sqlite_process_reopen" end time: Dec 01 10:11 CST
+"sqlite_process_reopen" time elapsed: 00:00:00
+----------------------------------------------------------
+
+2/4 Testing: server_invalid_endpoint
+2/4 Test: server_invalid_endpoint
+Command: "/tmp/graduation-final 中文/build-full/bin/palletizing_server" "--listen" "0.0.0.0:50051"
+Directory: /tmp/graduation-final 中文/build-full/tests
+"server_invalid_endpoint" start time: Dec 01 10:11 CST
+Output:
+----------------------------------------------------------
+Invalid loopback endpoint or run duration
+<end of output>
+Test time =   0.05 sec
+----------------------------------------------------------
+Test Passed.
+"server_invalid_endpoint" end time: Dec 01 10:11 CST
+"server_invalid_endpoint" time elapsed: 00:00:00
+----------------------------------------------------------
+
+3/4 Testing: chart_render
+3/4 Test: chart_render
+Command: "/tmp/graduation-final 中文/build-full/bin/chart_test"
+Directory: /tmp/graduation-final 中文/build-full/tests
+"chart_render" start time: Dec 01 10:11 CST
+Output:
+----------------------------------------------------------
+********* Start testing of ChartTest *********
+Config: Using QtTest library 6.4.2, Qt 6.4.2 (x86_64-little_endian-lp64 shared (dynamic) release build; by GCC 13.2.0), ubuntu 24.04
+PASS   : ChartTest::initTestCase()
+QWARN  : ChartTest::renderCurve() This plugin does not support propagateSizeHints()
+QWARN  : ChartTest::renderCurve() This plugin does not support propagateSizeHints()
+PASS   : ChartTest::renderCurve()
+PASS   : ChartTest::cleanupTestCase()
+Totals: 3 passed, 0 failed, 0 skipped, 0 blacklisted, 258ms
+********* Finished testing of ChartTest *********
+<end of output>
+Test time =   0.37 sec
+----------------------------------------------------------
+Test Passed.
+"chart_render" end time: Dec 01 10:11 CST
+"chart_render" time elapsed: 00:00:00
+----------------------------------------------------------
+
+4/4 Testing: rpc_and_client_smoke
+4/4 Test: rpc_and_client_smoke
+Command: "/usr/bin/python3" "/mnt/c/Users/HC2026071403/Desktop/graduationProject/tests/integration/rpc_smoke.py" "/tmp/graduation-final 中文/build-full/bin/palletizing_server" "/tmp/graduation-final 中文/build-full/bin/capabilities_probe" "/tmp/graduation-final 中文/build-full/bin/palletizing_client" "/tmp/graduation-final 中文/build-full/evidence"
+Directory: /tmp/graduation-final 中文/build-full/tests
+"rpc_and_client_smoke" start time: Dec 01 10:11 CST
+Output:
+----------------------------------------------------------
+{
+  "checks": [
+    "two identities, filtered identity, NOT_FOUND, INVALID_ARGUMENT, protocol mismatch",
+    "12 concurrent independent probe processes return consistent metadata",
+    "GUI queries actual server, displays metadata, renders screenshot, persists endpoint",
+    "offline endpoint causes explicit client failure; bounded exit",
+    "server auto shutdown and restart with persisted DB; stable identities"
+  ],
+  "server": {
+    "endpoint": "127.0.0.1:45639",
+    "event": "server_ready",
+    "robots": 2,
+    "version": "0.1.0"
+  },
+  "capabilities": {
+    "error": "",
+    "grpc_code": 0,
+    "ok": true,
+    "protocol_major": 1,
+    "robots": [
+      {
+        "axis_count": 6,
+        "name": "仿真码垛机器人 01",
+        "robot_id": "robot-001",
+        "simulated": true
+      },
+      {
+        "axis_count": 6,
+        "name": "仿真码垛机器人 02",
+        "robot_id": "robot-002",
+        "simulated": true
+      }
+    ],
+    "server_version": "0.1.0"
+  },
+  "client_stdout": "CLIENT_SMOKE_PASS",
+  "server_exit": 0,
+  "server_stderr": ""
+}
+<end of output>
+Test time =   5.09 sec
+----------------------------------------------------------
+Test Passed.
+"rpc_and_client_smoke" end time: Dec 01 10:11 CST
+"rpc_and_client_smoke" time elapsed: 00:00:05
+----------------------------------------------------------
+
+End testing: Dec 01 10:11 CST

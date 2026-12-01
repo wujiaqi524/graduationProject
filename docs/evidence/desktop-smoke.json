@@ -1,0 +1,12 @@
+{
+  "platform": "WSLg xcb native window",
+  "exit_code": 0,
+  "stdout": "CLIENT_SMOKE_PASS\n",
+  "stderr": "",
+  "server": {
+    "endpoint": "127.0.0.1:45417",
+    "event": "server_ready",
+    "robots": 2,
+    "version": "0.1.0"
+  }
+}

@@ -1,0 +1,5 @@
+add_library(palletizing_service robot_service.cpp)
+target_link_libraries(palletizing_service PUBLIC palletizing_proto palletizing_simulator palletizing_common)
+add_executable(palletizing_server main.cpp)
+target_link_libraries(palletizing_server PRIVATE palletizing_service)
+install(TARGETS palletizing_server RUNTIME DESTINATION bin)

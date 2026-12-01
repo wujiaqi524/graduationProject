@@ -1,0 +1,11 @@
+/build*/
+/out/
+/runtime/
+CMakeUserPresets.json
+*.db
+*.db-*
+*.sqlite*
+*.user
+*.pem
+*.key
+__pycache__/

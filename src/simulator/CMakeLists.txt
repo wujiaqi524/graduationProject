@@ -1,0 +1,2 @@
+add_library(palletizing_simulator robot_registry.cpp)
+target_link_libraries(palletizing_simulator PUBLIC palletizing_domain)

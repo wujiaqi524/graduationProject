@@ -1,0 +1,18 @@
+{
+  "osVersion": "10.0.26200.0",
+  "cmake": "cmake version 4.3.1-msvc1\r\n\r\nCMake suite maintained and supported by Kitware (kitware.com/cmake).",
+  "ninja": "1.13.2",
+  "git": "git version 2.55.0.windows.3",
+  "compiler": "Microsoft (R) C/C++ Optimizing Compiler Version 19.51.36252 for x64\r\n版权所有(C) Microsoft Corporation。保留所有权利。\r\n\r\n编译器扫描遍数:\r\n D:\\vs\\vs2026\\VC\\Tools\\MSVC\\14.51.36231\\bin\\Hostx64\\x64\\cl.exe:        版本 19.51.36252.0\r\n D:\\vs\\vs2026\\VC\\Tools\\MSVC\\14.51.36231\\bin\\Hostx64\\x64\\c1.dll:        版本 19.51.36252.0\r\n D:\\vs\\vs2026\\VC\\Tools\\MSVC\\14.51.36231\\bin\\Hostx64\\x64\\c1xx.dll:      版本 19.51.36252.0\r\n D:\\vs\\vs2026\\VC\\Tools\\MSVC\\14.51.36231\\bin\\Hostx64\\x64\\c2.dll:        版本 19.51.36252.0\r\n D:\\vs\\vs2026\\VC\\Tools\\MSVC\\14.51.36231\\bin\\Hostx64\\x64\\c1xx.dll:      版本 19.51.36252.0\r\n D:\\vs\\vs2026\\VC\\Tools\\MSVC\\14.51.36231\\bin\\Hostx64\\x64\\link.exe:      版本 14.51.36252.0\r\n D:\\vs\\vs2026\\VC\\Tools\\MSVC\\14.51.36231\\bin\\Hostx64\\x64\\mspdb140.dll:  版本 14.51.36252.0\r\n D:\\vs\\vs2026\\VC\\Tools\\MSVC\\14.51.36231\\bin\\Hostx64\\x64\\2052\\clui.dll: 版本 19.51.36252.0\r\n\r\ncl: 命令行 error D8003 :缺少源文件名",
+  "qtSuites": [
+    "android_armv7",
+    "android_x86",
+    "mingw53_32"
+  ],
+  "sdkRoot": "D:\\Windows Kits\\10\\",
+  "sdkIncludes": [
+    "10.0.19041.0",
+    "10.0.26100.0"
+  ],
+  "scriptParseErrors": []
+}

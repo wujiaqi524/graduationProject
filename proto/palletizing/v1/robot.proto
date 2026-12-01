@@ -1,0 +1,23 @@
+syntax = "proto3";
+package palletizing.v1;
+// Bootstrap query only. Mutating APIs/authentication follow in S11-S20.
+service RobotService {
+  rpc GetCapabilities(GetCapabilitiesRequest) returns (GetCapabilitiesResponse);
+}
+message GetCapabilitiesRequest {
+  string robot_id = 1; // Empty: list all; otherwise require this stable identity.
+  uint32 protocol_major = 2; // 0: discover; 1: require v1.
+}
+message RobotCapability {
+  string robot_id = 1;
+  string name = 2;
+  string group = 3;
+  uint32 axis_count = 4;
+  bool simulated = 5;
+}
+message GetCapabilitiesResponse {
+  string server_version = 1;
+  uint32 protocol_major = 2;
+  repeated RobotCapability robots = 3;
+  repeated string features = 4; // Only features actually implemented.
+}
