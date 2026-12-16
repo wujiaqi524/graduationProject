@@ -1,0 +1,55 @@
+{
+  "stage": "S17 backend",
+  "base_commit": "606249b04f13a7ee512f8644c625ae3e038879b0",
+  "checked_utc": "2026-12-16T06:36:58.420439+00:00",
+  "wsl": {
+    "build": "passed",
+    "ctest_passed": 13,
+    "ctest_total": 13,
+    "rpc_assertions": 485,
+    "openssl": "3.0.13",
+    "pbkdf2_iterations": 600000,
+    "pbkdf2_vector_elapsed_ms": 325
+  },
+  "windows": {
+    "build": "passed",
+    "ctest_passed": 13,
+    "ctest_total": 13,
+    "rpc_assertions": 485,
+    "openssl": "3.6.5",
+    "pbkdf2_iterations": 600000,
+    "pbkdf2_vector_elapsed_ms": 319,
+    "auth_unit_slots_including_init_cleanup_passed": 8,
+    "key_permissions": "current user + SYSTEM, protected DACL; validated on create/read"
+  },
+  "server_only": {
+    "clean_build": "passed",
+    "rpc_assertions": 485,
+    "build_client": false,
+    "build_testing": false,
+    "links_widgets": false,
+    "links_charts": false,
+    "links_x_sdk": false
+  },
+  "implemented_rpc_methods": 7,
+  "auth_gated_unimplemented_business_methods": 23,
+  "schema_version": 1,
+  "formal_administrator_created": false,
+  "not_completed": [
+    "client login/user-management UI",
+    "S18 configurable robot metadata",
+    "S19 recipes",
+    "S20 audit query and common pagination",
+    "task execution and live telemetry",
+    "TLS and cross-machine deployment",
+    "FT01-FT30 full end-to-end acceptance",
+    "8-hour performance"
+  ],
+  "post_full_suite_change": {
+    "description": "Rename shadowed local directory variable to keyDirectory in runtime_config.cpp; behavior unchanged",
+    "wsl_build": "passed",
+    "windows_build": "passed",
+    "wsl_targeted_runtime_tests": "2/2 passed",
+    "windows_targeted_runtime_tests": "2/2 passed"
+  }
+}

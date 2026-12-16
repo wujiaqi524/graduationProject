@@ -36,7 +36,7 @@ private slots:
         QVERIFY(loadServerConfig(file,{{"database",temp.filePath("override.db")}},&config).ok());
         QCOMPARE(config.databasePath,temp.filePath("override.db"));
         for (const auto& invalid : {QByteArray(R"({"listen":"0.0.0.0:1"})"),QByteArray(R"({"db_queue_capacity":0})"),
-             QByteArray(R"({"run_for_ms":1.5})"),QByteArray(R"({"log_backups":true})"),QByteArray(R"({"password":"SECRET_MUST_NOT_LEAK"})")}) {
+             QByteArray(R"({"run_for_ms":1.5})"),QByteArray(R"({"log_backups":true})"),QByteArray(R"({"password_iterations":599999})"),QByteArray(R"({"session_ttl_seconds":0})"),QByteArray(R"({"database":"server.db","auth_key_file":"server.db-wal"})"),QByteArray(R"({"password":"SECRET_MUST_NOT_LEAK"})")}) {
             save(file,invalid); const auto result=loadServerConfig(file,{},&config);
             QCOMPARE(result.code,RuntimeCode::InvalidConfiguration);QVERIFY(!result.message.contains("SECRET_MUST_NOT_LEAK"));
         }

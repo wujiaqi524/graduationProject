@@ -15,6 +15,6 @@ int main(int argc,char** argv) {
     palletizing::v1::CreateTaskRequest createRequest; palletizing::v1::CreateTaskResponse createReply;
     auto r=robots->ListRobots(&rctx,listRequest,&listReply);
     auto t=tasks->CreateTask(&tctx,createRequest,&createReply);
-    if(r.error_code()!=grpc::StatusCode::UNIMPLEMENTED || t.error_code()!=grpc::StatusCode::UNIMPLEMENTED) return 1;
-    std::cout<<"CONTRACT_UNIMPLEMENTED_CONFIRMED"<<std::endl; return 0;
+    if(r.error_code()!=grpc::StatusCode::UNAUTHENTICATED || t.error_code()!=grpc::StatusCode::UNAUTHENTICATED) return 1;
+    std::cout<<"PROTECTED_CONTRACT_UNAUTHENTICATED_CONFIRMED"<<std::endl; return 0;
 }

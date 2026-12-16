@@ -1,0 +1,26 @@
+Internal ctest changing into directory: /home/zx/.cache/graduationProject/build-wsl-debug
+Test project /home/zx/.cache/graduationProject/build-wsl-debug
+    Start 12: authentication_unit
+1/1 Test #12: authentication_unit ..............***Failed    5.70 sec
+********* Start testing of AuthTest *********
+Config: Using QtTest library 6.4.2, Qt 6.4.2 (x86_64-little_endian-lp64 shared (dynamic) release build; by GCC 13.2.0), ubuntu 24.04
+PASS   : AuthTest::initTestCase()
+QINFO  : AuthTest::cryptoVectorsAndPrivateKeys() PBKDF2-HMAC-SHA256 iterations=600000 elapsed_ms= 222
+PASS   : AuthTest::cryptoVectorsAndPrivateKeys()
+PASS   : AuthTest::initializeLoginExpiryAndLogout()
+PASS   : AuthTest::rolesRevocationAndReplay()
+PASS   : AuthTest::concurrentUpdatesAndStorageRollback()
+FAIL!  : AuthTest::cursorScopeKeyLossAndLimiter() '!page.page().next_page_token().empty()' returned FALSE. ()
+   Loc: [/mnt/c/Users/HC2026071403/Desktop/graduationProject/tests/unit/auth_test.cpp(132)]
+PASS   : AuthTest::cleanupTestCase()
+Totals: 6 passed, 1 failed, 0 skipped, 0 blacklisted, 5664ms
+********* Finished testing of AuthTest *********
+
+
+0% tests passed, 1 tests failed out of 1
+
+Total Test time (real) =   5.70 sec
+
+The following tests FAILED:
+	 12 - authentication_unit (Failed)
+Errors while running CTest

@@ -1,0 +1,14 @@
+{
+  "src/server/auth_crypto.cpp": "6546cce39b268fb4d69a3cc5045a2efc32cb854358ec527e20d3b6e1f6fb6648",
+  "src/server/auth_crypto.h": "9c90c052ad650154bdc830aff2f3af33350a78132b201f912908ff8d43a9d4a3",
+  "src/server/auth_manager.cpp": "0bda0c59d62cc650f3423c038c6da03bbedaee235df5bd87d6a67f24d7952f35",
+  "src/server/auth_manager.h": "c110dd0453bd8612c6d9851f7b5763c587a687e0e9e586fae08c202b6ba5fec4",
+  "src/server/auth_services.cpp": "b6fbf00dd356e3b19854a52ab7da12c4dda281a7cfd4fe192a256a11e188109d",
+  "src/server/auth_services.h": "41ad1ffc10cf8d790f0c3ceaa49395ece0e5c46308dc86a53d52aa272d7894bf",
+  "src/server/main.cpp": "98558be0d8a5a6db4f63404486c6b4e9e30f2edecf32fc0668efdf90770e923b",
+  "src/server/robot_service.cpp": "ec858a5974d8e220fa28b9fa82f2ca05d2b73df673d4d2fe89a5bc37a3cca2ba",
+  "src/server/runtime_config.cpp": "5c6621aa7d79145a4835246a98b81a8b6cf25a91ce5051c39d12760c9cc95b40",
+  "tests/integration/auth_process.py": "a112293c420f2c0432c1b83f2b85c357bf7eee9ba68463a1e55ab32de07150b0",
+  "tests/integration/auth_rpc_probe.cpp": "5b16984df9e3df281c2af88e53e56f19cf98921afd1a5a29b77342d4120fb748",
+  "tests/unit/auth_test.cpp": "3635f3859bf10e018f710e1d7e2ca570b793480ac8185e9a124169328b0517ee"
+}

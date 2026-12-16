@@ -55,3 +55,18 @@ if(BUILD_SERVER)
     $<TARGET_FILE:palletizing_server> $<TARGET_FILE:capabilities_probe> "${CMAKE_BINARY_DIR}/evidence")
   set_tests_properties(server_runtime_unit server_runtime_process PROPERTIES TIMEOUT 35)
 endif()
+
+if(BUILD_SERVER)
+  add_executable(auth_test unit/auth_test.cpp)
+  target_link_libraries(auth_test PRIVATE palletizing_auth Qt6::Test)
+  add_test(NAME authentication_unit COMMAND auth_test)
+  set_tests_properties(authentication_unit PROPERTIES TIMEOUT 60)
+endif()
+if(BUILD_SERVER)
+  add_executable(auth_rpc_probe integration/auth_rpc_probe.cpp)
+  target_link_libraries(auth_rpc_probe PRIVATE palletizing_proto Qt6::Core)
+  add_test(NAME authentication_rpc_process COMMAND "${Python3_EXECUTABLE}"
+    "${CMAKE_CURRENT_SOURCE_DIR}/integration/auth_process.py" $<TARGET_FILE:palletizing_server>
+    $<TARGET_FILE:auth_rpc_probe> "${CMAKE_BINARY_DIR}/evidence")
+  set_tests_properties(authentication_rpc_process PROPERTIES TIMEOUT 100)
+endif()

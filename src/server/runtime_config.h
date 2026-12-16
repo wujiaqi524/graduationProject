@@ -4,7 +4,9 @@
 namespace palletizing {
 struct ServerConfig {
     QString listen = QStringLiteral("127.0.0.1:50051");
-    QString dataDirectory, databasePath, logPath;
+    QString dataDirectory, databasePath, logPath, authKeyPath;
+    int passwordIterations=600000;
+    qint64 sessionTtlSeconds=28800;
     qint64 logMaxBytes = 1024 * 1024;
     int logBackups = 3, queueCapacity = 128, busyTimeoutMs = 2000, shutdownGraceMs = 2000;
     qint64 runForMs = 0;

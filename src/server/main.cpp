@@ -1,4 +1,5 @@
 #include "server/robot_service.h"
+#include "server/auth_services.h"
 #include "server/runtime_config.h"
 #include "server/structured_logger.h"
 #include "server/database_executor.h"
@@ -15,6 +16,7 @@
 #include <csignal>
 #include <iostream>
 #include <thread>
+#include <limits>
 namespace {
 volatile std::sig_atomic_t stopping = 0;
 void requestStop(int) { stopping = 1; }
@@ -27,6 +29,8 @@ int fail(const char* code, const QString& message, int exitCode) {
 int main(int argc, char** argv) {
     QCoreApplication app(argc, argv);
     QCoreApplication::setApplicationVersion(palletizing::kServerVersion);
+    QCoreApplication::setOrganizationName("GraduationProject");
+    QCoreApplication::setApplicationName("palletizing_server");
     QCommandLineParser parser;
     parser.setApplicationDescription("Simulated device server infrastructure (loopback only)");
     parser.addHelpOption(); parser.addVersionOption();
@@ -36,10 +40,12 @@ int main(int argc, char** argv) {
     parser.addOption({"data-dir", "Runtime data directory (relative to cwd)", "path"});
     parser.addOption({"log-file", "Structured JSONL log path (relative to cwd)", "path"});
     parser.addOption({"run-for-ms", "Automatic shutdown duration in milliseconds (0=unlimited)", "ms"});
+    parser.addOption({"auth-key-file","Private authentication keyring path (relative to cwd)","path"});
+    parser.addOption({"initialize-admin","One-time local initialization; reads password/display_name JSON from stdin, then exits","username"});
     parser.process(app);
     QMap<QString,QString> overrides;
     for (const auto& item : {std::pair<const char*,const char*>{"listen","listen"}, {"database","database"},
-                            {"data-dir","data_directory"}, {"log-file","log_file"}, {"run-for-ms","run_for_ms"}})
+                            {"data-dir","data_directory"}, {"log-file","log_file"}, {"run-for-ms","run_for_ms"}, {"auth-key-file","auth_key_file"}})
         if (parser.isSet(item.first)) overrides[item.second] = parser.value(item.first);
     palletizing::ServerConfig config;
     const auto configured = palletizing::loadServerConfig(parser.value("config"), overrides, &config);
@@ -66,7 +72,45 @@ int main(int argc, char** argv) {
             palletizing::RuntimeCode::StorageFailure, "Cannot persist server version");
     }).get();
     if (!stored.ok()) return fail(palletizing::runtimeCodeName(stored.code), stored.message, 3);
-    palletizing::RobotService service;
+    const auto accounts=database.submit([](QSqlDatabase& db) {
+        QSqlQuery q(db);if(!q.exec("SELECT count(*) FROM users")||!q.next())return palletizing::RuntimeResult::failure(palletizing::RuntimeCode::StorageFailure,"Cannot check account initialization");
+        return palletizing::RuntimeResult::success(q.value(0));
+    },palletizing::DatabaseWorkMode::ReadOnly).get();
+    if(!accounts.ok())return fail("STORAGE_FAILURE","Cannot check account initialization",3);
+    const bool initialized=accounts.value.toLongLong()>0;
+    if(parser.isSet("initialize-admin") && initialized)return fail("ALREADY_INITIALIZED","Administrator initialization already completed",6);
+    palletizing::AuthKeys keys;QString keyError;
+    try {
+        if(!keys.load(config.authKeyPath,parser.isSet("initialize-admin"),&keyError) || (initialized&&!keys.available()))
+            return fail("KEY_FAILURE","Authentication key file missing, invalid or not private",6);
+    }catch(...){return fail("KEY_FAILURE","Cannot initialize authentication keys",6);}
+    std::unique_ptr<palletizing::AuthManager> authOwner;
+    try {authOwner=std::make_unique<palletizing::AuthManager>(database,std::move(keys),palletizing::AuthOptions{config.passwordIterations,config.sessionTtlSeconds*1000});}
+    catch(...){return fail("AUTH_FAILURE","Cannot initialize authentication runtime",6);}
+    auto& authentication=*authOwner;
+    if(parser.isSet("initialize-admin")) {
+        // Passwords are never accepted in argv, environment variables or configuration.
+        std::string input;char value;
+        while(std::cin.get(value)) {input.push_back(value);if(input.size()>4096)return fail("INVALID_INITIALIZATION","Initialization input exceeds limit",2);}
+        const auto document=QJsonDocument::fromJson(QByteArray::fromStdString(input));
+        if(!document.isObject())return fail("INVALID_INITIALIZATION","Expected initialization JSON on stdin",2);
+        const auto object=document.object();
+        if(object.size()!=2 || !object["password"].isString() || !object["display_name"].isString())return fail("INVALID_INITIALIZATION","Expected password and display_name fields",2);
+        try {
+            const auto result=authentication.initializeAdmin(parser.value("initialize-admin").toStdString(),object["password"].toString().toStdString(),object["display_name"].toString().toStdString());
+            if(!result.ok())return fail("INITIALIZATION_REFUSED",QString::fromStdString(result.message),6);
+        }catch(...){return fail("INITIALIZATION_FAILED","Administrator initialization failed",6);}
+        std::cout << "{\"event\":\"administrator_initialized\"}" << std::endl;
+        database.shutdown();return 0;
+    }
+    palletizing::RobotService service(authentication);
+    palletizing::AuthService authService(authentication);
+    palletizing::UserService userService(authentication);
+    palletizing::ProtectedRecipeService recipeService(authentication);
+    palletizing::ProtectedTaskService taskService(authentication);
+    palletizing::ProtectedAlarmService alarmService(authentication);
+    palletizing::ProtectedHistoryService historyService(authentication);
+    palletizing::ProtectedSimulatorService simulatorService(authentication);
     grpc::ServerBuilder builder;
     builder.SetSyncServerOption(grpc::ServerBuilder::NUM_CQS, 1);
     builder.SetSyncServerOption(grpc::ServerBuilder::MIN_POLLERS, 1);
@@ -75,6 +119,9 @@ int main(int argc, char** argv) {
     int selectedPort = 0;
     builder.AddListeningPort(config.listen.toStdString(), grpc::InsecureServerCredentials(), &selectedPort);
     builder.RegisterService(&service);
+    builder.RegisterService(&authService);builder.RegisterService(&userService);
+    builder.RegisterService(&recipeService);builder.RegisterService(&taskService);builder.RegisterService(&alarmService);
+    builder.RegisterService(&historyService);builder.RegisterService(&simulatorService);
     auto server = builder.BuildAndStart();
     if (!server || selectedPort == 0) {
         logger.write("error","listen_failed",{{"error_code","LISTEN_FAILED"}});
@@ -87,7 +134,7 @@ int main(int argc, char** argv) {
         server->Shutdown(); return fail("LOG_FAILURE", "Cannot write readiness record", 3);
     }
     const QJsonObject ready{{"event","server_ready"},{"endpoint",endpoint},{"version",palletizing::kServerVersion},
-                            {"robots",2},{"database",config.databasePath},{"log_file",config.logPath},
+                            {"robots",2},{"auth_initialized",initialized},{"database",config.databasePath},{"log_file",config.logPath},
                             {"schema_version",metadata["schema_version"].toInt()},{"journal_mode",metadata["journal_mode"].toString()}};
     std::cout << QJsonDocument(ready).toJson(QJsonDocument::Compact).constData() << std::endl;
     const auto started = std::chrono::steady_clock::now();

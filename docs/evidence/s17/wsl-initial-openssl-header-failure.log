@@ -1,0 +1,42 @@
+[0/1] Re-running CMake...
+-- Found OpenSSL: /home/zx/.local/share/graduationProject/sysroot/usr/lib/x86_64-linux-gnu/libcrypto.a (found version "3.0.13") found components: Crypto 
+-- Configuring done (10.9s)
+-- Generating done (0.3s)
+-- Build files have been written to: /home/zx/.cache/graduationProject/build-wsl-debug
+[1/58] Generating generated/palletizing/v1/robot.pb.cc, generated/palletizing/v1/robot.pb.h, generated/palletizing/v1/robot.grpc.pb.cc, generated/palletizing/v1/robot.grpc.pb.h
+[2/58] Generating generated/palletizing/v1/types.pb.cc, generated/palletizing/v1/types.pb.h, generated/palletizing/v1/types.grpc.pb.cc, generated/palletizing/v1/types.grpc.pb.h
+[3/58] Generating generated/palletizing/v1/management.pb.cc, generated/palletizing/v1/management.pb.h, generated/palletizing/v1/management.grpc.pb.cc, generated/palletizing/v1/management.grpc.pb.h
+[4/58] Automatic MOC for target palletizing_server_runtime
+[5/57] Building CXX object proto/CMakeFiles/palletizing_proto.dir/generated/palletizing/v1/types.grpc.pb.cc.o
+[6/57] Building CXX object proto/CMakeFiles/palletizing_proto.dir/generated/palletizing/v1/types.pb.cc.o
+[7/57] Building CXX object proto/CMakeFiles/palletizing_proto.dir/generated/palletizing/v1/robot.pb.cc.o
+[8/57] Building CXX object proto/CMakeFiles/palletizing_proto.dir/generated/palletizing/v1/robot.grpc.pb.cc.o
+[9/57] Building CXX object proto/CMakeFiles/palletizing_proto.dir/generated/palletizing/v1/management.pb.cc.o
+[10/57] Building CXX object src/protocol/CMakeFiles/palletizing_protocol_rules.dir/command_fingerprint.cpp.o
+[11/57] Building CXX object proto/CMakeFiles/palletizing_proto.dir/generated/palletizing/v1/management.grpc.pb.cc.o
+[12/57] Linking CXX static library proto/libpalletizing_proto.a
+[13/57] Linking CXX static library src/protocol/libpalletizing_protocol_rules.a
+[14/57] Building CXX object src/server/CMakeFiles/palletizing_server_runtime.dir/runtime_config.cpp.o
+[15/57] Linking CXX static library src/server/libpalletizing_server_runtime.a
+[16/57] Automatic MOC for target palletizing_auth
+[17/57] Building CXX object src/server/CMakeFiles/palletizing_auth.dir/palletizing_auth_autogen/mocs_compilation.cpp.o
+[18/57] Automatic MOC for target palletizing_client_ui
+[19/57] Building CXX object src/server/CMakeFiles/palletizing_auth.dir/auth_crypto.cpp.o
+FAILED: src/server/CMakeFiles/palletizing_auth.dir/auth_crypto.cpp.o 
+/usr/bin/c++ -DQT_CORE_LIB -DQT_SQL_LIB -I/home/zx/.cache/graduationProject/build-wsl-debug/src/server/palletizing_auth_autogen/include -I/mnt/c/Users/HC2026071403/Desktop/graduationProject/src/common/.. -I/home/zx/.cache/graduationProject/build-wsl-debug/proto/generated -I/mnt/c/Users/HC2026071403/Desktop/graduationProject/src/domain/.. -isystem /usr/include/x86_64-linux-gnu/qt6/QtCore -isystem /usr/include/x86_64-linux-gnu/qt6 -isystem /usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt6/QtSql -isystem /home/zx/.local/share/graduationProject/sysroot/usr/include -g -std=c++17 -Wall -Wextra -Wpedantic -fPIC -MD -MT src/server/CMakeFiles/palletizing_auth.dir/auth_crypto.cpp.o -MF src/server/CMakeFiles/palletizing_auth.dir/auth_crypto.cpp.o.d -o src/server/CMakeFiles/palletizing_auth.dir/auth_crypto.cpp.o -c /mnt/c/Users/HC2026071403/Desktop/graduationProject/src/server/auth_crypto.cpp
+In file included from /home/zx/.local/share/graduationProject/sysroot/usr/include/openssl/crypto.h:20,
+                 from /mnt/c/Users/HC2026071403/Desktop/graduationProject/src/server/auth_crypto.cpp:2:
+/home/zx/.local/share/graduationProject/sysroot/usr/include/openssl/macros.h:14:10: fatal error: openssl/opensslconf.h: No such file or directory
+   14 | #include <openssl/opensslconf.h>
+      |          ^~~~~~~~~~~~~~~~~~~~~~~
+compilation terminated.
+[20/57] Building CXX object src/server/CMakeFiles/palletizing_auth.dir/auth_manager.cpp.o
+FAILED: src/server/CMakeFiles/palletizing_auth.dir/auth_manager.cpp.o 
+/usr/bin/c++ -DQT_CORE_LIB -DQT_SQL_LIB -I/home/zx/.cache/graduationProject/build-wsl-debug/src/server/palletizing_auth_autogen/include -I/mnt/c/Users/HC2026071403/Desktop/graduationProject/src/common/.. -I/home/zx/.cache/graduationProject/build-wsl-debug/proto/generated -I/mnt/c/Users/HC2026071403/Desktop/graduationProject/src/domain/.. -isystem /usr/include/x86_64-linux-gnu/qt6/QtCore -isystem /usr/include/x86_64-linux-gnu/qt6 -isystem /usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt6/QtSql -isystem /home/zx/.local/share/graduationProject/sysroot/usr/include -g -std=c++17 -Wall -Wextra -Wpedantic -fPIC -MD -MT src/server/CMakeFiles/palletizing_auth.dir/auth_manager.cpp.o -MF src/server/CMakeFiles/palletizing_auth.dir/auth_manager.cpp.o.d -o src/server/CMakeFiles/palletizing_auth.dir/auth_manager.cpp.o -c /mnt/c/Users/HC2026071403/Desktop/graduationProject/src/server/auth_manager.cpp
+In file included from /home/zx/.local/share/graduationProject/sysroot/usr/include/openssl/crypto.h:20,
+                 from /mnt/c/Users/HC2026071403/Desktop/graduationProject/src/server/auth_manager.cpp:3:
+/home/zx/.local/share/graduationProject/sysroot/usr/include/openssl/macros.h:14:10: fatal error: openssl/opensslconf.h: No such file or directory
+   14 | #include <openssl/opensslconf.h>
+      |          ^~~~~~~~~~~~~~~~~~~~~~~
+compilation terminated.
+ninja: build stopped: subcommand failed.

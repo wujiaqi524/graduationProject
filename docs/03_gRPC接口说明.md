@@ -1,10 +1,10 @@
 # gRPC接口基线 V0.2（S13）
 
-`proto/palletizing/v1/types.proto` 为公共消息，`robot.proto` 保留既有能力查询并扩展设备接口，`management.proto` 定义账号/配方/任务/报警/历史/仿真。共8服务、30方法。当前只实现GetCapabilities；其他定义编译生成且实际调用返回UNIMPLEMENTED。features仍只公布已实现能力。
+`proto/palletizing/v1/types.proto` 为公共消息，`robot.proto` 保留既有能力查询并扩展设备接口，`management.proto` 定义账号/配方/任务/报警/历史/仿真。共8服务、30方法。S17已实现GetCapabilities及Auth/User共6个账号RPC；其余23个业务处理器先鉴权，授权后返回UNIMPLEMENTED。features增加auth_sessions和user_management，仍只公布已实现能力。
 
 ## 调用、错误与兼容
 
-传输：gRPC一元及服务端流。生产连接TLS与Bearer会话；本轮bootstrap只允许回环、无TLS的能力查询。请求设置deadline；样例一元默认2秒。Query分页默认50、范围1—200，非法范围返回INVALID_ARGUMENT；page_token为服务端不透明游标，绑定筛选、排序、用户与首批水位，不接受客户端SQL。时间区间[from,to)使用UTC毫秒，反向/负值拒绝，缺省表示单边无界；实际性能时间使用单调时钟。
+传输：gRPC一元及服务端流。生产连接TLS与Bearer会话；当前S17开发版只允许回环、无TLS；能力查询匿名，Auth/User已实现，其他已定义方法鉴权后返回UNIMPLEMENTED。请求设置deadline；样例一元默认2秒。Query分页默认50、范围1—200，非法范围返回INVALID_ARGUMENT；page_token为服务端不透明游标，绑定筛选、排序、用户与首批水位，不接受客户端SQL。时间区间[from,to)使用UTC毫秒，反向/负值拒绝，缺省表示单边无界；实际性能时间使用单调时钟。
 
 成功返回对应消息，MutationResult.code=OK。拒绝使用非OK gRPC状态，尾部`palletizing-error-bin`可携带序列化ErrorDetail；客户端即使没有详情也必须处理状态，不从消息文本解析业务码。任务指令结果查询作用域只来自当前会话用户。
 
@@ -24,7 +24,7 @@ GetCapabilities原字段号不变；协议major维持1，传0仅能力发现，�
 
 ## 方法策略与实现状态
 
-下面由当前`src/domain/rpc_policy.cpp`生成；Read允许三角色，ManageUsers/ManageConnections/InjectFault仅管理员，EditRecipe/ControlTask/AcknowledgeAlarm为管理员或操作员。开发模式标志还需服务端配置检查。策略表本轮未接入运行鉴权，不能因此宣布权限功能完成。
+下面由当前`src/domain/rpc_policy.cpp`生成；Read允许三角色，ManageUsers/ManageConnections/InjectFault仅管理员，EditRecipe/ControlTask/AcknowledgeAlarm为管理员或操作员。开发模式标志还需服务端配置检查。策略表已在S17接入已定义方法的运行鉴权；业务处理器是否实现需另看实际状态，不能因鉴权通过宣称任务或仿真已完成。
 
 | 完整方法 | 权限 | 会话 | 修改 | 必需expected_version | 持久幂等设计 | 仅开发模式 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -61,7 +61,7 @@ GetCapabilities原字段号不变；协议major维持1，传0仅能力发现，�
 
 SaveRecipe创建时recipe_id为空、无expected_version；编辑时recipe_id必填且expected_version=recipes.version，不能把参数版本当元数据版本。ArchiveRecipe同样使用metadata_version。User.Update使用users.version，并在安全属性变化时另提升auth_version。Task.Execute使用状态revision；Alarm.Acknowledge/ClearFault使用alarm.version；Robot.Update使用robot.version。LoadScenario要求全局串行、无活动任务，InjectFault创建/复用活动报警，无已有报警revision前置。
 
-Login为认证例外，无MutationContext，不重放含token回执。Logout有request_id但按会话安全重复撤销，不进入通用结果表。所有其他修改类都具有MutationContext，角色、操作者不能由请求自报。
+Login为认证例外，无MutationContext，不重放含token回执。Logout按当前会话撤销，不进入通用结果表；已撤销token再次调用返回UNAUTHENTICATED。所有其他修改类都具有MutationContext，角色、操作者不能由请求自报。
 
 ## 业务消息与使用约定
 
@@ -75,4 +75,4 @@ Login为认证例外，无MutationContext，不重放含token回执。Logout有r
 
 ## 验证边界
 
-协议测试锁定旧字段号、30方法策略覆盖、12个带context的修改接口、服务端流方向、oneof、optional presence、64位计数及领域状态词汇。真实RPC测试检查新增Robot.ListRobots与Task.CreateTask均返回UNIMPLEMENTED。此结果证明骨架与兼容性，不代表30方法均已业务实现。
+协议测试锁定旧字段号、30方法策略覆盖、12个带context的修改接口、服务端流方向、oneof、optional presence、64位计数及领域状态词汇。S17真实RPC测试覆盖匿名及三角色调用、伪造/重复元数据、撤权、退出、账号幂等和重启：Robot.ListRobots与Task.CreateTask匿名调用为UNAUTHENTICATED，有权限但业务未实现时为UNIMPLEMENTED，无权限为PERMISSION_DENIED。485项探针断言不等于485个业务验收用例，也不代表30方法均已业务实现。

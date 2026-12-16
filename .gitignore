@@ -9,3 +9,8 @@ CMakeUserPresets.json
 *.pem
 *.key
 __pycache__/
+
+/secrets/
+*.auth-keys.json
+auth-keys.json
+*.keyring.json

@@ -1,0 +1,8 @@
+[1/10] Automatic MOC for target palletizing_auth
+[2/9] Building CXX object src/server/CMakeFiles/palletizing_auth.dir/auth_manager.cpp.o
+[3/9] Linking CXX static library src/server/libpalletizing_auth.a
+[4/9] Automatic MOC for target palletizing_service
+[5/8] Linking CXX executable bin/auth_test
+[6/8] Building CXX object src/server/CMakeFiles/palletizing_service.dir/robot_service.cpp.o
+[7/8] Linking CXX static library src/server/libpalletizing_service.a
+[8/8] Linking CXX executable bin/palletizing_server

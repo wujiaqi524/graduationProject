@@ -1,0 +1,322 @@
+Start testing: Dec 16 14:29 CST
+----------------------------------------------------------
+1/13 Testing: sqlite_process_reopen
+1/13 Test: sqlite_process_reopen
+Command: "/usr/bin/python3" "/mnt/c/Users/HC2026071403/Desktop/graduationProject/tests/integration/sqlite_reopen.py" "/home/zx/.cache/graduationProject/build-wsl-debug/bin/sqlite_probe"
+Directory: /home/zx/.cache/graduationProject/build-wsl-debug/tests
+"sqlite_process_reopen" start time: Dec 16 14:29 CST
+Output:
+----------------------------------------------------------
+PASS: distinct processes write/reopen/read/upsert UTF-8 values; missing key and unwritable path rejected
+<end of output>
+Test time =   0.29 sec
+----------------------------------------------------------
+Test Passed.
+"sqlite_process_reopen" end time: Dec 16 14:29 CST
+"sqlite_process_reopen" time elapsed: 00:00:00
+----------------------------------------------------------
+
+2/13 Testing: server_invalid_endpoint
+2/13 Test: server_invalid_endpoint
+Command: "/home/zx/.cache/graduationProject/build-wsl-debug/bin/palletizing_server" "--listen" "0.0.0.0:50051"
+Directory: /home/zx/.cache/graduationProject/build-wsl-debug/tests
+"server_invalid_endpoint" start time: Dec 16 14:29 CST
+Output:
+----------------------------------------------------------
+{"error_code":"INVALID_CONFIGURATION","event":"startup_failed","message":"Invalid configuration field: listen (loopback IPv4 required)"}
+<end of output>
+Test time =   0.04 sec
+----------------------------------------------------------
+Test Passed.
+"server_invalid_endpoint" end time: Dec 16 14:29 CST
+"server_invalid_endpoint" time elapsed: 00:00:00
+----------------------------------------------------------
+
+3/13 Testing: chart_render
+3/13 Test: chart_render
+Command: "/home/zx/.cache/graduationProject/build-wsl-debug/bin/chart_test"
+Directory: /home/zx/.cache/graduationProject/build-wsl-debug/tests
+"chart_render" start time: Dec 16 14:29 CST
+Output:
+----------------------------------------------------------
+********* Start testing of ChartTest *********
+Config: Using QtTest library 6.4.2, Qt 6.4.2 (x86_64-little_endian-lp64 shared (dynamic) release build; by GCC 13.2.0), ubuntu 24.04
+PASS   : ChartTest::initTestCase()
+QWARN  : ChartTest::renderCurve() This plugin does not support propagateSizeHints()
+QWARN  : ChartTest::renderCurve() This plugin does not support propagateSizeHints()
+PASS   : ChartTest::renderCurve()
+PASS   : ChartTest::cleanupTestCase()
+Totals: 3 passed, 0 failed, 0 skipped, 0 blacklisted, 228ms
+********* Finished testing of ChartTest *********
+<end of output>
+Test time =   0.35 sec
+----------------------------------------------------------
+Test Passed.
+"chart_render" end time: Dec 16 14:29 CST
+"chart_render" time elapsed: 00:00:00
+----------------------------------------------------------
+
+4/13 Testing: rpc_and_client_smoke
+4/13 Test: rpc_and_client_smoke
+Command: "/usr/bin/python3" "/mnt/c/Users/HC2026071403/Desktop/graduationProject/tests/integration/rpc_smoke.py" "/home/zx/.cache/graduationProject/build-wsl-debug/bin/palletizing_server" "/home/zx/.cache/graduationProject/build-wsl-debug/bin/capabilities_probe" "/home/zx/.cache/graduationProject/build-wsl-debug/bin/palletizing_client" "/home/zx/.cache/graduationProject/build-wsl-debug/evidence" "/home/zx/.cache/graduationProject/build-wsl-debug/bin/contract_probe"
+Directory: /home/zx/.cache/graduationProject/build-wsl-debug/tests
+"rpc_and_client_smoke" start time: Dec 16 14:29 CST
+Output:
+----------------------------------------------------------
+{
+  "checks": [
+    "protected contract RPCs reject anonymous calls before unimplemented business handlers",
+    "two identities, filtered identity, NOT_FOUND, INVALID_ARGUMENT, protocol mismatch",
+    "12 concurrent independent probe processes return consistent metadata",
+    "GUI queries actual server, displays metadata, renders screenshot, persists endpoint",
+    "offline endpoint causes explicit client failure; bounded exit",
+    "separate auto shutdown and restart checks; stable identities without cold-start timer race"
+  ],
+  "server": {
+    "auth_initialized": false,
+    "database": "/tmp/毕业设计 RPC njjh6qv_/服务端.db",
+    "endpoint": "127.0.0.1:45701",
+    "event": "server_ready",
+    "journal_mode": "wal",
+    "log_file": "/tmp/毕业设计 RPC njjh6qv_/服务端.jsonl",
+    "robots": 2,
+    "schema_version": 1,
+    "version": "0.1.0"
+  },
+  "capabilities": {
+    "error": "",
+    "grpc_code": 0,
+    "ok": true,
+    "protocol_major": 1,
+    "robots": [
+      {
+        "axis_count": 6,
+        "name": "仿真码垛机器人 01",
+        "robot_id": "robot-001",
+        "simulated": true
+      },
+      {
+        "axis_count": 6,
+        "name": "仿真码垛机器人 02",
+        "robot_id": "robot-002",
+        "simulated": true
+      }
+    ],
+    "server_version": "0.1.0"
+  },
+  "client_stdout": "CLIENT_SMOKE_PASS",
+  "server_exit": 0,
+  "server_stderr": ""
+}
+<end of output>
+Test time =   3.82 sec
+----------------------------------------------------------
+Test Passed.
+"rpc_and_client_smoke" end time: Dec 16 14:29 CST
+"rpc_and_client_smoke" time elapsed: 00:00:03
+----------------------------------------------------------
+
+5/13 Testing: domain_rules
+5/13 Test: domain_rules
+Command: "/home/zx/.cache/graduationProject/build-wsl-debug/bin/domain_test"
+Directory: /home/zx/.cache/graduationProject/build-wsl-debug/tests
+"domain_rules" start time: Dec 16 14:29 CST
+Output:
+----------------------------------------------------------
+********* Start testing of DomainTest *********
+Config: Using QtTest library 6.4.2, Qt 6.4.2 (x86_64-little_endian-lp64 shared (dynamic) release build; by GCC 13.2.0), ubuntu 24.04
+PASS   : DomainTest::initTestCase()
+PASS   : DomainTest::transitionMatrix()
+PASS   : DomainTest::rejectionReasons()
+PASS   : DomainTest::layoutAndBounds()
+PASS   : DomainTest::fiftyBoxExampleAndCompletion()
+PASS   : DomainTest::permissions()
+PASS   : DomainTest::cleanupTestCase()
+Totals: 7 passed, 0 failed, 0 skipped, 0 blacklisted, 2ms
+********* Finished testing of DomainTest *********
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"domain_rules" end time: Dec 16 14:29 CST
+"domain_rules" time elapsed: 00:00:00
+----------------------------------------------------------
+
+6/13 Testing: database_migrations
+6/13 Test: database_migrations
+Command: "/home/zx/.cache/graduationProject/build-wsl-debug/bin/migration_test"
+Directory: /home/zx/.cache/graduationProject/build-wsl-debug/tests
+"database_migrations" start time: Dec 16 14:29 CST
+Output:
+----------------------------------------------------------
+********* Start testing of MigrationTest *********
+Config: Using QtTest library 6.4.2, Qt 6.4.2 (x86_64-little_endian-lp64 shared (dynamic) release build; by GCC 13.2.0), ubuntu 24.04
+PASS   : MigrationTest::initTestCase()
+PASS   : MigrationTest::freshReopenAndLegacyAdoption()
+PASS   : MigrationTest::failingUpgradeRollsBackEverythingPending()
+PASS   : MigrationTest::failedFirstInstallIsEmptyAndRecoverable()
+PASS   : MigrationTest::driftFutureVersionAndUnknownDatabaseRejected()
+PASS   : MigrationTest::idempotencyKeyAndCursorScope()
+PASS   : MigrationTest::schemaGuardsAndTransactionRollback()
+PASS   : MigrationTest::cleanupTestCase()
+Totals: 8 passed, 0 failed, 0 skipped, 0 blacklisted, 293ms
+********* Finished testing of MigrationTest *********
+<end of output>
+Test time =   0.31 sec
+----------------------------------------------------------
+Test Passed.
+"database_migrations" end time: Dec 16 14:29 CST
+"database_migrations" time elapsed: 00:00:00
+----------------------------------------------------------
+
+7/13 Testing: concurrent_migration_processes
+7/13 Test: concurrent_migration_processes
+Command: "/usr/bin/python3" "/mnt/c/Users/HC2026071403/Desktop/graduationProject/tests/integration/migration_process.py" "/home/zx/.cache/graduationProject/build-wsl-debug/bin/migration_probe"
+Directory: /home/zx/.cache/graduationProject/build-wsl-debug/tests
+"concurrent_migration_processes" start time: Dec 16 14:29 CST
+Output:
+----------------------------------------------------------
+PASS: 4 concurrent migration processes, reopen ledger/integrity, client/server kind isolation
+<end of output>
+Test time =   0.27 sec
+----------------------------------------------------------
+Test Passed.
+"concurrent_migration_processes" end time: Dec 16 14:29 CST
+"concurrent_migration_processes" time elapsed: 00:00:00
+----------------------------------------------------------
+
+8/13 Testing: protocol_contract
+8/13 Test: protocol_contract
+Command: "/home/zx/.cache/graduationProject/build-wsl-debug/bin/protocol_test"
+Directory: /home/zx/.cache/graduationProject/build-wsl-debug/tests
+"protocol_contract" start time: Dec 16 14:29 CST
+Output:
+----------------------------------------------------------
+********* Start testing of ProtocolTest *********
+Config: Using QtTest library 6.4.2, Qt 6.4.2 (x86_64-little_endian-lp64 shared (dynamic) release build; by GCC 13.2.0), ubuntu 24.04
+PASS   : ProtocolTest::initTestCase()
+PASS   : ProtocolTest::legacyCapabilitiesWireContract()
+PASS   : ProtocolTest::methodsAndMutationContexts()
+PASS   : ProtocolTest::roundTripPresenceAndLargeCounters()
+PASS   : ProtocolTest::stateVocabularyMatchesDomain()
+PASS   : ProtocolTest::cleanupTestCase()
+Totals: 6 passed, 0 failed, 0 skipped, 0 blacklisted, 7ms
+********* Finished testing of ProtocolTest *********
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"protocol_contract" end time: Dec 16 14:29 CST
+"protocol_contract" time elapsed: 00:00:00
+----------------------------------------------------------
+
+9/13 Testing: idempotency_policy_rules
+9/13 Test: idempotency_policy_rules
+Command: "/home/zx/.cache/graduationProject/build-wsl-debug/bin/consistency_test"
+Directory: /home/zx/.cache/graduationProject/build-wsl-debug/tests
+"idempotency_policy_rules" start time: Dec 16 14:29 CST
+Output:
+----------------------------------------------------------
+********* Start testing of ConsistencyTest *********
+Config: Using QtTest library 6.4.2, Qt 6.4.2 (x86_64-little_endian-lp64 shared (dynamic) release build; by GCC 13.2.0), ubuntu 24.04
+PASS   : ConsistencyTest::initTestCase()
+PASS   : ConsistencyTest::idempotencyAndPayloadReuse()
+PASS   : ConsistencyTest::invalidCommandEnvelope()
+PASS   : ConsistencyTest::policyDefaultsAndRoleChanges()
+PASS   : ConsistencyTest::cleanupTestCase()
+Totals: 5 passed, 0 failed, 0 skipped, 0 blacklisted, 3ms
+********* Finished testing of ConsistencyTest *********
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"idempotency_policy_rules" end time: Dec 16 14:29 CST
+"idempotency_policy_rules" time elapsed: 00:00:00
+----------------------------------------------------------
+
+10/13 Testing: server_runtime_unit
+10/13 Test: server_runtime_unit
+Command: "/home/zx/.cache/graduationProject/build-wsl-debug/bin/server_runtime_test"
+Directory: /home/zx/.cache/graduationProject/build-wsl-debug/tests
+"server_runtime_unit" start time: Dec 16 14:29 CST
+Output:
+----------------------------------------------------------
+********* Start testing of ServerRuntimeTest *********
+Config: Using QtTest library 6.4.2, Qt 6.4.2 (x86_64-little_endian-lp64 shared (dynamic) release build; by GCC 13.2.0), ubuntu 24.04
+PASS   : ServerRuntimeTest::initTestCase()
+PASS   : ServerRuntimeTest::configurationPathsAndValidation()
+PASS   : ServerRuntimeTest::structuredLogsRotateAndExcludeSecrets()
+PASS   : ServerRuntimeTest::workerAffinityRollbackAndReopen()
+PASS   : ServerRuntimeTest::concurrentProducersQueueLimitAndShutdown()
+PASS   : ServerRuntimeTest::cleanupTestCase()
+Totals: 6 passed, 0 failed, 0 skipped, 0 blacklisted, 94ms
+********* Finished testing of ServerRuntimeTest *********
+<end of output>
+Test time =   0.11 sec
+----------------------------------------------------------
+Test Passed.
+"server_runtime_unit" end time: Dec 16 14:29 CST
+"server_runtime_unit" time elapsed: 00:00:00
+----------------------------------------------------------
+
+11/13 Testing: server_runtime_process
+11/13 Test: server_runtime_process
+Command: "/usr/bin/python3" "/mnt/c/Users/HC2026071403/Desktop/graduationProject/tests/integration/server_runtime.py" "/home/zx/.cache/graduationProject/build-wsl-debug/bin/palletizing_server" "/home/zx/.cache/graduationProject/build-wsl-debug/bin/capabilities_probe" "/home/zx/.cache/graduationProject/build-wsl-debug/evidence"
+Directory: /home/zx/.cache/graduationProject/build-wsl-debug/tests
+"server_runtime_process" start time: Dec 16 14:29 CST
+Output:
+----------------------------------------------------------
+["relative config/data/log paths, durable writer startup, readiness, graceful auto shutdown, SQLite reopen", "invalid config rejected before listening without secret echo", "unwritable data path and database kind errors prevent readiness"]
+<end of output>
+Test time =   0.64 sec
+----------------------------------------------------------
+Test Passed.
+"server_runtime_process" end time: Dec 16 14:29 CST
+"server_runtime_process" time elapsed: 00:00:00
+----------------------------------------------------------
+
+12/13 Testing: authentication_unit
+12/13 Test: authentication_unit
+Command: "/home/zx/.cache/graduationProject/build-wsl-debug/bin/auth_test"
+Directory: /home/zx/.cache/graduationProject/build-wsl-debug/tests
+"authentication_unit" start time: Dec 16 14:29 CST
+Output:
+----------------------------------------------------------
+********* Start testing of AuthTest *********
+Config: Using QtTest library 6.4.2, Qt 6.4.2 (x86_64-little_endian-lp64 shared (dynamic) release build; by GCC 13.2.0), ubuntu 24.04
+PASS   : AuthTest::initTestCase()
+QINFO  : AuthTest::cryptoVectorsAndPrivateKeys() PBKDF2-HMAC-SHA256 iterations=600000 elapsed_ms= 325
+PASS   : AuthTest::cryptoVectorsAndPrivateKeys()
+PASS   : AuthTest::initializeLoginExpiryAndLogout()
+PASS   : AuthTest::rolesRevocationAndReplay()
+PASS   : AuthTest::concurrentUpdatesAndStorageRollback()
+PASS   : AuthTest::concurrentAdministratorRevocation()
+PASS   : AuthTest::cursorScopeKeyLossAndLimiter()
+PASS   : AuthTest::cleanupTestCase()
+Totals: 8 passed, 0 failed, 0 skipped, 0 blacklisted, 8894ms
+********* Finished testing of AuthTest *********
+<end of output>
+Test time =   8.92 sec
+----------------------------------------------------------
+Test Passed.
+"authentication_unit" end time: Dec 16 14:29 CST
+"authentication_unit" time elapsed: 00:00:08
+----------------------------------------------------------
+
+13/13 Testing: authentication_rpc_process
+13/13 Test: authentication_rpc_process
+Command: "/usr/bin/python3" "/mnt/c/Users/HC2026071403/Desktop/graduationProject/tests/integration/auth_process.py" "/home/zx/.cache/graduationProject/build-wsl-debug/bin/palletizing_server" "/home/zx/.cache/graduationProject/build-wsl-debug/bin/auth_rpc_probe" "/home/zx/.cache/graduationProject/build-wsl-debug/evidence"
+Directory: /home/zx/.cache/graduationProject/build-wsl-debug/tests
+"authentication_rpc_process" start time: Dec 16 14:29 CST
+Output:
+----------------------------------------------------------
+{"checks": ["one-time local initialization, non-default credentials, private keyring, independent Python PBKDF2 check", "real RPC matrix for three roles and anonymous access, forged metadata, user mutations, revocation, logout, restart session and replay", "SQLite integrity, token hashes only, HMAC key IDs, one audit per replayed create, no passwords in audit/results/logs", "missing key after initialization prevents startup; no silent regeneration"], "rpc_assertions": 485}
+<end of output>
+Test time =   6.31 sec
+----------------------------------------------------------
+Test Passed.
+"authentication_rpc_process" end time: Dec 16 14:30 CST
+"authentication_rpc_process" time elapsed: 00:00:06
+----------------------------------------------------------
+
+End testing: Dec 16 14:30 CST

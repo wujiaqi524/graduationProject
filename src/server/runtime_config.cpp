@@ -7,6 +7,8 @@
 #include <QJsonParseError>
 #include <QRegularExpression>
 #include <QSet>
+#include <QStandardPaths>
+#include <QCryptographicHash>
 #include <cmath>
 namespace palletizing {
 namespace {
@@ -42,7 +44,7 @@ RuntimeResult loadServerConfig(const QString& filename, const QMap<QString, QStr
         configBase = QFileInfo(filename).absolutePath();
     }
     const QSet<QString> keys{"listen","data_directory","database","log_file","log_max_bytes","log_backups",
-                             "db_queue_capacity","db_busy_timeout_ms","run_for_ms","shutdown_grace_ms"};
+                             "db_queue_capacity","db_busy_timeout_ms","run_for_ms","shutdown_grace_ms","auth_key_file","password_iterations","session_ttl_seconds"};
     for (auto i = object.begin(); i != object.end(); ++i) if (!keys.contains(i.key())) return bad("unknown_field");
     for (auto i = overrides.begin(); i != overrides.end(); ++i) if (!keys.contains(i.key())) return bad("unknown_override");
     ServerConfig config;
@@ -83,6 +85,23 @@ RuntimeResult loadServerConfig(const QString& filename, const QMap<QString, QStr
         config.logPath = QDir(db.absolutePath()).filePath(db.completeBaseName() + ".jsonl");
     }
     if (samePath(config.databasePath, config.logPath)) return bad("log_file (must differ from database)");
+    if(object.contains("auth_key_file") || overrides.contains("auth_key_file")) {
+        QString key;
+        if(!string("auth_key_file",{},&key))return bad("auth_key_file");
+        config.authKeyPath=absolute(key,overrides.contains("auth_key_file")?QDir::currentPath():config.dataDirectory);
+    } else {
+        const auto keyDirectory=QStandardPaths::writableLocation(QStandardPaths::AppLocalDataLocation);
+        auto identity=config.databasePath;
+#ifdef Q_OS_WIN
+        identity=identity.toCaseFolded();
+#endif
+        const auto id=QCryptographicHash::hash(identity.toUtf8(),QCryptographicHash::Sha256).toHex();
+        config.authKeyPath=QDir(keyDirectory).filePath("auth/"+QString::fromLatin1(id)+".json");
+    }
+    if(samePath(config.authKeyPath,config.databasePath)||samePath(config.authKeyPath,config.logPath))return bad("auth_key_file (must differ from database/log)");
+    for(const auto& suffix:{QStringLiteral(""),QStringLiteral("-wal"),QStringLiteral("-shm"),QStringLiteral("-journal")})
+        if(samePath(config.authKeyPath,config.databasePath+suffix)||samePath(config.logPath,config.databasePath+suffix))return bad("storage_paths (database and sidecars reserved)");
+    for(int i=1;i<=10;++i)if(samePath(config.authKeyPath,config.logPath+'.'+QString::number(i)))return bad("auth_key_file (log backup path reserved)");
     qint64 n;
     if (!number("log_max_bytes", 1024, 16*1024*1024, config.logMaxBytes, &config.logMaxBytes)) return bad("log_max_bytes");
     if (!number("log_backups", 1, 10, config.logBackups, &n)) return bad("log_backups");
@@ -94,6 +113,9 @@ RuntimeResult loadServerConfig(const QString& filename, const QMap<QString, QStr
     if (!number("shutdown_grace_ms", 100, 10000, config.shutdownGraceMs, &n)) return bad("shutdown_grace_ms");
     config.shutdownGraceMs = int(n);
     if (!number("run_for_ms", 0, 86400000, config.runForMs, &config.runForMs)) return bad("run_for_ms");
+    if(!number("password_iterations",600000,5000000,config.passwordIterations,&n))return bad("password_iterations");
+    config.passwordIterations=int(n);
+    if(!number("session_ttl_seconds",1,86400,config.sessionTtlSeconds,&config.sessionTtlSeconds))return bad("session_ttl_seconds");
     *out = std::move(config);
     return RuntimeResult::success();
 }

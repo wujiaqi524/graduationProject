@@ -1,7 +1,7 @@
 syntax = "proto3";
 package palletizing.v1;
 import "palletizing/v1/types.proto";
-// S13 contract: these services are not registered by the current bootstrap server.
+// S17: AuthService/UserService implemented; remaining business handlers authenticate then return UNIMPLEMENTED.
 // Authentication uses "authorization: Bearer <token>" metadata; no request can self-assert a role/user_id.
 service AuthService {
   rpc Login(LoginRequest) returns (LoginResponse);

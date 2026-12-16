@@ -1,0 +1,19 @@
+**********************************************************************
+** Visual Studio 2026 Developer PowerShell v18.8.2
+** Copyright (c) 2026 Microsoft Corporation
+**********************************************************************
+[1/7] Automatic MOC for target palletizing_server_runtime
+[2/6] Building CXX object src\server\CMakeFiles\palletizing_server_runtime.dir\runtime_config.cpp.obj
+[3/6] Linking CXX static library src\server\palletizing_server_runtime.lib
+[4/6] Linking CXX executable bin\server_runtime_test.exe
+[5/6] Linking CXX executable bin\palletizing_server.exe
+[6/6] Linking CXX executable bin\auth_test.exe
+Test project D:/graduationProject-deps/build/product-debug
+    Start 10: server_runtime_unit
+1/2 Test #10: server_runtime_unit ..............   Passed    1.51 sec
+    Start 11: server_runtime_process
+2/2 Test #11: server_runtime_process ...........   Passed    8.53 sec
+
+100% tests passed, 0 tests failed out of 2
+
+Total Test time (real) =  10.08 sec

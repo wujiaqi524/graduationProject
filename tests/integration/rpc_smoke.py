@@ -31,7 +31,7 @@ with tempfile.TemporaryDirectory(prefix="毕业设计 RPC ") as temp:
         if contract_probe:
             contract = subprocess.run([contract_probe,endpoint],capture_output=True,text=True,encoding="utf-8",timeout=5)
             assert contract.returncode == 0, (contract.stdout,contract.stderr)
-            report["checks"].append("new contract RPCs explicitly return UNIMPLEMENTED; not advertised as ready")
+            report["checks"].append("protected contract RPCs reject anonymous calls before unimplemented business handlers")
         assert len(call("--robot-id", "robot-002")["robots"]) == 1
         call("--robot-id", "missing", code=5)
         call("--robot-id", "x"*129, code=3)

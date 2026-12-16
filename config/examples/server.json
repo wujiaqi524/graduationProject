@@ -8,5 +8,7 @@
   "db_queue_capacity": 128,
   "db_busy_timeout_ms": 2000,
   "shutdown_grace_ms": 2000,
-  "run_for_ms": 0
+  "run_for_ms": 0,
+  "password_iterations": 600000,
+  "session_ttl_seconds": 28800
 }
