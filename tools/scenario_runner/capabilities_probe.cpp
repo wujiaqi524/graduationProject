@@ -1,4 +1,5 @@
 #include "palletizing/v1/robot.grpc.pb.h"
+#include <grpc/grpc.h>
 #include <grpcpp/grpcpp.h>
 #include <QCoreApplication>
 #include <QCommandLineParser>
@@ -17,6 +18,13 @@ int main(int argc, char** argv) {
     bool valid = false;
     const auto major = parser.value("protocol").toUInt(&valid);
     if (!valid) return 2;
+    // Keep a core reference until every RPC object below is destroyed. This
+    // makes the main thread perform final cleanup instead of racing process
+    // teardown with cleanup initiated by the last background channel callback.
+    struct RuntimeLifetime {
+        RuntimeLifetime() { grpc_init(); }
+        ~RuntimeLifetime() { grpc_shutdown(); }
+    } runtime;
     auto stub = palletizing::v1::RobotService::NewStub(grpc::CreateChannel(
         parser.value("endpoint").toStdString(), grpc::InsecureChannelCredentials()));
     palletizing::v1::GetCapabilitiesRequest request;

@@ -1,0 +1,49 @@
+{
+  "checked_utc": "2026-12-16T04:03:54.802856+00:00",
+  "base_commit": "4c8f193",
+  "working_tree_changes": true,
+  "s16": "implemented and tested",
+  "wsl": {
+    "build": "passed",
+    "ctest_passed": 11,
+    "ctest_total": 11,
+    "build_dir": "/home/zx/.cache/graduationProject/build-wsl-debug",
+    "grpc": "1.51.1",
+    "protobuf": "3.21.12",
+    "qt": "6.4.2"
+  },
+  "windows": {
+    "build": "passed",
+    "ctest_passed": 11,
+    "ctest_total": 11,
+    "build_dir": "D:/graduationProject-deps/build/product-debug",
+    "grpc": "1.84.0",
+    "protobuf_vcpkg_port": "7.36.2#1",
+    "protobuf_cmake_version": "36.2.0",
+    "qt": "6.8.3",
+    "msvc": "19.51.36252",
+    "rpc_repeat": {
+      "result": "passed",
+      "runs": 3,
+      "max_concurrent_probe_processes": 4,
+      "concurrent_probe_queries_per_run": 12,
+      "process_timeout_seconds": 5,
+      "rpc_deadline_seconds": 2
+    },
+    "known_observation": "Before explicit probe core lifetime, repeated Windows failures captured successful RPC responses followed by >5s process exit delay. Balanced grpc_init/grpc_shutdown now surrounds application RPC objects. After the change: full 11/11 CTest and three consecutive RPC smoke runs passed. This is a bounded regression check, not FT29/FT30."
+  },
+  "not_verified": [
+    "S17-S20 business handlers",
+    "FT01-FT30 complete scenarios",
+    "clean Windows deployment",
+    "cross-machine TLS",
+    "8-hour performance"
+  ],
+  "evidence": {
+    "wsl_build": "wsl-build-lifetime.log",
+    "wsl_ctest": "wsl-test-lifetime.log",
+    "windows_build_ctest": "windows-build-test-lifetime.log",
+    "windows_rpc_repeat": "windows-rpc-repeat-lifetime.log",
+    "before_fix_diagnostic": "windows-rpc-response-before-lifetime.log"
+  }
+}

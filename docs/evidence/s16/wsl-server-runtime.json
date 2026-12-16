@@ -1,0 +1,17 @@
+{
+  "checks": [
+    "relative config/data/log paths, durable writer startup, readiness, graceful auto shutdown, SQLite reopen",
+    "invalid config rejected before listening without secret echo",
+    "unwritable data path and database kind errors prevent readiness"
+  ],
+  "ready": {
+    "database": "/tmp/基础设施 config 78i6d15q/数据/server.db",
+    "endpoint": "127.0.0.1:45545",
+    "event": "server_ready",
+    "journal_mode": "wal",
+    "log_file": "/tmp/基础设施 config 78i6d15q/数据/日志/server.jsonl",
+    "robots": 2,
+    "schema_version": 1,
+    "version": "0.1.0"
+  }
+}

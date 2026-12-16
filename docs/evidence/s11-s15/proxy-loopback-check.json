@@ -1,0 +1,17 @@
+{
+  "platform": "WSL gRPC 1.51.1",
+  "checks": [
+    {
+      "mode": "download_proxy_leaked",
+      "exit_code": 0,
+      "grpc_code": 0,
+      "unsupported_proxy_warning": true
+    },
+    {
+      "mode": "restored_runtime_environment",
+      "exit_code": 0,
+      "grpc_code": 0,
+      "unsupported_proxy_warning": false
+    }
+  ]
+}

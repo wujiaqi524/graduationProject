@@ -1,0 +1,168 @@
+**********************************************************************
+** Visual Studio 2026 Developer PowerShell v18.8.2
+** Copyright (c) 2026 Microsoft Corporation
+**********************************************************************
+-- Running vcpkg install
+Detecting compiler hash for triplet x64-windows...
+-- Using %HTTP(S)_PROXY% in environment variables.
+Compiler found: D:/vs/vs2026/VC/Tools/MSVC/14.51.36231/bin/Hostx64/x64/cl.exe
+The following packages are already installed:
+  * abseil:x64-windows@20260107.1#3
+  * c-ares:x64-windows@1.34.9
+    grpc[core,codegen]:x64-windows@1.84.0#1
+  * openssl:x64-windows@3.6.5#2
+    protobuf[core,libprotoc]:x64-windows@7.36.2#1
+  * re2:x64-windows@2025-11-05
+  * utf8-range:x64-windows@7.36.2
+  * vcpkg-cmake:x64-windows@2026-11-09
+  * vcpkg-cmake-config:x64-windows@2026-07-21
+  * vcpkg-cmake-get-vars:x64-windows@2025-05-29
+  * zlib:x64-windows@1.4
+protobuf provides CMake targets:
+
+  # this is heuristically generated, and may not be correct
+  find_package(protobuf CONFIG REQUIRED)
+  target_link_libraries(main PRIVATE protobuf::libupb protobuf::libprotoc protobuf::libprotobuf protobuf::libprotobuf-lite)
+
+protobuf provides pkg-config modules:
+
+  # Google's Data Interchange Format
+  protobuf-lite
+
+  # Google's Data Interchange Format
+  protobuf
+
+  # Google's Data Interchange Format
+  upb
+
+grpc provides CMake targets:
+
+  # this is heuristically generated, and may not be correct
+  find_package(gRPC CONFIG REQUIRED)
+  # note: 20 additional targets are not displayed.
+  target_link_libraries(main PRIVATE gRPC::gpr gRPC::grpc gRPC::grpc++ gRPC::grpc++_alts)
+
+All requested installations completed successfully in: 804 us
+-- Running vcpkg install - done
+-- Could NOT find WrapVulkanHeaders (missing: Vulkan_INCLUDE_DIR) 
+-- Could NOT find WrapVulkanHeaders (missing: Vulkan_INCLUDE_DIR) 
+-- Configuring done (33.3s)
+-- Generating done (2.9s)
+-- Build files have been written to: D:/graduationProject-deps/build/product-debug
+[1/46] Automatic MOC for target palletizing_common
+[2/45] Automatic MOC for target domain_test
+[3/43] Automatic MOC for target protocol_test
+[4/41] Automatic MOC for target contract_probe
+[5/39] Automatic MOC for target consistency_test
+[6/37] Building CXX object src\common\CMakeFiles\palletizing_common.dir\database.cpp.obj
+[7/37] Linking CXX static library src\common\palletizing_common.lib
+[8/37] Automatic MOC for target palletizing_server_runtime
+[9/37] Automatic MOC for target palletizing_service
+[10/35] Building CXX object src\server\CMakeFiles\palletizing_server_runtime.dir\palletizing_server_runtime_autogen\mocs_compilation.cpp.obj
+[11/35] Building CXX object src\server\CMakeFiles\palletizing_server_runtime.dir\runtime_config.cpp.obj
+[12/35] Building CXX object src\server\CMakeFiles\palletizing_server_runtime.dir\structured_logger.cpp.obj
+[13/35] Automatic MOC for target sqlite_probe
+[14/34] Automatic MOC for target chart_test
+[15/33] Automatic MOC for target migration_test
+[16/32] Automatic MOC for target migration_probe
+[17/31] Building CXX object src\server\CMakeFiles\palletizing_server_runtime.dir\database_executor.cpp.obj
+[18/31] Linking CXX executable bin\palletizing_client.exe
+[19/31] Linking CXX executable bin\sqlite_probe.exe
+[20/31] Linking CXX static library src\server\palletizing_server_runtime.lib
+[21/31] Automatic MOC for target palletizing_server
+[22/30] Automatic MOC for target server_runtime_test
+[23/30] Linking CXX executable bin\chart_test.exe
+[24/30] Building CXX object tests\CMakeFiles\server_runtime_test.dir\server_runtime_test_autogen\mocs_compilation.cpp.obj
+[25/30] Building CXX object tests\CMakeFiles\server_runtime_test.dir\unit\server_runtime_test.cpp.obj
+[26/30] Linking CXX executable bin\migration_test.exe
+[27/30] Linking CXX executable bin\migration_probe.exe
+[28/30] Linking CXX executable bin\server_runtime_test.exe
+[29/30] Building CXX object src\server\CMakeFiles\palletizing_server.dir\main.cpp.obj
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\xmemory(741): warning C4996: 'grpc::experimental::IdentityKeyCertPair::~IdentityKeyCertPair': Use IdentityKeyOrSignerCertPair instead
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\xmemory(741): note: 模板实例化上下文(最早的实例化上下文)为
+D:\graduationProject-deps\build\product-debug\vcpkg_installed\x64-windows\include\grpcpp/security/tls_certificate_provider.h(75): note: 查看对正在编译的 类 模板 实例化“std::vector<grpc::experimental::IdentityKeyCertPair,std::allocator<grpc::experimental::IdentityKeyCertPair>>”的引用
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\vector(2089): note: 在编译 类 模板 成员函数“void std::vector<grpc::experimental::IdentityKeyCertPair,std::allocator<grpc::experimental::IdentityKeyCertPair>>::_Tidy(void) noexcept”时
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\vector(832): note: 请参阅 "std::vector<grpc::experimental::IdentityKeyCertPair,std::allocator<grpc::experimental::IdentityKeyCertPair>>::~vector" 中对 "std::vector<grpc::experimental::IdentityKeyCertPair,std::allocator<grpc::experimental::IdentityKeyCertPair>>::_Tidy" 的第一个引用
+D:\graduationProject-deps\build\product-debug\vcpkg_installed\x64-windows\include\grpcpp/security/tls_certificate_provider.h(75): note: 请参阅 "grpc::experimental::StaticDataCertificateProvider::StaticDataCertificateProvider" 中对 "std::vector<grpc::experimental::IdentityKeyCertPair,std::allocator<grpc::experimental::IdentityKeyCertPair>>::~vector" 的第一个引用
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\vector(2099): note: 查看对正在编译的函数 模板 实例化“void std::_Destroy_range<std::allocator<grpc::experimental::IdentityKeyCertPair>>(grpc::experimental::IdentityKeyCertPair *,grpc::experimental::IdentityKeyCertPair *const ,_Alloc &) noexcept”的引用
+        with
+        [
+            _Alloc=std::allocator<grpc::experimental::IdentityKeyCertPair>
+        ]
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\xmemory(1107): note: 查看对正在编译的函数 模板 实例化“void std::_Default_allocator_traits<_Alloc>::destroy<_Ty>(_Alloc &,_Uty *const )”的引用
+        with
+        [
+            _Alloc=std::allocator<grpc::experimental::IdentityKeyCertPair>,
+            _Ty=grpc::experimental::IdentityKeyCertPair,
+            _Uty=grpc::experimental::IdentityKeyCertPair
+        ]
+[30/30] Linking CXX executable bin\palletizing_server.exe
+Test project D:/graduationProject-deps/build/product-debug
+      Start  1: sqlite_process_reopen
+ 1/11 Test  #1: sqlite_process_reopen ............   Passed    7.33 sec
+      Start  2: server_invalid_endpoint
+ 2/11 Test  #2: server_invalid_endpoint ..........   Passed    1.40 sec
+      Start  3: chart_render
+ 3/11 Test  #3: chart_render .....................   Passed    1.96 sec
+      Start  4: rpc_and_client_smoke
+ 4/11 Test  #4: rpc_and_client_smoke .............***Failed    8.94 sec
+Traceback (most recent call last):
+  File "C:\Users\HC2026071403\Desktop\graduationProject\tests\integration\rpc_smoke.py", line 38, in <module>
+    concurrent_results = list(pool.map(lambda _: call(), range(12)))
+  File "D:\Python\Lib\concurrent\futures\_base.py", line 625, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "D:\Python\Lib\concurrent\futures\_base.py", line 318, in _result_or_cancel
+    return fut.result(timeout)
+           ~~~~~~~~~~^^^^^^^^^
+  File "D:\Python\Lib\concurrent\futures\_base.py", line 460, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "D:\Python\Lib\concurrent\futures\_base.py", line 402, in __get_result
+    raise self._exception
+  File "D:\Python\Lib\concurrent\futures\thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+  File "C:\Users\HC2026071403\Desktop\graduationProject\tests\integration\rpc_smoke.py", line 38, in <lambda>
+    concurrent_results = list(pool.map(lambda _: call(), range(12)))
+                                                 ~~~~^^
+  File "C:\Users\HC2026071403\Desktop\graduationProject\tests\integration\rpc_smoke.py", line 18, in call
+    p = subprocess.run([probe, "--endpoint", endpoint, *args], capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=5)
+  File "D:\Python\Lib\subprocess.py", line 556, in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Python\Lib\subprocess.py", line 1222, in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Python\Lib\subprocess.py", line 1665, in _communicate
+    raise TimeoutExpired(self.args, orig_timeout)
+subprocess.TimeoutExpired: Command '['D:/graduationProject-deps/build/product-debug/bin/capabilities_probe.exe', '--endpoint', '127.0.0.1:61274']' timed out after 5 seconds
+
+      Start  5: domain_rules
+ 5/11 Test  #5: domain_rules .....................   Passed    1.15 sec
+      Start  6: database_migrations
+ 6/11 Test  #6: database_migrations ..............   Passed    1.64 sec
+      Start  7: concurrent_migration_processes
+ 7/11 Test  #7: concurrent_migration_processes ...   Passed    2.67 sec
+      Start  8: protocol_contract
+ 8/11 Test  #8: protocol_contract ................   Passed    1.24 sec
+      Start  9: idempotency_policy_rules
+ 9/11 Test  #9: idempotency_policy_rules .........   Passed    1.23 sec
+      Start 10: server_runtime_unit
+10/11 Test #10: server_runtime_unit ..............   Passed    1.60 sec
+      Start 11: server_runtime_process
+11/11 Test #11: server_runtime_process ...........   Passed    8.50 sec
+
+91% tests passed, 1 tests failed out of 11
+
+Total Test time (real) =  37.71 sec
+
+The following tests FAILED:
+	  4 - rpc_and_client_smoke (Failed)
+Errors while running CTest
+ctest failed (exit 8)
+所在位置 C:\Users\HC2026071403\Desktop\graduationProject\scripts\dev.ps1:15 字符: 32
++ ... STEXITCODE -ne 0) { throw "$Executable failed (exit $LASTEXITCODE)" }
++                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (ctest failed (exit 8):String) [], RuntimeException
+    + FullyQualifiedErrorId : ctest failed (exit 8)
+ 

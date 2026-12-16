@@ -1,3 +1,4 @@
+from contextlib import closing
 import concurrent.futures, pathlib, sqlite3, subprocess, sys, tempfile
 probe = sys.argv[1]
 with tempfile.TemporaryDirectory(prefix="迁移 concurrent ") as folder:
@@ -7,7 +8,7 @@ with tempfile.TemporaryDirectory(prefix="迁移 concurrent ") as folder:
         assert p.returncode == 0, (p.stdout,p.stderr)
     with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
         list(pool.map(run,range(4)))
-    with sqlite3.connect(path) as db:
+    with closing(sqlite3.connect(path)) as db:
         assert db.execute("PRAGMA user_version").fetchone()[0] == 1
         assert db.execute("SELECT count(*) FROM schema_migrations").fetchone()[0] == 1
         assert db.execute("PRAGMA integrity_check").fetchone()[0] == "ok"

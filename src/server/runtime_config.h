@@ -1,0 +1,15 @@
+#pragma once
+#include "server/runtime_result.h"
+#include <QMap>
+namespace palletizing {
+struct ServerConfig {
+    QString listen = QStringLiteral("127.0.0.1:50051");
+    QString dataDirectory, databasePath, logPath;
+    qint64 logMaxBytes = 1024 * 1024;
+    int logBackups = 3, queueCapacity = 128, busyTimeoutMs = 2000, shutdownGraceMs = 2000;
+    qint64 runForMs = 0;
+};
+// JSON paths are relative to its data_directory; CLI paths remain relative to the caller's cwd.
+RuntimeResult loadServerConfig(const QString& filename, const QMap<QString, QString>& overrides,
+                               ServerConfig* output);
+}

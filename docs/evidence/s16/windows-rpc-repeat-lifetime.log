@@ -1,0 +1,15 @@
+**********************************************************************
+** Visual Studio 2026 Developer PowerShell v18.8.2
+** Copyright (c) 2026 Microsoft Corporation
+**********************************************************************
+Test project D:/graduationProject-deps/build/product-debug
+    Start 4: rpc_and_client_smoke
+    Test #4: rpc_and_client_smoke .............   Passed   13.36 sec
+    Start 4: rpc_and_client_smoke
+    Test #4: rpc_and_client_smoke .............   Passed   14.08 sec
+    Start 4: rpc_and_client_smoke
+1/1 Test #4: rpc_and_client_smoke .............   Passed   15.02 sec
+
+100% tests passed, 0 tests failed out of 1
+
+Total Test time (real) =  42.47 sec

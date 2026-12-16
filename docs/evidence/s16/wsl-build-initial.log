@@ -1,0 +1,36 @@
+[0/1] Re-running CMake...
+-- Configuring done (5.7s)
+-- Generating done (0.2s)
+-- Build files have been written to: /home/zx/.cache/graduationProject/build-wsl-debug
+[1/47] Automatic MOC for target domain_test
+[2/45] Automatic MOC for target palletizing_common
+[3/44] Automatic MOC for target protocol_test
+[4/43] Automatic MOC for target contract_probe
+[5/41] Automatic MOC for target consistency_test
+[6/39] Building CXX object src/common/CMakeFiles/palletizing_common.dir/database.cpp.o
+[7/39] Linking CXX static library src/common/libpalletizing_common.a
+[8/39] Automatic MOC for target palletizing_server_runtime
+[9/39] Building CXX object src/server/CMakeFiles/palletizing_server_runtime.dir/palletizing_server_runtime_autogen/mocs_compilation.cpp.o
+[10/39] Building CXX object src/server/CMakeFiles/palletizing_server_runtime.dir/runtime_config.cpp.o
+[11/39] Building CXX object src/server/CMakeFiles/palletizing_server_runtime.dir/structured_logger.cpp.o
+[12/39] Building CXX object tests/CMakeFiles/protocol_test.dir/unit/protocol_test.cpp.o
+[13/39] Automatic MOC for target palletizing_service
+[14/37] Building CXX object src/server/CMakeFiles/palletizing_server_runtime.dir/database_executor.cpp.o
+[15/37] Linking CXX executable bin/palletizing_client
+[16/37] Linking CXX static library src/server/libpalletizing_server_runtime.a
+[17/37] Automatic MOC for target palletizing_server
+[18/36] Linking CXX executable bin/protocol_test
+[19/36] Automatic MOC for target chart_test
+[20/35] Automatic MOC for target sqlite_probe
+[21/34] Linking CXX executable bin/sqlite_probe
+[22/34] Linking CXX executable bin/chart_test
+[23/34] Automatic MOC for target migration_test
+[24/33] Linking CXX executable bin/migration_test
+[25/33] Automatic MOC for target migration_probe
+[26/32] Linking CXX executable bin/migration_probe
+[27/32] Automatic MOC for target server_runtime_test
+[28/32] Building CXX object tests/CMakeFiles/server_runtime_test.dir/server_runtime_test_autogen/mocs_compilation.cpp.o
+[29/32] Building CXX object src/server/CMakeFiles/palletizing_server.dir/main.cpp.o
+[30/32] Linking CXX executable bin/palletizing_server
+[31/32] Building CXX object tests/CMakeFiles/server_runtime_test.dir/unit/server_runtime_test.cpp.o
+[32/32] Linking CXX executable bin/server_runtime_test

@@ -1,0 +1,791 @@
+**********************************************************************
+** Visual Studio 2026 Developer PowerShell v18.8.2
+** Copyright (c) 2026 Microsoft Corporation
+**********************************************************************
+-- Running vcpkg install
+Detecting compiler hash for triplet x64-windows...
+-- Using %HTTP(S)_PROXY% in environment variables.
+Compiler found: D:/vs/vs2026/VC/Tools/MSVC/14.51.36231/bin/Hostx64/x64/cl.exe
+The following packages are already installed:
+  * abseil:x64-windows@20260107.1#3
+  * c-ares:x64-windows@1.34.9
+    grpc[core,codegen]:x64-windows@1.84.0#1
+  * openssl:x64-windows@3.6.5#2
+    protobuf[core,libprotoc]:x64-windows@7.36.2#1
+  * re2:x64-windows@2025-11-05
+  * utf8-range:x64-windows@7.36.2
+  * vcpkg-cmake:x64-windows@2026-11-09
+  * vcpkg-cmake-config:x64-windows@2026-07-21
+  * vcpkg-cmake-get-vars:x64-windows@2025-05-29
+  * zlib:x64-windows@1.4
+protobuf provides CMake targets:
+
+  # this is heuristically generated, and may not be correct
+  find_package(protobuf CONFIG REQUIRED)
+  target_link_libraries(main PRIVATE protobuf::libupb protobuf::libprotoc protobuf::libprotobuf protobuf::libprotobuf-lite)
+
+protobuf provides pkg-config modules:
+
+  # Google's Data Interchange Format
+  protobuf-lite
+
+  # Google's Data Interchange Format
+  protobuf
+
+  # Google's Data Interchange Format
+  upb
+
+grpc provides CMake targets:
+
+  # this is heuristically generated, and may not be correct
+  find_package(gRPC CONFIG REQUIRED)
+  # note: 20 additional targets are not displayed.
+  target_link_libraries(main PRIVATE gRPC::gpr gRPC::grpc gRPC::grpc++ gRPC::grpc++_alts)
+
+All requested installations completed successfully in: 713 us
+-- Running vcpkg install - done
+-- Could NOT find WrapVulkanHeaders (missing: Vulkan_INCLUDE_DIR) 
+-- Could NOT find WrapVulkanHeaders (missing: Vulkan_INCLUDE_DIR) 
+-- Configuring done (55.3s)
+-- Generating done (3.8s)
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    CMAKE_TOOLCHAIN_FILE
+
+
+-- Build files have been written to: D:/graduationProject-deps/build/product-debug
+[1/14] Building CXX object tests\CMakeFiles\consistency_test.dir\consistency_test_autogen\mocs_compilation.cpp.obj
+[2/14] Building CXX object tests\CMakeFiles\protocol_test.dir\unit\protocol_test.cpp.obj
+FAILED: [code=2] tests/CMakeFiles/protocol_test.dir/unit/protocol_test.cpp.obj 
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\bin\Hostx64\x64\cl.exe  /nologo /TP -DABSL_CONSUME_DLL -DPROTOBUF_USE_DLLS -DQT_CORE_LIB -DQT_TESTCASE_BUILDDIR=\"D:/graduationProject-deps/build/product-debug/tests\" -DQT_TESTCASE_SOURCEDIR=\"C:/Users/HC2026071403/Desktop/graduationProject/tests\" -DQT_TESTLIB_LIB -DUNICODE -DWIN32 -DWIN64 -D_ENABLE_EXTENDED_ALIGNED_STORAGE -D_UNICODE -D_WIN64 -ID:\graduationProject-deps\build\product-debug\tests\protocol_test_autogen\include -ID:\graduationProject-deps\build\product-debug\proto\generated -IC:\Users\HC2026071403\Desktop\graduationProject\src\domain\.. -external:ID:\graduationProject-deps\build\product-debug\vcpkg_installed\x64-windows\include -external:ID:\graduationProject-deps\Qt\include\QtTest -external:ID:\graduationProject-deps\Qt\include -external:ID:\graduationProject-deps\Qt\include\QtCore -external:ID:\graduationProject-deps\Qt\mkspecs\win32-msvc -external:W0 /DWIN32 /D_WINDOWS /EHsc /Zi /Ob0 /Od /RTC1 -std:c++17 -MDd /W4 /utf-8 /permissive- -Zc:__cplusplus -permissive- -utf-8 /showIncludes /Fotests\CMakeFiles\protocol_test.dir\unit\protocol_test.cpp.obj /Fdtests\CMakeFiles\protocol_test.dir\ /FS -c C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): error C2678: 二进制“+”: 没有找到接受“const char [2]”类型的左操作数的运算符(或没有可接受的转换)
+D:\graduationProject-deps\Qt\include\QtCore\qtextboundaryfinder.h(72): note: 可能是“void operator +(QTextBoundaryFinder::BoundaryReason,int) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “void operator +(QTextBoundaryFinder::BoundaryReason,int) noexcept”: 无法将参数 1 从“const char [2]”转换为“QTextBoundaryFinder::BoundaryReason”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore\qtextboundaryfinder.h(72): note: 或    “void operator +(int,QTextBoundaryFinder::BoundaryReason) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “void operator +(int,QTextBoundaryFinder::BoundaryReason) noexcept”: 无法将参数 1 从“const char [2]”转换为“int”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore\qtextboundaryfinder.h(72): note: 或    “void operator +(int,QFlags<QTextBoundaryFinder::BoundaryReason>) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “void operator +(int,QFlags<QTextBoundaryFinder::BoundaryReason>) noexcept”: 无法将参数 1 从“const char [2]”转换为“int”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore\qtextboundaryfinder.h(72): note: 或    “void operator +(QTextBoundaryFinder::BoundaryReason,QFlags<QTextBoundaryFinder::BoundaryReason>) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “void operator +(QTextBoundaryFinder::BoundaryReason,QFlags<QTextBoundaryFinder::BoundaryReason>) noexcept”: 无法将参数 1 从“const char [2]”转换为“QTextBoundaryFinder::BoundaryReason”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore\qtextboundaryfinder.h(72): note: 或    “void operator +(QTextBoundaryFinder::BoundaryReason,QTextBoundaryFinder::BoundaryReason) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “void operator +(QTextBoundaryFinder::BoundaryReason,QTextBoundaryFinder::BoundaryReason) noexcept”: 无法将参数 1 从“const char [2]”转换为“QTextBoundaryFinder::BoundaryReason”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore\qstandardpaths.h(74): note: 或    “void operator +(QStandardPaths::LocateOption,int) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “void operator +(QStandardPaths::LocateOption,int) noexcept”: 无法将参数 1 从“const char [2]”转换为“QStandardPaths::LocateOption”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore\qstandardpaths.h(74): note: 或    “void operator +(int,QStandardPaths::LocateOption) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “void operator +(int,QStandardPaths::LocateOption) noexcept”: 无法将参数 1 从“const char [2]”转换为“int”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore\qstandardpaths.h(74): note: 或    “void operator +(int,QFlags<QStandardPaths::LocateOption>) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “void operator +(int,QFlags<QStandardPaths::LocateOption>) noexcept”: 无法将参数 1 从“const char [2]”转换为“int”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore\qstandardpaths.h(74): note: 或    “void operator +(QStandardPaths::LocateOption,QFlags<QStandardPaths::LocateOption>) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “void operator +(QStandardPaths::LocateOption,QFlags<QStandardPaths::LocateOption>) noexcept”: 无法将参数 1 从“const char [2]”转换为“QStandardPaths::LocateOption”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore\qstandardpaths.h(74): note: 或    “void operator +(QStandardPaths::LocateOption,QStandardPaths::LocateOption) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “void operator +(QStandardPaths::LocateOption,QStandardPaths::LocateOption) noexcept”: 无法将参数 1 从“const char [2]”转换为“QStandardPaths::LocateOption”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore\qrect.h(877): note: 或    “QRectF operator +(const QMarginsF &,const QRectF &) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “QRectF operator +(const QMarginsF &,const QRectF &) noexcept”: 无法将参数 1 从“const char [2]”转换为“const QMarginsF &”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 原因如下: 无法从“const char [2]”转换为“const QMarginsF”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “QMarginsF::QMarginsF”: 没有重载函数可以转换所有参数类型
+D:\graduationProject-deps\Qt\include\QtCore\qmargins.h(348): note: 可能是“QMarginsF::QMarginsF(QMarginsF &&)”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “QMarginsF::QMarginsF(QMarginsF &&)”: 无法将参数 1 从“const char [2]”转换为“QMarginsF &&”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 原因如下: 无法从“const char [2]”转换为“QMarginsF”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 转换要求第二个用户定义的转换运算符或构造函数
+D:\graduationProject-deps\Qt\include\QtCore\qmargins.h(348): note: 或    “QMarginsF::QMarginsF(const QMarginsF &)”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “QMarginsF::QMarginsF(const QMarginsF &)”: 无法将参数 1 从“const char [2]”转换为“const QMarginsF &”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 原因如下: 无法从“const char [2]”转换为“const QMarginsF”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 转换要求第二个用户定义的转换运算符或构造函数
+D:\graduationProject-deps\Qt\include\QtCore\qmargins.h(371): note: 或    “QMarginsF::QMarginsF(const QMargins &) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “QMarginsF::QMarginsF(const QMargins &) noexcept”: 无法将参数 1 从“const char [2]”转换为“const QMargins &”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 原因如下: 无法从“const char [2]”转换为“const QMargins”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 转换要求第二个用户定义的转换运算符或构造函数
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 尝试匹配参数列表“(const char [2])”时
+D:\graduationProject-deps\Qt\include\QtCore\qrect.h(871): note: 或    “QRectF operator +(const QRectF &,const QMarginsF &) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “QRectF operator +(const QRectF &,const QMarginsF &) noexcept”: 无法将参数 1 从“const char [2]”转换为“const QRectF &”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 原因如下: 无法从“const char [2]”转换为“const QRectF”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “QRectF::QRectF”: 没有重载函数可以转换所有参数类型
+D:\graduationProject-deps\Qt\include\QtCore\qrect.h(618): note: 可能是“QRectF::QRectF(QRectF &&)”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “QRectF::QRectF(QRectF &&)”: 无法将参数 1 从“const char [2]”转换为“QRectF &&”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 原因如下: 无法从“const char [2]”转换为“QRectF”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 转换要求第二个用户定义的转换运算符或构造函数
+D:\graduationProject-deps\Qt\include\QtCore\qrect.h(618): note: 或    “QRectF::QRectF(const QRectF &)”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “QRectF::QRectF(const QRectF &)”: 无法将参数 1 从“const char [2]”转换为“const QRectF &”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 原因如下: 无法从“const char [2]”转换为“const QRectF”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 转换要求第二个用户定义的转换运算符或构造函数
+D:\graduationProject-deps\Qt\include\QtCore\qrect.h(650): note: 或    “QRectF::QRectF(const QRect &) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “QRectF::QRectF(const QRect &) noexcept”: 无法将参数 1 从“const char [2]”转换为“const QRect &”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 原因如下: 无法从“const char [2]”转换为“const QRect”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 转换要求第二个用户定义的转换运算符或构造函数
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 尝试匹配参数列表“(const char [2])”时
+D:\graduationProject-deps\Qt\include\QtCore\qrect.h(436): note: 或    “QRect operator +(const QMargins &,const QRect &) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “QRect operator +(const QMargins &,const QRect &) noexcept”: 无法将参数 1 从“const char [2]”转换为“const QMargins &”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 原因如下: 无法从“const char [2]”转换为“const QMargins”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “QMargins::QMargins”: 没有重载函数可以转换所有参数类型
+D:\graduationProject-deps\Qt\include\QtCore\qmargins.h(82): note: 可能是“QMargins::QMargins(QMargins &&)”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “QMargins::QMargins(QMargins &&)”: 无法将参数 1 从“const char [2]”转换为“QMargins &&”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 原因如下: 无法从“const char [2]”转换为“QMargins”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 转换要求第二个用户定义的转换运算符或构造函数
+D:\graduationProject-deps\Qt\include\QtCore\qmargins.h(82): note: 或    “QMargins::QMargins(const QMargins &)”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “QMargins::QMargins(const QMargins &)”: 无法将参数 1 从“const char [2]”转换为“const QMargins &”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 原因如下: 无法从“const char [2]”转换为“const QMargins”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 转换要求第二个用户定义的转换运算符或构造函数
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 尝试匹配参数列表“(const char [2])”时
+D:\graduationProject-deps\Qt\include\QtCore\qrect.h(430): note: 或    “QRect operator +(const QRect &,const QMargins &) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “QRect operator +(const QRect &,const QMargins &) noexcept”: 无法将参数 1 从“const char [2]”转换为“const QRect &”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 原因如下: 无法从“const char [2]”转换为“const QRect”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “QRect::QRect”: 没有重载函数可以转换所有参数类型
+D:\graduationProject-deps\Qt\include\QtCore\qrect.h(139): note: 可能是“QRect::QRect(QRect &&)”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “QRect::QRect(QRect &&)”: 无法将参数 1 从“const char [2]”转换为“QRect &&”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 原因如下: 无法从“const char [2]”转换为“QRect”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 转换要求第二个用户定义的转换运算符或构造函数
+D:\graduationProject-deps\Qt\include\QtCore\qrect.h(139): note: 或    “QRect::QRect(const QRect &)”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “QRect::QRect(const QRect &)”: 无法将参数 1 从“const char [2]”转换为“const QRect &”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 原因如下: 无法从“const char [2]”转换为“const QRect”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 转换要求第二个用户定义的转换运算符或构造函数
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 尝试匹配参数列表“(const char [2])”时
+D:\graduationProject-deps\Qt\include\QtCore\qpermissions.h(199): note: 或    “void operator +(QBluetoothPermission::CommunicationMode,int) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “void operator +(QBluetoothPermission::CommunicationMode,int) noexcept”: 无法将参数 1 从“const char [2]”转换为“QBluetoothPermission::CommunicationMode”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore\qpermissions.h(199): note: 或    “void operator +(int,QBluetoothPermission::CommunicationMode) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “void operator +(int,QBluetoothPermission::CommunicationMode) noexcept”: 无法将参数 1 从“const char [2]”转换为“int”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore\qpermissions.h(199): note: 或    “void operator +(int,QFlags<QBluetoothPermission::CommunicationMode>) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “void operator +(int,QFlags<QBluetoothPermission::CommunicationMode>) noexcept”: 无法将参数 1 从“const char [2]”转换为“int”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore\qpermissions.h(199): note: 或    “void operator +(QBluetoothPermission::CommunicationMode,QFlags<QBluetoothPermission::CommunicationMode>) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “void operator +(QBluetoothPermission::CommunicationMode,QFlags<QBluetoothPermission::CommunicationMode>) noexcept”: 无法将参数 1 从“const char [2]”转换为“QBluetoothPermission::CommunicationMode”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore\qpermissions.h(199): note: 或    “void operator +(QBluetoothPermission::CommunicationMode,QBluetoothPermission::CommunicationMode) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “void operator +(QBluetoothPermission::CommunicationMode,QBluetoothPermission::CommunicationMode) noexcept”: 无法将参数 1 从“const char [2]”转换为“QBluetoothPermission::CommunicationMode”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore\qmargins.h(420): note: 或    “QMarginsF operator +(qreal,const QMarginsF &) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “QMarginsF operator +(qreal,const QMarginsF &) noexcept”: 无法将参数 1 从“const char [2]”转换为“qreal”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore\qmargins.h(414): note: 或    “QMarginsF operator +(const QMarginsF &,qreal) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “QMarginsF operator +(const QMarginsF &,qreal) noexcept”: 无法将参数 1 从“const char [2]”转换为“const QMarginsF &”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 原因如下: 无法从“const char [2]”转换为“const QMarginsF”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “QMarginsF::QMarginsF”: 没有重载函数可以转换所有参数类型
+D:\graduationProject-deps\Qt\include\QtCore\qmargins.h(348): note: 可能是“QMarginsF::QMarginsF(QMarginsF &&)”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “QMarginsF::QMarginsF(QMarginsF &&)”: 无法将参数 1 从“const char [2]”转换为“QMarginsF &&”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 原因如下: 无法从“const char [2]”转换为“QMarginsF”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 转换要求第二个用户定义的转换运算符或构造函数
+D:\graduationProject-deps\Qt\include\QtCore\qmargins.h(348): note: 或    “QMarginsF::QMarginsF(const QMarginsF &)”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “QMarginsF::QMarginsF(const QMarginsF &)”: 无法将参数 1 从“const char [2]”转换为“const QMarginsF &”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 原因如下: 无法从“const char [2]”转换为“const QMarginsF”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 转换要求第二个用户定义的转换运算符或构造函数
+D:\graduationProject-deps\Qt\include\QtCore\qmargins.h(371): note: 或    “QMarginsF::QMarginsF(const QMargins &) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “QMarginsF::QMarginsF(const QMargins &) noexcept”: 无法将参数 1 从“const char [2]”转换为“const QMargins &”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 原因如下: 无法从“const char [2]”转换为“const QMargins”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 转换要求第二个用户定义的转换运算符或构造函数
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 尝试匹配参数列表“(const char [2])”时
+D:\graduationProject-deps\Qt\include\QtCore\qmargins.h(402): note: 或    “QMarginsF operator +(const QMarginsF &,const QMarginsF &) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “QMarginsF operator +(const QMarginsF &,const QMarginsF &) noexcept”: 无法将参数 1 从“const char [2]”转换为“const QMarginsF &”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 原因如下: 无法从“const char [2]”转换为“const QMarginsF”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “QMarginsF::QMarginsF”: 没有重载函数可以转换所有参数类型
+D:\graduationProject-deps\Qt\include\QtCore\qmargins.h(348): note: 可能是“QMarginsF::QMarginsF(QMarginsF &&)”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “QMarginsF::QMarginsF(QMarginsF &&)”: 无法将参数 1 从“const char [2]”转换为“QMarginsF &&”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 原因如下: 无法从“const char [2]”转换为“QMarginsF”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 转换要求第二个用户定义的转换运算符或构造函数
+D:\graduationProject-deps\Qt\include\QtCore\qmargins.h(348): note: 或    “QMarginsF::QMarginsF(const QMarginsF &)”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “QMarginsF::QMarginsF(const QMarginsF &)”: 无法将参数 1 从“const char [2]”转换为“const QMarginsF &”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 原因如下: 无法从“const char [2]”转换为“const QMarginsF”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 转换要求第二个用户定义的转换运算符或构造函数
+D:\graduationProject-deps\Qt\include\QtCore\qmargins.h(371): note: 或    “QMarginsF::QMarginsF(const QMargins &) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “QMarginsF::QMarginsF(const QMargins &) noexcept”: 无法将参数 1 从“const char [2]”转换为“const QMargins &”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 原因如下: 无法从“const char [2]”转换为“const QMargins”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 转换要求第二个用户定义的转换运算符或构造函数
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 尝试匹配参数列表“(const char [2])”时
+D:\graduationProject-deps\Qt\include\QtCore\qmargins.h(149): note: 或    “QMargins operator +(int,const QMargins &) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “QMargins operator +(int,const QMargins &) noexcept”: 无法将参数 1 从“const char [2]”转换为“int”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore\qmargins.h(143): note: 或    “QMargins operator +(const QMargins &,int) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “QMargins operator +(const QMargins &,int) noexcept”: 无法将参数 1 从“const char [2]”转换为“const QMargins &”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 原因如下: 无法从“const char [2]”转换为“const QMargins”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “QMargins::QMargins”: 没有重载函数可以转换所有参数类型
+D:\graduationProject-deps\Qt\include\QtCore\qmargins.h(82): note: 可能是“QMargins::QMargins(QMargins &&)”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “QMargins::QMargins(QMargins &&)”: 无法将参数 1 从“const char [2]”转换为“QMargins &&”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 原因如下: 无法从“const char [2]”转换为“QMargins”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 转换要求第二个用户定义的转换运算符或构造函数
+D:\graduationProject-deps\Qt\include\QtCore\qmargins.h(82): note: 或    “QMargins::QMargins(const QMargins &)”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “QMargins::QMargins(const QMargins &)”: 无法将参数 1 从“const char [2]”转换为“const QMargins &”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 原因如下: 无法从“const char [2]”转换为“const QMargins”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 转换要求第二个用户定义的转换运算符或构造函数
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 尝试匹配参数列表“(const char [2])”时
+D:\graduationProject-deps\Qt\include\QtCore\qmargins.h(131): note: 或    “QMargins operator +(const QMargins &,const QMargins &) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “QMargins operator +(const QMargins &,const QMargins &) noexcept”: 无法将参数 1 从“const char [2]”转换为“const QMargins &”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 原因如下: 无法从“const char [2]”转换为“const QMargins”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “QMargins::QMargins”: 没有重载函数可以转换所有参数类型
+D:\graduationProject-deps\Qt\include\QtCore\qmargins.h(82): note: 可能是“QMargins::QMargins(QMargins &&)”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “QMargins::QMargins(QMargins &&)”: 无法将参数 1 从“const char [2]”转换为“QMargins &&”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 原因如下: 无法从“const char [2]”转换为“QMargins”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 转换要求第二个用户定义的转换运算符或构造函数
+D:\graduationProject-deps\Qt\include\QtCore\qmargins.h(82): note: 或    “QMargins::QMargins(const QMargins &)”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “QMargins::QMargins(const QMargins &)”: 无法将参数 1 从“const char [2]”转换为“const QMargins &”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 原因如下: 无法从“const char [2]”转换为“const QMargins”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 转换要求第二个用户定义的转换运算符或构造函数
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 尝试匹配参数列表“(const char [2])”时
+D:\graduationProject-deps\Qt\include\QtCore\qlibrary.h(70): note: 或    “void operator +(QLibrary::LoadHint,int) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “void operator +(QLibrary::LoadHint,int) noexcept”: 无法将参数 1 从“const char [2]”转换为“QLibrary::LoadHint”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore\qlibrary.h(70): note: 或    “void operator +(int,QLibrary::LoadHint) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “void operator +(int,QLibrary::LoadHint) noexcept”: 无法将参数 1 从“const char [2]”转换为“int”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore\qlibrary.h(70): note: 或    “void operator +(int,QFlags<QLibrary::LoadHint>) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “void operator +(int,QFlags<QLibrary::LoadHint>) noexcept”: 无法将参数 1 从“const char [2]”转换为“int”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore\qlibrary.h(70): note: 或    “void operator +(QLibrary::LoadHint,QFlags<QLibrary::LoadHint>) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “void operator +(QLibrary::LoadHint,QFlags<QLibrary::LoadHint>) noexcept”: 无法将参数 1 从“const char [2]”转换为“QLibrary::LoadHint”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore\qlibrary.h(70): note: 或    “void operator +(QLibrary::LoadHint,QLibrary::LoadHint) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “void operator +(QLibrary::LoadHint,QLibrary::LoadHint) noexcept”: 无法将参数 1 从“const char [2]”转换为“QLibrary::LoadHint”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore\qitemselectionmodel.h(176): note: 或    “void operator +(QItemSelectionModel::SelectionFlag,int) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “void operator +(QItemSelectionModel::SelectionFlag,int) noexcept”: 无法将参数 1 从“const char [2]”转换为“QItemSelectionModel::SelectionFlag”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore\qitemselectionmodel.h(176): note: 或    “void operator +(int,QItemSelectionModel::SelectionFlag) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “void operator +(int,QItemSelectionModel::SelectionFlag) noexcept”: 无法将参数 1 从“const char [2]”转换为“int”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore\qitemselectionmodel.h(176): note: 或    “void operator +(int,QFlags<QItemSelectionModel::SelectionFlag>) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “void operator +(int,QFlags<QItemSelectionModel::SelectionFlag>) noexcept”: 无法将参数 1 从“const char [2]”转换为“int”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore\qitemselectionmodel.h(176): note: 或    “void operator +(QItemSelectionModel::SelectionFlag,QFlags<QItemSelectionModel::SelectionFlag>) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “void operator +(QItemSelectionModel::SelectionFlag,QFlags<QItemSelectionModel::SelectionFlag>) noexcept”: 无法将参数 1 从“const char [2]”转换为“QItemSelectionModel::SelectionFlag”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore\qitemselectionmodel.h(176): note: 或    “void operator +(QItemSelectionModel::SelectionFlag,QItemSelectionModel::SelectionFlag) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “void operator +(QItemSelectionModel::SelectionFlag,QItemSelectionModel::SelectionFlag) noexcept”: 无法将参数 1 从“const char [2]”转换为“QItemSelectionModel::SelectionFlag”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore\qdiriterator.h(51): note: 或    “void operator +(QDirIterator::IteratorFlag,int) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “void operator +(QDirIterator::IteratorFlag,int) noexcept”: 无法将参数 1 从“const char [2]”转换为“QDirIterator::IteratorFlag”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore\qdiriterator.h(51): note: 或    “void operator +(int,QDirIterator::IteratorFlag) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “void operator +(int,QDirIterator::IteratorFlag) noexcept”: 无法将参数 1 从“const char [2]”转换为“int”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore\qdiriterator.h(51): note: 或    “void operator +(int,QFlags<QDirIterator::IteratorFlag>) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “void operator +(int,QFlags<QDirIterator::IteratorFlag>) noexcept”: 无法将参数 1 从“const char [2]”转换为“int”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore\qdiriterator.h(51): note: 或    “void operator +(QDirIterator::IteratorFlag,QFlags<QDirIterator::IteratorFlag>) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “void operator +(QDirIterator::IteratorFlag,QFlags<QDirIterator::IteratorFlag>) noexcept”: 无法将参数 1 从“const char [2]”转换为“QDirIterator::IteratorFlag”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore\qdiriterator.h(51): note: 或    “void operator +(QDirIterator::IteratorFlag,QDirIterator::IteratorFlag) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “void operator +(QDirIterator::IteratorFlag,QDirIterator::IteratorFlag) noexcept”: 无法将参数 1 从“const char [2]”转换为“QDirIterator::IteratorFlag”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore\qdir.h(256): note: 或    “void operator +(QDir::SortFlag,int) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “void operator +(QDir::SortFlag,int) noexcept”: 无法将参数 1 从“const char [2]”转换为“QDir::SortFlag”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore\qdir.h(256): note: 或    “void operator +(int,QDir::SortFlag) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “void operator +(int,QDir::SortFlag) noexcept”: 无法将参数 1 从“const char [2]”转换为“int”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore\qdir.h(256): note: 或    “void operator +(int,QFlags<QDir::SortFlag>) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “void operator +(int,QFlags<QDir::SortFlag>) noexcept”: 无法将参数 1 从“const char [2]”转换为“int”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore\qdir.h(256): note: 或    “void operator +(QDir::SortFlag,QFlags<QDir::SortFlag>) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “void operator +(QDir::SortFlag,QFlags<QDir::SortFlag>) noexcept”: 无法将参数 1 从“const char [2]”转换为“QDir::SortFlag”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore\qdir.h(256): note: 或    “void operator +(QDir::SortFlag,QDir::SortFlag) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “void operator +(QDir::SortFlag,QDir::SortFlag) noexcept”: 无法将参数 1 从“const char [2]”转换为“QDir::SortFlag”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore\qdir.h(255): note: 或    “void operator +(QDir::Filter,int) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “void operator +(QDir::Filter,int) noexcept”: 无法将参数 1 从“const char [2]”转换为“QDir::Filter”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore\qdir.h(255): note: 或    “void operator +(int,QDir::Filter) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “void operator +(int,QDir::Filter) noexcept”: 无法将参数 1 从“const char [2]”转换为“int”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore\qdir.h(255): note: 或    “void operator +(int,QFlags<QDir::Filter>) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “void operator +(int,QFlags<QDir::Filter>) noexcept”: 无法将参数 1 从“const char [2]”转换为“int”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore\qdir.h(255): note: 或    “void operator +(QDir::Filter,QFlags<QDir::Filter>) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “void operator +(QDir::Filter,QFlags<QDir::Filter>) noexcept”: 无法将参数 1 从“const char [2]”转换为“QDir::Filter”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore\qdir.h(255): note: 或    “void operator +(QDir::Filter,QDir::Filter) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “void operator +(QDir::Filter,QDir::Filter) noexcept”: 无法将参数 1 从“const char [2]”转换为“QDir::Filter”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore/qdirlisting.h(166): note: 或    “void operator +(QDirListing::IteratorFlag,int) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “void operator +(QDirListing::IteratorFlag,int) noexcept”: 无法将参数 1 从“const char [2]”转换为“QDirListing::IteratorFlag”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore/qdirlisting.h(166): note: 或    “void operator +(int,QDirListing::IteratorFlag) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “void operator +(int,QDirListing::IteratorFlag) noexcept”: 无法将参数 1 从“const char [2]”转换为“int”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore/qdirlisting.h(166): note: 或    “void operator +(int,QFlags<QDirListing::IteratorFlag>) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “void operator +(int,QFlags<QDirListing::IteratorFlag>) noexcept”: 无法将参数 1 从“const char [2]”转换为“int”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore/qdirlisting.h(166): note: 或    “void operator +(QDirListing::IteratorFlag,QFlags<QDirListing::IteratorFlag>) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “void operator +(QDirListing::IteratorFlag,QFlags<QDirListing::IteratorFlag>) noexcept”: 无法将参数 1 从“const char [2]”转换为“QDirListing::IteratorFlag”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore/qdirlisting.h(166): note: 或    “void operator +(QDirListing::IteratorFlag,QDirListing::IteratorFlag) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “void operator +(QDirListing::IteratorFlag,QDirListing::IteratorFlag) noexcept”: 无法将参数 1 从“const char [2]”转换为“QDirListing::IteratorFlag”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore/qfiledevice.h(132): note: 或    “void operator +(QFileDevice::MemoryMapFlag,int) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “void operator +(QFileDevice::MemoryMapFlag,int) noexcept”: 无法将参数 1 从“const char [2]”转换为“QFileDevice::MemoryMapFlag”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore/qfiledevice.h(132): note: 或    “void operator +(int,QFileDevice::MemoryMapFlag) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “void operator +(int,QFileDevice::MemoryMapFlag) noexcept”: 无法将参数 1 从“const char [2]”转换为“int”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore/qfiledevice.h(132): note: 或    “void operator +(int,QFlags<QFileDevice::MemoryMapFlag>) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “void operator +(int,QFlags<QFileDevice::MemoryMapFlag>) noexcept”: 无法将参数 1 从“const char [2]”转换为“int”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore/qfiledevice.h(132): note: 或    “void operator +(QFileDevice::MemoryMapFlag,QFlags<QFileDevice::MemoryMapFlag>) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “void operator +(QFileDevice::MemoryMapFlag,QFlags<QFileDevice::MemoryMapFlag>) noexcept”: 无法将参数 1 从“const char [2]”转换为“QFileDevice::MemoryMapFlag”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore/qfiledevice.h(132): note: 或    “void operator +(QFileDevice::MemoryMapFlag,QFileDevice::MemoryMapFlag) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “void operator +(QFileDevice::MemoryMapFlag,QFileDevice::MemoryMapFlag) noexcept”: 无法将参数 1 从“const char [2]”转换为“QFileDevice::MemoryMapFlag”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore/qfiledevice.h(131): note: 或    “void operator +(QFileDevice::FileHandleFlag,int) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “void operator +(QFileDevice::FileHandleFlag,int) noexcept”: 无法将参数 1 从“const char [2]”转换为“QFileDevice::FileHandleFlag”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore/qfiledevice.h(131): note: 或    “void operator +(int,QFileDevice::FileHandleFlag) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “void operator +(int,QFileDevice::FileHandleFlag) noexcept”: 无法将参数 1 从“const char [2]”转换为“int”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore/qfiledevice.h(131): note: 或    “void operator +(int,QFlags<QFileDevice::FileHandleFlag>) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “void operator +(int,QFlags<QFileDevice::FileHandleFlag>) noexcept”: 无法将参数 1 从“const char [2]”转换为“int”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore/qfiledevice.h(131): note: 或    “void operator +(QFileDevice::FileHandleFlag,QFlags<QFileDevice::FileHandleFlag>) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “void operator +(QFileDevice::FileHandleFlag,QFlags<QFileDevice::FileHandleFlag>) noexcept”: 无法将参数 1 从“const char [2]”转换为“QFileDevice::FileHandleFlag”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore/qfiledevice.h(131): note: 或    “void operator +(QFileDevice::FileHandleFlag,QFileDevice::FileHandleFlag) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “void operator +(QFileDevice::FileHandleFlag,QFileDevice::FileHandleFlag) noexcept”: 无法将参数 1 从“const char [2]”转换为“QFileDevice::FileHandleFlag”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore/qfiledevice.h(130): note: 或    “void operator +(QFileDevice::Permission,int) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “void operator +(QFileDevice::Permission,int) noexcept”: 无法将参数 1 从“const char [2]”转换为“QFileDevice::Permission”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore/qfiledevice.h(130): note: 或    “void operator +(int,QFileDevice::Permission) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “void operator +(int,QFileDevice::Permission) noexcept”: 无法将参数 1 从“const char [2]”转换为“int”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore/qfiledevice.h(130): note: 或    “void operator +(int,QFlags<QFileDevice::Permission>) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “void operator +(int,QFlags<QFileDevice::Permission>) noexcept”: 无法将参数 1 从“const char [2]”转换为“int”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore/qfiledevice.h(130): note: 或    “void operator +(QFileDevice::Permission,QFlags<QFileDevice::Permission>) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “void operator +(QFileDevice::Permission,QFlags<QFileDevice::Permission>) noexcept”: 无法将参数 1 从“const char [2]”转换为“QFileDevice::Permission”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore/qfiledevice.h(130): note: 或    “void operator +(QFileDevice::Permission,QFileDevice::Permission) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “void operator +(QFileDevice::Permission,QFileDevice::Permission) noexcept”: 无法将参数 1 从“const char [2]”转换为“QFileDevice::Permission”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore\qcommandlineoption.h(64): note: 或    “void operator +(QCommandLineOption::Flag,int) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “void operator +(QCommandLineOption::Flag,int) noexcept”: 无法将参数 1 从“const char [2]”转换为“QCommandLineOption::Flag”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore\qcommandlineoption.h(64): note: 或    “void operator +(int,QCommandLineOption::Flag) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “void operator +(int,QCommandLineOption::Flag) noexcept”: 无法将参数 1 从“const char [2]”转换为“int”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore\qcommandlineoption.h(64): note: 或    “void operator +(int,QFlags<QCommandLineOption::Flag>) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “void operator +(int,QFlags<QCommandLineOption::Flag>) noexcept”: 无法将参数 1 从“const char [2]”转换为“int”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore\qcommandlineoption.h(64): note: 或    “void operator +(QCommandLineOption::Flag,QFlags<QCommandLineOption::Flag>) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “void operator +(QCommandLineOption::Flag,QFlags<QCommandLineOption::Flag>) noexcept”: 无法将参数 1 从“const char [2]”转换为“QCommandLineOption::Flag”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore\qcommandlineoption.h(64): note: 或    “void operator +(QCommandLineOption::Flag,QCommandLineOption::Flag) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “void operator +(QCommandLineOption::Flag,QCommandLineOption::Flag) noexcept”: 无法将参数 1 从“const char [2]”转换为“QCommandLineOption::Flag”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore/qcborvalue.h(598): note: 或    “void operator +(QCborValue::DiagnosticNotationOption,int) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “void operator +(QCborValue::DiagnosticNotationOption,int) noexcept”: 无法将参数 1 从“const char [2]”转换为“QCborValue::DiagnosticNotationOption”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore/qcborvalue.h(598): note: 或    “void operator +(int,QCborValue::DiagnosticNotationOption) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “void operator +(int,QCborValue::DiagnosticNotationOption) noexcept”: 无法将参数 1 从“const char [2]”转换为“int”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore/qcborvalue.h(598): note: 或    “void operator +(int,QFlags<QCborValue::DiagnosticNotationOption>) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “void operator +(int,QFlags<QCborValue::DiagnosticNotationOption>) noexcept”: 无法将参数 1 从“const char [2]”转换为“int”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore/qcborvalue.h(598): note: 或    “void operator +(QCborValue::DiagnosticNotationOption,QFlags<QCborValue::DiagnosticNotationOption>) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “void operator +(QCborValue::DiagnosticNotationOption,QFlags<QCborValue::DiagnosticNotationOption>) noexcept”: 无法将参数 1 从“const char [2]”转换为“QCborValue::DiagnosticNotationOption”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore/qcborvalue.h(598): note: 或    “void operator +(QCborValue::DiagnosticNotationOption,QCborValue::DiagnosticNotationOption) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “void operator +(QCborValue::DiagnosticNotationOption,QCborValue::DiagnosticNotationOption) noexcept”: 无法将参数 1 从“const char [2]”转换为“QCborValue::DiagnosticNotationOption”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore/qcborvalue.h(597): note: 或    “void operator +(QCborValue::EncodingOption,int) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “void operator +(QCborValue::EncodingOption,int) noexcept”: 无法将参数 1 从“const char [2]”转换为“QCborValue::EncodingOption”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore/qcborvalue.h(597): note: 或    “void operator +(int,QCborValue::EncodingOption) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “void operator +(int,QCborValue::EncodingOption) noexcept”: 无法将参数 1 从“const char [2]”转换为“int”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore/qcborvalue.h(597): note: 或    “void operator +(int,QFlags<QCborValue::EncodingOption>) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “void operator +(int,QFlags<QCborValue::EncodingOption>) noexcept”: 无法将参数 1 从“const char [2]”转换为“int”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore/qcborvalue.h(597): note: 或    “void operator +(QCborValue::EncodingOption,QFlags<QCborValue::EncodingOption>) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “void operator +(QCborValue::EncodingOption,QFlags<QCborValue::EncodingOption>) noexcept”: 无法将参数 1 从“const char [2]”转换为“QCborValue::EncodingOption”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore/qcborvalue.h(597): note: 或    “void operator +(QCborValue::EncodingOption,QCborValue::EncodingOption) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “void operator +(QCborValue::EncodingOption,QCborValue::EncodingOption) noexcept”: 无法将参数 1 从“const char [2]”转换为“QCborValue::EncodingOption”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore/qurl.h(290): note: 或    “void operator +(QUrl::AceProcessingOption,int) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “void operator +(QUrl::AceProcessingOption,int) noexcept”: 无法将参数 1 从“const char [2]”转换为“QUrl::AceProcessingOption”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore/qurl.h(290): note: 或    “void operator +(int,QUrl::AceProcessingOption) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “void operator +(int,QUrl::AceProcessingOption) noexcept”: 无法将参数 1 从“const char [2]”转换为“int”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore/qurl.h(290): note: 或    “void operator +(int,QFlags<QUrl::AceProcessingOption>) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “void operator +(int,QFlags<QUrl::AceProcessingOption>) noexcept”: 无法将参数 1 从“const char [2]”转换为“int”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore/qurl.h(290): note: 或    “void operator +(QUrl::AceProcessingOption,QFlags<QUrl::AceProcessingOption>) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “void operator +(QUrl::AceProcessingOption,QFlags<QUrl::AceProcessingOption>) noexcept”: 无法将参数 1 从“const char [2]”转换为“QUrl::AceProcessingOption”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore/qurl.h(290): note: 或    “void operator +(QUrl::AceProcessingOption,QUrl::AceProcessingOption) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “void operator +(QUrl::AceProcessingOption,QUrl::AceProcessingOption) noexcept”: 无法将参数 1 从“const char [2]”转换为“QUrl::AceProcessingOption”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore/qurl.h(288): note: 或    “void operator +(QUrl::ComponentFormattingOption,int) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “void operator +(QUrl::ComponentFormattingOption,int) noexcept”: 无法将参数 1 从“const char [2]”转换为“QUrl::ComponentFormattingOption”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore/qurl.h(288): note: 或    “void operator +(int,QUrl::ComponentFormattingOption) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “void operator +(int,QUrl::ComponentFormattingOption) noexcept”: 无法将参数 1 从“const char [2]”转换为“int”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore/qurl.h(288): note: 或    “void operator +(int,QFlags<QUrl::ComponentFormattingOption>) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “void operator +(int,QFlags<QUrl::ComponentFormattingOption>) noexcept”: 无法将参数 1 从“const char [2]”转换为“int”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore/qurl.h(288): note: 或    “void operator +(QUrl::ComponentFormattingOption,QFlags<QUrl::ComponentFormattingOption>) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “void operator +(QUrl::ComponentFormattingOption,QFlags<QUrl::ComponentFormattingOption>) noexcept”: 无法将参数 1 从“const char [2]”转换为“QUrl::ComponentFormattingOption”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore/qurl.h(288): note: 或    “void operator +(QUrl::ComponentFormattingOption,QUrl::ComponentFormattingOption) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “void operator +(QUrl::ComponentFormattingOption,QUrl::ComponentFormattingOption) noexcept”: 无法将参数 1 从“const char [2]”转换为“QUrl::ComponentFormattingOption”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore/qregularexpression.h(182): note: 或    “void operator +(QRegularExpression::WildcardConversionOption,int) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “void operator +(QRegularExpression::WildcardConversionOption,int) noexcept”: 无法将参数 1 从“const char [2]”转换为“QRegularExpression::WildcardConversionOption”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore/qregularexpression.h(182): note: 或    “void operator +(int,QRegularExpression::WildcardConversionOption) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “void operator +(int,QRegularExpression::WildcardConversionOption) noexcept”: 无法将参数 1 从“const char [2]”转换为“int”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore/qregularexpression.h(182): note: 或    “void operator +(int,QFlags<QRegularExpression::WildcardConversionOption>) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “void operator +(int,QFlags<QRegularExpression::WildcardConversionOption>) noexcept”: 无法将参数 1 从“const char [2]”转换为“int”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore/qregularexpression.h(182): note: 或    “void operator +(QRegularExpression::WildcardConversionOption,QFlags<QRegularExpression::WildcardConversionOption>) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “void operator +(QRegularExpression::WildcardConversionOption,QFlags<QRegularExpression::WildcardConversionOption>) noexcept”: 无法将参数 1 从“const char [2]”转换为“QRegularExpression::WildcardConversionOption”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore/qregularexpression.h(182): note: 或    “void operator +(QRegularExpression::WildcardConversionOption,QRegularExpression::WildcardConversionOption) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “void operator +(QRegularExpression::WildcardConversionOption,QRegularExpression::WildcardConversionOption) noexcept”: 无法将参数 1 从“const char [2]”转换为“QRegularExpression::WildcardConversionOption”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore/qregularexpression.h(181): note: 或    “void operator +(QRegularExpression::MatchOption,int) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “void operator +(QRegularExpression::MatchOption,int) noexcept”: 无法将参数 1 从“const char [2]”转换为“QRegularExpression::MatchOption”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore/qregularexpression.h(181): note: 或    “void operator +(int,QRegularExpression::MatchOption) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “void operator +(int,QRegularExpression::MatchOption) noexcept”: 无法将参数 1 从“const char [2]”转换为“int”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore/qregularexpression.h(181): note: 或    “void operator +(int,QFlags<QRegularExpression::MatchOption>) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “void operator +(int,QFlags<QRegularExpression::MatchOption>) noexcept”: 无法将参数 1 从“const char [2]”转换为“int”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore/qregularexpression.h(181): note: 或    “void operator +(QRegularExpression::MatchOption,QFlags<QRegularExpression::MatchOption>) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “void operator +(QRegularExpression::MatchOption,QFlags<QRegularExpression::MatchOption>) noexcept”: 无法将参数 1 从“const char [2]”转换为“QRegularExpression::MatchOption”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore/qregularexpression.h(181): note: 或    “void operator +(QRegularExpression::MatchOption,QRegularExpression::MatchOption) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “void operator +(QRegularExpression::MatchOption,QRegularExpression::MatchOption) noexcept”: 无法将参数 1 从“const char [2]”转换为“QRegularExpression::MatchOption”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore/qregularexpression.h(180): note: 或    “void operator +(QRegularExpression::PatternOption,int) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “void operator +(QRegularExpression::PatternOption,int) noexcept”: 无法将参数 1 从“const char [2]”转换为“QRegularExpression::PatternOption”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore/qregularexpression.h(180): note: 或    “void operator +(int,QRegularExpression::PatternOption) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “void operator +(int,QRegularExpression::PatternOption) noexcept”: 无法将参数 1 从“const char [2]”转换为“int”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore/qregularexpression.h(180): note: 或    “void operator +(int,QFlags<QRegularExpression::PatternOption>) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “void operator +(int,QFlags<QRegularExpression::PatternOption>) noexcept”: 无法将参数 1 从“const char [2]”转换为“int”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore/qregularexpression.h(180): note: 或    “void operator +(QRegularExpression::PatternOption,QFlags<QRegularExpression::PatternOption>) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “void operator +(QRegularExpression::PatternOption,QFlags<QRegularExpression::PatternOption>) noexcept”: 无法将参数 1 从“const char [2]”转换为“QRegularExpression::PatternOption”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore/qregularexpression.h(180): note: 或    “void operator +(QRegularExpression::PatternOption,QRegularExpression::PatternOption) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “void operator +(QRegularExpression::PatternOption,QRegularExpression::PatternOption) noexcept”: 无法将参数 1 从“const char [2]”转换为“QRegularExpression::PatternOption”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore/qlocale.h(1192): note: 或    “void operator +(QLocale::LanguageCodeType,int) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “void operator +(QLocale::LanguageCodeType,int) noexcept”: 无法将参数 1 从“const char [2]”转换为“QLocale::LanguageCodeType”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore/qlocale.h(1192): note: 或    “void operator +(int,QLocale::LanguageCodeType) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “void operator +(int,QLocale::LanguageCodeType) noexcept”: 无法将参数 1 从“const char [2]”转换为“int”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore/qlocale.h(1192): note: 或    “void operator +(int,QFlags<QLocale::LanguageCodeType>) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “void operator +(int,QFlags<QLocale::LanguageCodeType>) noexcept”: 无法将参数 1 从“const char [2]”转换为“int”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore/qlocale.h(1192): note: 或    “void operator +(QLocale::LanguageCodeType,QFlags<QLocale::LanguageCodeType>) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “void operator +(QLocale::LanguageCodeType,QFlags<QLocale::LanguageCodeType>) noexcept”: 无法将参数 1 从“const char [2]”转换为“QLocale::LanguageCodeType”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore/qlocale.h(1192): note: 或    “void operator +(QLocale::LanguageCodeType,QLocale::LanguageCodeType) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “void operator +(QLocale::LanguageCodeType,QLocale::LanguageCodeType) noexcept”: 无法将参数 1 从“const char [2]”转换为“QLocale::LanguageCodeType”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore/qlocale.h(1191): note: 或    “void operator +(QLocale::NumberOption,int) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “void operator +(QLocale::NumberOption,int) noexcept”: 无法将参数 1 从“const char [2]”转换为“QLocale::NumberOption”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore/qlocale.h(1191): note: 或    “void operator +(int,QLocale::NumberOption) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “void operator +(int,QLocale::NumberOption) noexcept”: 无法将参数 1 从“const char [2]”转换为“int”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore/qlocale.h(1191): note: 或    “void operator +(int,QFlags<QLocale::NumberOption>) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “void operator +(int,QFlags<QLocale::NumberOption>) noexcept”: 无法将参数 1 从“const char [2]”转换为“int”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore/qlocale.h(1191): note: 或    “void operator +(QLocale::NumberOption,QFlags<QLocale::NumberOption>) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “void operator +(QLocale::NumberOption,QFlags<QLocale::NumberOption>) noexcept”: 无法将参数 1 从“const char [2]”转换为“QLocale::NumberOption”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore/qlocale.h(1191): note: 或    “void operator +(QLocale::NumberOption,QLocale::NumberOption) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “void operator +(QLocale::NumberOption,QLocale::NumberOption) noexcept”: 无法将参数 1 从“const char [2]”转换为“QLocale::NumberOption”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore/qiodevice.h(139): note: 或    “void operator +(QIODeviceBase::OpenModeFlag,int) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “void operator +(QIODeviceBase::OpenModeFlag,int) noexcept”: 无法将参数 1 从“const char [2]”转换为“QIODeviceBase::OpenModeFlag”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore/qiodevice.h(139): note: 或    “void operator +(int,QIODeviceBase::OpenModeFlag) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “void operator +(int,QIODeviceBase::OpenModeFlag) noexcept”: 无法将参数 1 从“const char [2]”转换为“int”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore/qiodevice.h(139): note: 或    “void operator +(int,QFlags<QIODeviceBase::OpenModeFlag>) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “void operator +(int,QFlags<QIODeviceBase::OpenModeFlag>) noexcept”: 无法将参数 1 从“const char [2]”转换为“int”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore/qiodevice.h(139): note: 或    “void operator +(QIODeviceBase::OpenModeFlag,QFlags<QIODeviceBase::OpenModeFlag>) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “void operator +(QIODeviceBase::OpenModeFlag,QFlags<QIODeviceBase::OpenModeFlag>) noexcept”: 无法将参数 1 从“const char [2]”转换为“QIODeviceBase::OpenModeFlag”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore/qiodevice.h(139): note: 或    “void operator +(QIODeviceBase::OpenModeFlag,QIODeviceBase::OpenModeFlag) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “void operator +(QIODeviceBase::OpenModeFlag,QIODeviceBase::OpenModeFlag) noexcept”: 无法将参数 1 从“const char [2]”转换为“QIODeviceBase::OpenModeFlag”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore\qabstractitemmodel.h(429): note: 或    “void operator +(QAbstractItemModel::CheckIndexOption,int) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “void operator +(QAbstractItemModel::CheckIndexOption,int) noexcept”: 无法将参数 1 从“const char [2]”转换为“QAbstractItemModel::CheckIndexOption”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore\qabstractitemmodel.h(429): note: 或    “void operator +(int,QAbstractItemModel::CheckIndexOption) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “void operator +(int,QAbstractItemModel::CheckIndexOption) noexcept”: 无法将参数 1 从“const char [2]”转换为“int”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore\qabstractitemmodel.h(429): note: 或    “void operator +(int,QFlags<QAbstractItemModel::CheckIndexOption>) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “void operator +(int,QFlags<QAbstractItemModel::CheckIndexOption>) noexcept”: 无法将参数 1 从“const char [2]”转换为“int”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore\qabstractitemmodel.h(429): note: 或    “void operator +(QAbstractItemModel::CheckIndexOption,QFlags<QAbstractItemModel::CheckIndexOption>) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “void operator +(QAbstractItemModel::CheckIndexOption,QFlags<QAbstractItemModel::CheckIndexOption>) noexcept”: 无法将参数 1 从“const char [2]”转换为“QAbstractItemModel::CheckIndexOption”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore\qabstractitemmodel.h(429): note: 或    “void operator +(QAbstractItemModel::CheckIndexOption,QAbstractItemModel::CheckIndexOption) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “void operator +(QAbstractItemModel::CheckIndexOption,QAbstractItemModel::CheckIndexOption) noexcept”: 无法将参数 1 从“const char [2]”转换为“QAbstractItemModel::CheckIndexOption”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore/qtextstream.h(181): note: 或    “void operator +(QTextStream::NumberFlag,int) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “void operator +(QTextStream::NumberFlag,int) noexcept”: 无法将参数 1 从“const char [2]”转换为“QTextStream::NumberFlag”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore/qtextstream.h(181): note: 或    “void operator +(int,QTextStream::NumberFlag) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “void operator +(int,QTextStream::NumberFlag) noexcept”: 无法将参数 1 从“const char [2]”转换为“int”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore/qtextstream.h(181): note: 或    “void operator +(int,QFlags<QTextStream::NumberFlag>) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “void operator +(int,QFlags<QTextStream::NumberFlag>) noexcept”: 无法将参数 1 从“const char [2]”转换为“int”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore/qtextstream.h(181): note: 或    “void operator +(QTextStream::NumberFlag,QFlags<QTextStream::NumberFlag>) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “void operator +(QTextStream::NumberFlag,QFlags<QTextStream::NumberFlag>) noexcept”: 无法将参数 1 从“const char [2]”转换为“QTextStream::NumberFlag”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore/qtextstream.h(181): note: 或    “void operator +(QTextStream::NumberFlag,QTextStream::NumberFlag) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “void operator +(QTextStream::NumberFlag,QTextStream::NumberFlag) noexcept”: 无法将参数 1 从“const char [2]”转换为“QTextStream::NumberFlag”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore/qeventloop.h(54): note: 或    “void operator +(QEventLoop::ProcessEventsFlag,int) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “void operator +(QEventLoop::ProcessEventsFlag,int) noexcept”: 无法将参数 1 从“const char [2]”转换为“QEventLoop::ProcessEventsFlag”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore/qeventloop.h(54): note: 或    “void operator +(int,QEventLoop::ProcessEventsFlag) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “void operator +(int,QEventLoop::ProcessEventsFlag) noexcept”: 无法将参数 1 从“const char [2]”转换为“int”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore/qeventloop.h(54): note: 或    “void operator +(int,QFlags<QEventLoop::ProcessEventsFlag>) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “void operator +(int,QFlags<QEventLoop::ProcessEventsFlag>) noexcept”: 无法将参数 1 从“const char [2]”转换为“int”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore/qeventloop.h(54): note: 或    “void operator +(QEventLoop::ProcessEventsFlag,QFlags<QEventLoop::ProcessEventsFlag>) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “void operator +(QEventLoop::ProcessEventsFlag,QFlags<QEventLoop::ProcessEventsFlag>) noexcept”: 无法将参数 1 从“const char [2]”转换为“QEventLoop::ProcessEventsFlag”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore/qeventloop.h(54): note: 或    “void operator +(QEventLoop::ProcessEventsFlag,QEventLoop::ProcessEventsFlag) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “void operator +(QEventLoop::ProcessEventsFlag,QEventLoop::ProcessEventsFlag) noexcept”: 无法将参数 1 从“const char [2]”转换为“QEventLoop::ProcessEventsFlag”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore/qmetatype.h(804): note: 或    “void operator +(QMetaType::TypeFlag,int) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “void operator +(QMetaType::TypeFlag,int) noexcept”: 无法将参数 1 从“const char [2]”转换为“QMetaType::TypeFlag”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore/qmetatype.h(804): note: 或    “void operator +(int,QMetaType::TypeFlag) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “void operator +(int,QMetaType::TypeFlag) noexcept”: 无法将参数 1 从“const char [2]”转换为“int”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore/qmetatype.h(804): note: 或    “void operator +(int,QFlags<QMetaType::TypeFlag>) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “void operator +(int,QFlags<QMetaType::TypeFlag>) noexcept”: 无法将参数 1 从“const char [2]”转换为“int”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore/qmetatype.h(804): note: 或    “void operator +(QMetaType::TypeFlag,QFlags<QMetaType::TypeFlag>) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “void operator +(QMetaType::TypeFlag,QFlags<QMetaType::TypeFlag>) noexcept”: 无法将参数 1 从“const char [2]”转换为“QMetaType::TypeFlag”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore/qmetatype.h(804): note: 或    “void operator +(QMetaType::TypeFlag,QMetaType::TypeFlag) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “void operator +(QMetaType::TypeFlag,QMetaType::TypeFlag) noexcept”: 无法将参数 1 从“const char [2]”转换为“QMetaType::TypeFlag”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore/qstringconverter_base.h(88): note: 或    “void operator +(QStringConverterBase::Flag,int) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “void operator +(QStringConverterBase::Flag,int) noexcept”: 无法将参数 1 从“const char [2]”转换为“QStringConverterBase::Flag”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore/qstringconverter_base.h(88): note: 或    “void operator +(int,QStringConverterBase::Flag) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “void operator +(int,QStringConverterBase::Flag) noexcept”: 无法将参数 1 从“const char [2]”转换为“int”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore/qstringconverter_base.h(88): note: 或    “void operator +(int,QFlags<QStringConverterBase::Flag>) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “void operator +(int,QFlags<QStringConverterBase::Flag>) noexcept”: 无法将参数 1 从“const char [2]”转换为“int”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore/qstringconverter_base.h(88): note: 或    “void operator +(QStringConverterBase::Flag,QFlags<QStringConverterBase::Flag>) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “void operator +(QStringConverterBase::Flag,QFlags<QStringConverterBase::Flag>) noexcept”: 无法将参数 1 从“const char [2]”转换为“QStringConverterBase::Flag”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore/qstringconverter_base.h(88): note: 或    “void operator +(QStringConverterBase::Flag,QStringConverterBase::Flag) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “void operator +(QStringConverterBase::Flag,QStringConverterBase::Flag) noexcept”: 无法将参数 1 从“const char [2]”转换为“QStringConverterBase::Flag”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore/qstring.h(1497): note: 或    “void operator +(QString::SectionFlag,int) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “void operator +(QString::SectionFlag,int) noexcept”: 无法将参数 1 从“const char [2]”转换为“QString::SectionFlag”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore/qstring.h(1497): note: 或    “void operator +(int,QString::SectionFlag) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “void operator +(int,QString::SectionFlag) noexcept”: 无法将参数 1 从“const char [2]”转换为“int”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore/qstring.h(1497): note: 或    “void operator +(int,QFlags<QString::SectionFlag>) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “void operator +(int,QFlags<QString::SectionFlag>) noexcept”: 无法将参数 1 从“const char [2]”转换为“int”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore/qstring.h(1497): note: 或    “void operator +(QString::SectionFlag,QFlags<QString::SectionFlag>) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “void operator +(QString::SectionFlag,QFlags<QString::SectionFlag>) noexcept”: 无法将参数 1 从“const char [2]”转换为“QString::SectionFlag”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore/qstring.h(1497): note: 或    “void operator +(QString::SectionFlag,QString::SectionFlag) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “void operator +(QString::SectionFlag,QString::SectionFlag) noexcept”: 无法将参数 1 从“const char [2]”转换为“QString::SectionFlag”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore/qstring.h(1446): note: 或    “QString operator +(QString &&,const QByteArray &)”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “QString operator +(QString &&,const QByteArray &)”: 无法将参数 2 从“std::string_view”转换为“const QByteArray &”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 原因如下: 无法从“std::string_view”转换为“const QByteArray”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有可用于执行该转换的用户定义的转换运算符，或者无法调用该运算符
+D:\graduationProject-deps\Qt\include\QtCore/qstring.h(1444): note: 或    “QString operator +(const QString &,const QByteArray &)”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “QString operator +(const QString &,const QByteArray &)”: 无法将参数 2 从“std::string_view”转换为“const QByteArray &”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 原因如下: 无法从“std::string_view”转换为“const QByteArray”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有可用于执行该转换的用户定义的转换运算符，或者无法调用该运算符
+D:\graduationProject-deps\Qt\include\QtCore/qstring.h(1442): note: 或    “QString operator +(const QByteArray &,const QString &)”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “QString operator +(const QByteArray &,const QString &)”: 无法将参数 2 从“std::string_view”转换为“const QString &”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 原因如下: 无法从“std::string_view”转换为“const QString”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有可用于执行该转换的用户定义的转换运算符，或者无法调用该运算符
+D:\graduationProject-deps\Qt\include\QtCore/qstring.h(1440): note: 或    “QString operator +(const char *,const QString &)”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “QString operator +(const char *,const QString &)”: 无法将参数 2 从“std::string_view”转换为“const QString &”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 原因如下: 无法从“std::string_view”转换为“const QString”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有可用于执行该转换的用户定义的转换运算符，或者无法调用该运算符
+D:\graduationProject-deps\Qt\include\QtCore/qstring.h(1438): note: 或    “QString operator +(QString &&,const char *)”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “QString operator +(QString &&,const char *)”: 无法将参数 2 从“std::string_view”转换为“const char *”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有可用于执行该转换的用户定义的转换运算符，或者无法调用该运算符
+D:\graduationProject-deps\Qt\include\QtCore/qstring.h(1436): note: 或    “QString operator +(const QString &,const char *)”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “QString operator +(const QString &,const char *)”: 无法将参数 2 从“std::string_view”转换为“const char *”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有可用于执行该转换的用户定义的转换运算符，或者无法调用该运算符
+D:\graduationProject-deps\Qt\include\QtCore/qstring.h(1433): note: 或    “QString operator +(QChar,const QString &)”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “QString operator +(QChar,const QString &)”: 无法将参数 1 从“const char [2]”转换为“QChar”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “QChar::QChar”: 没有重载函数可以转换所有参数类型
+D:\graduationProject-deps\Qt\include\QtCore/qchar.h(630): note: 可能是“QChar::QChar(QChar &&)”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “QChar::QChar(QChar &&)”: 无法将参数 1 从“const char [2]”转换为“QChar &&”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 原因如下: 无法从“const char [2]”转换为“QChar”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 转换要求第二个用户定义的转换运算符或构造函数
+D:\graduationProject-deps\Qt\include\QtCore/qchar.h(630): note: 或    “QChar::QChar(const QChar &)”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “QChar::QChar(const QChar &)”: 无法将参数 1 从“const char [2]”转换为“const QChar &”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 原因如下: 无法从“const char [2]”转换为“const QChar”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 转换要求第二个用户定义的转换运算符或构造函数
+D:\graduationProject-deps\Qt\include\QtCore/qchar.h(84): note: 或    “QChar::QChar(char) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “QChar::QChar(char) noexcept”: 无法将参数 1 从“const char [2]”转换为“char”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore/qchar.h(79): note: 或    “QChar::QChar(wchar_t) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “QChar::QChar(wchar_t) noexcept”: 无法将参数 1 从“const char [2]”转换为“wchar_t”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore/qchar.h(77): note: 或    “QChar::QChar(char16_t) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “QChar::QChar(char16_t) noexcept”: 无法将参数 1 从“const char [2]”转换为“char16_t”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore/qchar.h(76): note: 或    “QChar::QChar(QLatin1Char) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “QChar::QChar(QLatin1Char) noexcept”: 无法将参数 1 从“const char [2]”转换为“QLatin1Char”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 转换要求第二个用户定义的转换运算符或构造函数
+D:\graduationProject-deps\Qt\include\QtCore/qchar.h(75): note: 或    “QChar::QChar(QChar::SpecialCharacter) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “QChar::QChar(QChar::SpecialCharacter) noexcept”: 无法将参数 1 从“const char [2]”转换为“QChar::SpecialCharacter”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore/qchar.h(72): note: 或    “QChar::QChar(short) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “QChar::QChar(short) noexcept”: 无法将参数 1 从“const char [2]”转换为“short”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore/qchar.h(70): note: 或    “QChar::QChar(ushort) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “QChar::QChar(ushort) noexcept”: 无法将参数 1 从“const char [2]”转换为“ushort”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 尝试匹配参数列表“(const char [2])”时
+D:\graduationProject-deps\Qt\include\QtCore/qstring.h(1431): note: 或    “QString operator +(QString &&,QChar)”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “QString operator +(QString &&,QChar)”: 无法将参数 2 从“std::string_view”转换为“QChar”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有可用于执行该转换的用户定义的转换运算符，或者无法调用该运算符
+D:\graduationProject-deps\Qt\include\QtCore/qstring.h(1429): note: 或    “QString operator +(const QString &,QChar)”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “QString operator +(const QString &,QChar)”: 无法将参数 2 从“std::string_view”转换为“QChar”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有可用于执行该转换的用户定义的转换运算符，或者无法调用该运算符
+D:\graduationProject-deps\Qt\include\QtCore/qstring.h(1427): note: 或    “QString operator +(QString &&,const QString &)”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “QString operator +(QString &&,const QString &)”: 无法将参数 2 从“std::string_view”转换为“const QString &”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 原因如下: 无法从“std::string_view”转换为“const QString”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有可用于执行该转换的用户定义的转换运算符，或者无法调用该运算符
+D:\graduationProject-deps\Qt\include\QtCore/qstring.h(1425): note: 或    “QString operator +(const QString &,const QString &)”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “QString operator +(const QString &,const QString &)”: 无法将参数 2 从“std::string_view”转换为“const QString &”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 原因如下: 无法从“std::string_view”转换为“const QString”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有可用于执行该转换的用户定义的转换运算符，或者无法调用该运算符
+D:\graduationProject-deps\Qt\include\QtCore/qbytearray.h(688): note: 或    “QByteArray operator +(char,const QByteArray &)”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “QByteArray operator +(char,const QByteArray &)”: 无法将参数 1 从“const char [2]”转换为“char”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore/qbytearray.h(686): note: 或    “QByteArray operator +(const char *,const QByteArray &)”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “QByteArray operator +(const char *,const QByteArray &)”: 无法将参数 2 从“std::string_view”转换为“const QByteArray &”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 原因如下: 无法从“std::string_view”转换为“const QByteArray”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有可用于执行该转换的用户定义的转换运算符，或者无法调用该运算符
+D:\graduationProject-deps\Qt\include\QtCore/qbytearray.h(684): note: 或    “QByteArray operator +(QByteArray &&,char)”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “QByteArray operator +(QByteArray &&,char)”: 无法将参数 2 从“std::string_view”转换为“char”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有可用于执行该转换的用户定义的转换运算符，或者无法调用该运算符
+D:\graduationProject-deps\Qt\include\QtCore/qbytearray.h(682): note: 或    “QByteArray operator +(const QByteArray &,char)”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “QByteArray operator +(const QByteArray &,char)”: 无法将参数 2 从“std::string_view”转换为“char”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有可用于执行该转换的用户定义的转换运算符，或者无法调用该运算符
+D:\graduationProject-deps\Qt\include\QtCore/qbytearray.h(680): note: 或    “QByteArray operator +(QByteArray &&,const char *)”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “QByteArray operator +(QByteArray &&,const char *)”: 无法将参数 2 从“std::string_view”转换为“const char *”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有可用于执行该转换的用户定义的转换运算符，或者无法调用该运算符
+D:\graduationProject-deps\Qt\include\QtCore/qbytearray.h(678): note: 或    “QByteArray operator +(const QByteArray &,const char *)”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “QByteArray operator +(const QByteArray &,const char *)”: 无法将参数 2 从“std::string_view”转换为“const char *”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有可用于执行该转换的用户定义的转换运算符，或者无法调用该运算符
+D:\graduationProject-deps\Qt\include\QtCore/qbytearray.h(676): note: 或    “QByteArray operator +(QByteArray &&,const QByteArray &)”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “QByteArray operator +(QByteArray &&,const QByteArray &)”: 无法将参数 2 从“std::string_view”转换为“const QByteArray &”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 原因如下: 无法从“std::string_view”转换为“const QByteArray”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有可用于执行该转换的用户定义的转换运算符，或者无法调用该运算符
+D:\graduationProject-deps\Qt\include\QtCore/qbytearray.h(674): note: 或    “QByteArray operator +(const QByteArray &,const QByteArray &)”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “QByteArray operator +(const QByteArray &,const QByteArray &)”: 无法将参数 2 从“std::string_view”转换为“const QByteArray &”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 原因如下: 无法从“std::string_view”转换为“const QByteArray”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有可用于执行该转换的用户定义的转换运算符，或者无法调用该运算符
+D:\graduationProject-deps\Qt\include\QtCore/qbytearray.h(599): note: 或    “void operator +(QByteArray::Base64Option,int) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “void operator +(QByteArray::Base64Option,int) noexcept”: 无法将参数 1 从“const char [2]”转换为“QByteArray::Base64Option”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore/qbytearray.h(599): note: 或    “void operator +(int,QByteArray::Base64Option) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “void operator +(int,QByteArray::Base64Option) noexcept”: 无法将参数 1 从“const char [2]”转换为“int”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore/qbytearray.h(599): note: 或    “void operator +(int,QFlags<QByteArray::Base64Option>) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “void operator +(int,QFlags<QByteArray::Base64Option>) noexcept”: 无法将参数 1 从“const char [2]”转换为“int”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore/qbytearray.h(599): note: 或    “void operator +(QByteArray::Base64Option,QFlags<QByteArray::Base64Option>) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “void operator +(QByteArray::Base64Option,QFlags<QByteArray::Base64Option>) noexcept”: 无法将参数 1 从“const char [2]”转换为“QByteArray::Base64Option”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore/qbytearray.h(599): note: 或    “void operator +(QByteArray::Base64Option,QByteArray::Base64Option) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “void operator +(QByteArray::Base64Option,QByteArray::Base64Option) noexcept”: 无法将参数 1 从“const char [2]”转换为“QByteArray::Base64Option”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore/qarraydata.h(105): note: 或    “void operator +(QArrayData::ArrayOption,int) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “void operator +(QArrayData::ArrayOption,int) noexcept”: 无法将参数 1 从“const char [2]”转换为“QArrayData::ArrayOption”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore/qarraydata.h(105): note: 或    “void operator +(int,QArrayData::ArrayOption) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “void operator +(int,QArrayData::ArrayOption) noexcept”: 无法将参数 1 从“const char [2]”转换为“int”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore/qarraydata.h(105): note: 或    “void operator +(int,QFlags<QArrayData::ArrayOption>) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “void operator +(int,QFlags<QArrayData::ArrayOption>) noexcept”: 无法将参数 1 从“const char [2]”转换为“int”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore/qarraydata.h(105): note: 或    “void operator +(QArrayData::ArrayOption,QFlags<QArrayData::ArrayOption>) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “void operator +(QArrayData::ArrayOption,QFlags<QArrayData::ArrayOption>) noexcept”: 无法将参数 1 从“const char [2]”转换为“QArrayData::ArrayOption”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore/qarraydata.h(105): note: 或    “void operator +(QArrayData::ArrayOption,QArrayData::ArrayOption) noexcept”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “void operator +(QArrayData::ArrayOption,QArrayData::ArrayOption) noexcept”: 无法将参数 1 从“const char [2]”转换为“QArrayData::ArrayOption”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 没有使该转换得以执行的上下文
+D:\graduationProject-deps\Qt\include\QtCore/qmap.h(1589): note: 或    “QMultiMap<Key,T> operator +(const QMultiMap<Key,T> &,const QMultiMap<Key,T> &)”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “QMultiMap<Key,T> operator +(const QMultiMap<Key,T> &,const QMultiMap<Key,T> &)”: 无法从“const char [2]”推导出“const QMultiMap<Key,T> &”的 模板 参数
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\xutility(2183): note: 或    “std::reverse_iterator<_BidIt> std::operator +(reverse_iterator<_BidIt>::difference_type,const std::reverse_iterator<_BidIt> &) noexcept(<expr>)”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “std::reverse_iterator<_BidIt> std::operator +(reverse_iterator<_BidIt>::difference_type,const std::reverse_iterator<_BidIt> &) noexcept(<expr>)”: 无法从“std::string_view”推导出“const std::reverse_iterator<_BidIt> &”的 模板 参数
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\xutility(4718): note: 或    “std::move_iterator<_Iter> std::operator +(move_iterator<_Iter>::difference_type,const std::move_iterator<_Iter> &) noexcept(<expr>)”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “std::move_iterator<_Iter> std::operator +(move_iterator<_Iter>::difference_type,const std::move_iterator<_Iter> &) noexcept(<expr>)”: 无法从“std::string_view”推导出“const std::move_iterator<_Iter> &”的 模板 参数
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\xstring(3280): note: 或    “std::basic_string<_Elem,_Traits,_Alloc> std::operator +(const std::basic_string<_Elem,_Traits,_Alloc> &,const std::basic_string<_Elem,_Traits,_Alloc> &)”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “std::basic_string<_Elem,_Traits,_Alloc> std::operator +(const std::basic_string<_Elem,_Traits,_Alloc> &,const std::basic_string<_Elem,_Traits,_Alloc> &)”: 无法从“const char [2]”推导出“const std::basic_string<_Elem,_Traits,_Alloc> &”的 模板 参数
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\xstring(3292): note: 或    “std::basic_string<_Elem,_Traits,_Alloc> std::operator +(const _Elem *const ,const std::basic_string<_Elem,_Traits,_Alloc> &)”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “std::basic_string<_Elem,_Traits,_Alloc> std::operator +(const _Elem *const ,const std::basic_string<_Elem,_Traits,_Alloc> &)”: 无法从“std::string_view”推导出“const std::basic_string<_Elem,_Traits,_Alloc> &”的 模板 参数
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\xstring(3305): note: 或    “std::basic_string<_Elem,_Traits,_Alloc> std::operator +(const _Elem,const std::basic_string<_Elem,_Traits,_Alloc> &)”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “std::basic_string<_Elem,_Traits,_Alloc> std::operator +(const _Elem,const std::basic_string<_Elem,_Traits,_Alloc> &)”: 无法从“std::string_view”推导出“const std::basic_string<_Elem,_Traits,_Alloc> &”的 模板 参数
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\xstring(3316): note: 或    “std::basic_string<_Elem,_Traits,_Alloc> std::operator +(const std::basic_string<_Elem,_Traits,_Alloc> &,const _Elem *const )”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “std::basic_string<_Elem,_Traits,_Alloc> std::operator +(const std::basic_string<_Elem,_Traits,_Alloc> &,const _Elem *const )”: 无法从“const char [2]”推导出“const std::basic_string<_Elem,_Traits,_Alloc> &”的 模板 参数
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\xstring(3329): note: 或    “std::basic_string<_Elem,_Traits,_Alloc> std::operator +(const std::basic_string<_Elem,_Traits,_Alloc> &,const _Elem)”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “std::basic_string<_Elem,_Traits,_Alloc> std::operator +(const std::basic_string<_Elem,_Traits,_Alloc> &,const _Elem)”: 无法从“const char [2]”推导出“const std::basic_string<_Elem,_Traits,_Alloc> &”的 模板 参数
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\xstring(3340): note: 或    “std::basic_string<_Elem,_Traits,_Alloc> std::operator +(const std::basic_string<_Elem,_Traits,_Alloc> &,std::basic_string<_Elem,_Traits,_Alloc> &&)”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “std::basic_string<_Elem,_Traits,_Alloc> std::operator +(const std::basic_string<_Elem,_Traits,_Alloc> &,std::basic_string<_Elem,_Traits,_Alloc> &&)”: 无法从“const char [2]”推导出“const std::basic_string<_Elem,_Traits,_Alloc> &”的 模板 参数
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\xstring(3346): note: 或    “std::basic_string<_Elem,_Traits,_Alloc> std::operator +(std::basic_string<_Elem,_Traits,_Alloc> &&,const std::basic_string<_Elem,_Traits,_Alloc> &)”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “std::basic_string<_Elem,_Traits,_Alloc> std::operator +(std::basic_string<_Elem,_Traits,_Alloc> &&,const std::basic_string<_Elem,_Traits,_Alloc> &)”: 无法从“const char [2]”推导出“std::basic_string<_Elem,_Traits,_Alloc> &&”的 模板 参数
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\xstring(3352): note: 或    “std::basic_string<_Elem,_Traits,_Alloc> std::operator +(std::basic_string<_Elem,_Traits,_Alloc> &&,std::basic_string<_Elem,_Traits,_Alloc> &&)”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “std::basic_string<_Elem,_Traits,_Alloc> std::operator +(std::basic_string<_Elem,_Traits,_Alloc> &&,std::basic_string<_Elem,_Traits,_Alloc> &&)”: 无法从“const char [2]”推导出“std::basic_string<_Elem,_Traits,_Alloc> &&”的 模板 参数
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\xstring(3365): note: 或    “std::basic_string<_Elem,_Traits,_Alloc> std::operator +(const _Elem *const ,std::basic_string<_Elem,_Traits,_Alloc> &&)”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “std::basic_string<_Elem,_Traits,_Alloc> std::operator +(const _Elem *const ,std::basic_string<_Elem,_Traits,_Alloc> &&)”: 无法从“std::string_view”推导出“std::basic_string<_Elem,_Traits,_Alloc> &&”的 模板 参数
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\xstring(3371): note: 或    “std::basic_string<_Elem,_Traits,_Alloc> std::operator +(const _Elem,std::basic_string<_Elem,_Traits,_Alloc> &&)”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “std::basic_string<_Elem,_Traits,_Alloc> std::operator +(const _Elem,std::basic_string<_Elem,_Traits,_Alloc> &&)”: 无法从“std::string_view”推导出“std::basic_string<_Elem,_Traits,_Alloc> &&”的 模板 参数
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\xstring(3377): note: 或    “std::basic_string<_Elem,_Traits,_Alloc> std::operator +(std::basic_string<_Elem,_Traits,_Alloc> &&,const _Elem *const )”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “std::basic_string<_Elem,_Traits,_Alloc> std::operator +(std::basic_string<_Elem,_Traits,_Alloc> &&,const _Elem *const )”: 无法从“const char [2]”推导出“std::basic_string<_Elem,_Traits,_Alloc> &&”的 模板 参数
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\xstring(3383): note: 或    “std::basic_string<_Elem,_Traits,_Alloc> std::operator +(std::basic_string<_Elem,_Traits,_Alloc> &&,const _Elem)”
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: “std::basic_string<_Elem,_Traits,_Alloc> std::operator +(std::basic_string<_Elem,_Traits,_Alloc> &&,const _Elem)”: 无法从“const char [2]”推导出“std::basic_string<_Elem,_Traits,_Alloc> &&”的 模板 参数
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): note: 尝试匹配参数列表“(const char [2], std::string_view)”时
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(33): error C2737: “policy”: 必须初始化 const 对象
+C:\Users\HC2026071403\Desktop\graduationProject\tests\unit\protocol_test.cpp(34): error C3536: “policy”: 初始化之前无法使用
+[3/14] Building CXX object tests\CMakeFiles\consistency_test.dir\unit\consistency_test.cpp.obj
+ninja: build stopped: subcommand failed.
+cmake failed (exit 2)
+所在位置 C:\Users\HC2026071403\Desktop\graduationProject\scripts\dev.ps1:15 字符: 32
++ ... STEXITCODE -ne 0) { throw "$Executable failed (exit $LASTEXITCODE)" }
++                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (cmake failed (exit 2):String) [], RuntimeException
+    + FullyQualifiedErrorId : cmake failed (exit 2)
+ 

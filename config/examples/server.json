@@ -1,0 +1,12 @@
+{
+  "listen": "127.0.0.1:50051",
+  "data_directory": "../../runtime/server",
+  "database": "server.db",
+  "log_file": "logs/server.jsonl",
+  "log_max_bytes": 1048576,
+  "log_backups": 3,
+  "db_queue_capacity": 128,
+  "db_busy_timeout_ms": 2000,
+  "shutdown_grace_ms": 2000,
+  "run_for_ms": 0
+}

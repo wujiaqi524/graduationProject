@@ -2,10 +2,12 @@
 
 毕业设计：基于gRPC的码垛机器人监控与远程任务管理系统设计与实现。
 
-当前应用仍为0.1.0技术骨架，已接续到S11—S15设计基线V0.2：任务状态/配方/左右进度领域规则，服务端16表与客户端7表的事务迁移，8服务30方法的正式v1协议骨架，RPC权限策略与任务命令指纹规则。两台仿真设备仍只提供GetCapabilities；Qt客户端显示设备信息和合成曲线。任务执行、实时遥测、登录权限处理器、报警、CSV、TLS和恢复业务尚未实现，新定义RPC返回UNIMPLEMENTED。
+当前应用仍为0.1.0技术骨架，已接续到S16服务端基础设施：JSON配置、结构化轮转日志、专用线程数据库执行器、启动迁移和优雅退出。S11—S15设计基线V0.2包含任务状态/配方/左右进度领域规则，服务端16表与客户端7表的事务迁移，8服务30方法的正式v1协议骨架，RPC权限策略与任务命令指纹规则。两台仿真设备仍只提供GetCapabilities；Qt客户端显示设备信息和合成曲线。任务执行、实时遥测、登录权限处理器、报警、CSV、TLS和恢复业务尚未实现，新定义RPC返回UNIMPLEMENTED。
 
 原始资料：[Markdown方案](docs/毕业设计全流程实施方案.md)、[Word方案](docs/毕业设计全流程实施方案.docx)、[架构图](docs/figures/系统架构图.png)、[任务状态图](docs/figures/任务状态图.png)。
 设计：[总体与详细设计](docs/02_总体与详细设计.md)、[数据库字典](docs/数据库设计与数据字典.md)、[接口基线](docs/03_gRPC接口说明.md)、[安全与一致性](docs/04_安全与一致性设计.md)。
+基础设施使用与开发约定：[S16服务端基础设施](docs/S16_服务端基础设施.md)。
+
 开发记录：[需求说明](docs/01_需求说明书.md)、[追踪矩阵](docs/需求追踪矩阵.md)、[进度与验收](docs/进度与验收记录.md)、[环境](docs/环境与构建记录.md)、[问题与决策](docs/问题与决策记录.md)。
 
 ## WSL 构建与运行
@@ -44,7 +46,7 @@ GRADUATION_BUILD_DIR=/tmp/graduation-client bash scripts/dev.sh build
 
 ## Windows 准备与入口
 
-本机发现 VS2026、MSVC工具目录14.51.36231和附带CMake4.3.1。现有Qt5.11.1 MinGW32不可与MSVC x64混用。本轮已在D盘独立目录安装官方Qt6.8.3 MSVC2022 x64的base/charts包，并完成MSVC19.51原生编译、窗口曲线与SQLite3.49.1重开验证。Windows SDK与Python3.13.14可用；完整产品的gRPC依赖构建结果另见进度记录。`vcpkg.json` 已将官方远程HEAD固定为 baseline `5c8b3700af43c3ea5f3f8ddc864ad5dd5b9f372e`（本轮真实查询），声明grpc/protobuf；独立vcpkg已checkout此提交，完整产品依赖安装/构建进行中，不据Qt独立冒烟宣布产品通过。
+本机发现 VS2026、MSVC工具目录14.51.36231和附带CMake4.3.1。现有Qt5.11.1 MinGW32不可与MSVC x64混用。本轮已在D盘独立目录安装官方Qt6.8.3 MSVC2022 x64的base/charts包，并完成MSVC19.51原生编译、窗口曲线与SQLite3.49.1重开验证。Windows SDK与Python3.13.14可用；完整产品的gRPC依赖构建结果另见进度记录。`vcpkg.json` 已将官方远程HEAD固定为 baseline `5c8b3700af43c3ea5f3f8ddc864ad5dd5b9f372e`（本轮真实查询），声明grpc/protobuf；独立vcpkg已checkout此提交，完整产品依赖已安装，产品构建与测试实际状态见进度记录，不据Qt独立冒烟宣布产品通过。
 
 ```powershell
 Set-Location 'C:\Users\HC2026071403\Desktop\graduationProject'
@@ -70,7 +72,7 @@ PowerShell脚本接受 `-QtRoot`、`-VcpkgRoot`、`-BuildDir`、`-ProgramArgs`�
 
 ## 测试与排错
 
-CTest覆盖独立进程SQLite写入/重开/更新/中文路径、真实gRPC多设备身份与错误码/并发查询、服务端退出重启、客户端成功/离线提示、Charts像素渲染及截图。新增领域状态矩阵/配方边界、迁移失败回滚/校验漂移/并发及约束、协议兼容、权限策略与指纹黄金样例测试。它们不替代FT01—FT30完整业务验收或性能实验。本轮实际结果：WSL干净构建及最终9/9 CTest通过，两端分别构建/安装后互通；原有WSLg原生窗口验证保留。Windows原生Qt独立冒烟通过，完整产品另行记录。实际运行报告见进度记录与 `docs/evidence/`。
+CTest覆盖独立进程SQLite写入/重开/更新/中文路径、真实gRPC多设备身份与错误码/并发查询、服务端退出重启、客户端成功/离线提示、Charts像素渲染及截图。新增领域状态矩阵/配方边界、迁移失败回滚/校验漂移/并发及约束、协议兼容、权限策略与指纹黄金样例测试。它们不替代FT01—FT30完整业务验收或性能实验。历史S15结果为WSL干净构建9/9、两端分别构建/安装后互通，原有WSLg窗口验证保留。S16新增运行时单元与进程测试，两平台最终均11/11通过，Windows并发RPC烟测再连续3轮通过；失败与修复记录见进度记录。实际运行报告见进度记录与 `docs/evidence/`。
 
 | 错误 | 处理 |
 | --- | --- |

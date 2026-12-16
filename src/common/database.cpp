@@ -9,6 +9,7 @@ bool withSqliteDatabase(const QString& path, QString* error,
     if (!error) error = &localError;
     error->clear();
     const auto name = QUuid::createUuid().toString(QUuid::WithoutBraces);
+    struct RemoveConnection { QString name; ~RemoveConnection() { QSqlDatabase::removeDatabase(name); } } remove{name};
     bool ok = false;
     {
         auto db = QSqlDatabase::addDatabase(QStringLiteral("QSQLITE"), name);
@@ -22,7 +23,6 @@ bool withSqliteDatabase(const QString& path, QString* error,
         }
         db.close();
     }
-    QSqlDatabase::removeDatabase(name);
     return ok;
 }
 }

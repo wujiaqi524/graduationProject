@@ -30,7 +30,7 @@ private slots:
             QVERIFY(descriptor); QCOMPARE(descriptor->method_count(),service.second);
             for (int n=0;n<descriptor->method_count();++n) {
                 const auto* method=descriptor->method(n);
-                const auto policy=domain::rpcPolicy("/"+descriptor->full_name()+"/"+method->name());
+                const auto policy=domain::rpcPolicy(std::string("/")+std::string(descriptor->full_name())+"/"+std::string(method->name()));
                 QVERIFY(policy.has_value());
                 if (method->name()!="Login" && method->name()!="GetCapabilities") QVERIFY(policy->authenticationRequired);
                 if (policy->mutating && method->name()!="Login") QVERIFY(method->input_type()->FindFieldByName("context"));

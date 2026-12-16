@@ -1,0 +1,216 @@
+Start testing: Dec 16 11:55 中国标准时间
+----------------------------------------------------------
+1/11 Testing: sqlite_process_reopen
+1/11 Test: sqlite_process_reopen
+Command: "D:/Python/python.exe" "C:/Users/HC2026071403/Desktop/graduationProject/tests/integration/sqlite_reopen.py" "D:/graduationProject-deps/build/product-debug/bin/sqlite_probe.exe"
+Directory: D:/graduationProject-deps/build/product-debug/tests
+"sqlite_process_reopen" start time: Dec 16 11:55 中国标准时间
+Output:
+----------------------------------------------------------
+PASS: distinct processes write/reopen/read/upsert UTF-8 values; missing key and unwritable path rejected
+<end of output>
+Test time =   7.29 sec
+----------------------------------------------------------
+Test Passed.
+"sqlite_process_reopen" end time: Dec 16 11:55 中国标准时间
+"sqlite_process_reopen" time elapsed: 00:00:07
+----------------------------------------------------------
+
+2/11 Testing: server_invalid_endpoint
+2/11 Test: server_invalid_endpoint
+Command: "D:/graduationProject-deps/build/product-debug/bin/palletizing_server.exe" "--listen" "0.0.0.0:50051"
+Directory: D:/graduationProject-deps/build/product-debug/tests
+"server_invalid_endpoint" start time: Dec 16 11:55 中国标准时间
+Output:
+----------------------------------------------------------
+{"error_code":"INVALID_CONFIGURATION","event":"startup_failed","message":"Invalid configuration field: listen (loopback IPv4 required)"}
+<end of output>
+Test time =   1.40 sec
+----------------------------------------------------------
+Test Passed.
+"server_invalid_endpoint" end time: Dec 16 11:55 中国标准时间
+"server_invalid_endpoint" time elapsed: 00:00:01
+----------------------------------------------------------
+
+3/11 Testing: chart_render
+3/11 Test: chart_render
+Command: "D:/graduationProject-deps/build/product-debug/bin/chart_test.exe"
+Directory: D:/graduationProject-deps/build/product-debug/tests
+"chart_render" start time: Dec 16 11:55 中国标准时间
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   1.74 sec
+----------------------------------------------------------
+Test Passed.
+"chart_render" end time: Dec 16 11:55 中国标准时间
+"chart_render" time elapsed: 00:00:01
+----------------------------------------------------------
+
+4/11 Testing: rpc_and_client_smoke
+4/11 Test: rpc_and_client_smoke
+Command: "D:/Python/python.exe" "C:/Users/HC2026071403/Desktop/graduationProject/tests/integration/rpc_smoke.py" "D:/graduationProject-deps/build/product-debug/bin/palletizing_server.exe" "D:/graduationProject-deps/build/product-debug/bin/capabilities_probe.exe" "D:/graduationProject-deps/build/product-debug/bin/palletizing_client.exe" "D:/graduationProject-deps/build/product-debug/evidence" "D:/graduationProject-deps/build/product-debug/bin/contract_probe.exe"
+Directory: D:/graduationProject-deps/build/product-debug/tests
+"rpc_and_client_smoke" start time: Dec 16 11:55 中国标准时间
+Output:
+----------------------------------------------------------
+{
+  "checks": [
+    "new contract RPCs explicitly return UNIMPLEMENTED; not advertised as ready",
+    "two identities, filtered identity, NOT_FOUND, INVALID_ARGUMENT, protocol mismatch",
+    "12 concurrent independent probe processes return consistent metadata",
+    "GUI queries actual server, displays metadata, renders screenshot, persists endpoint",
+    "offline endpoint causes explicit client failure; bounded exit",
+    "separate auto shutdown and restart checks; stable identities without cold-start timer race"
+  ],
+  "server": {
+    "database": "C:/Users/HC2026~1/AppData/Local/Temp/毕业设计 RPC w25aweo0/服务端.db",
+    "endpoint": "127.0.0.1:51665",
+    "event": "server_ready",
+    "journal_mode": "wal",
+    "log_file": "C:/Users/HC2026~1/AppData/Local/Temp/毕业设计 RPC w25aweo0/服务端.jsonl",
+    "robots": 2,
+    "schema_version": 1,
+    "version": "0.1.0"
+  },
+  "capabilities": {
+    "error": "",
+    "grpc_code": 0,
+    "ok": true,
+    "protocol_major": 1,
+    "robots": [
+      {
+        "axis_count": 6,
+        "name": "仿真码垛机器人 01",
+        "robot_id": "robot-001",
+        "simulated": true
+      },
+      {
+        "axis_count": 6,
+        "name": "仿真码垛机器人 02",
+        "robot_id": "robot-002",
+        "simulated": true
+      }
+    ],
+    "server_version": "0.1.0"
+  },
+  "client_stdout": "CLIENT_SMOKE_PASS",
+  "server_exit": 1,
+  "server_stderr": ""
+}
+<end of output>
+Test time =  18.92 sec
+----------------------------------------------------------
+Test Passed.
+"rpc_and_client_smoke" end time: Dec 16 11:55 中国标准时间
+"rpc_and_client_smoke" time elapsed: 00:00:18
+----------------------------------------------------------
+
+5/11 Testing: domain_rules
+5/11 Test: domain_rules
+Command: "D:/graduationProject-deps/build/product-debug/bin/domain_test.exe"
+Directory: D:/graduationProject-deps/build/product-debug/tests
+"domain_rules" start time: Dec 16 11:55 中国标准时间
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   1.18 sec
+----------------------------------------------------------
+Test Passed.
+"domain_rules" end time: Dec 16 11:55 中国标准时间
+"domain_rules" time elapsed: 00:00:01
+----------------------------------------------------------
+
+6/11 Testing: database_migrations
+6/11 Test: database_migrations
+Command: "D:/graduationProject-deps/build/product-debug/bin/migration_test.exe"
+Directory: D:/graduationProject-deps/build/product-debug/tests
+"database_migrations" start time: Dec 16 11:55 中国标准时间
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   1.72 sec
+----------------------------------------------------------
+Test Passed.
+"database_migrations" end time: Dec 16 11:55 中国标准时间
+"database_migrations" time elapsed: 00:00:01
+----------------------------------------------------------
+
+7/11 Testing: concurrent_migration_processes
+7/11 Test: concurrent_migration_processes
+Command: "D:/Python/python.exe" "C:/Users/HC2026071403/Desktop/graduationProject/tests/integration/migration_process.py" "D:/graduationProject-deps/build/product-debug/bin/migration_probe.exe"
+Directory: D:/graduationProject-deps/build/product-debug/tests
+"concurrent_migration_processes" start time: Dec 16 11:55 中国标准时间
+Output:
+----------------------------------------------------------
+PASS: 4 concurrent migration processes, reopen ledger/integrity, client/server kind isolation
+<end of output>
+Test time =   2.71 sec
+----------------------------------------------------------
+Test Passed.
+"concurrent_migration_processes" end time: Dec 16 11:55 中国标准时间
+"concurrent_migration_processes" time elapsed: 00:00:02
+----------------------------------------------------------
+
+8/11 Testing: protocol_contract
+8/11 Test: protocol_contract
+Command: "D:/graduationProject-deps/build/product-debug/bin/protocol_test.exe"
+Directory: D:/graduationProject-deps/build/product-debug/tests
+"protocol_contract" start time: Dec 16 11:55 中国标准时间
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   1.27 sec
+----------------------------------------------------------
+Test Passed.
+"protocol_contract" end time: Dec 16 11:55 中国标准时间
+"protocol_contract" time elapsed: 00:00:01
+----------------------------------------------------------
+
+9/11 Testing: idempotency_policy_rules
+9/11 Test: idempotency_policy_rules
+Command: "D:/graduationProject-deps/build/product-debug/bin/consistency_test.exe"
+Directory: D:/graduationProject-deps/build/product-debug/tests
+"idempotency_policy_rules" start time: Dec 16 11:55 中国标准时间
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   1.22 sec
+----------------------------------------------------------
+Test Passed.
+"idempotency_policy_rules" end time: Dec 16 11:55 中国标准时间
+"idempotency_policy_rules" time elapsed: 00:00:01
+----------------------------------------------------------
+
+10/11 Testing: server_runtime_unit
+10/11 Test: server_runtime_unit
+Command: "D:/graduationProject-deps/build/product-debug/bin/server_runtime_test.exe"
+Directory: D:/graduationProject-deps/build/product-debug/tests
+"server_runtime_unit" start time: Dec 16 11:55 中国标准时间
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   1.54 sec
+----------------------------------------------------------
+Test Passed.
+"server_runtime_unit" end time: Dec 16 11:55 中国标准时间
+"server_runtime_unit" time elapsed: 00:00:01
+----------------------------------------------------------
+
+11/11 Testing: server_runtime_process
+11/11 Test: server_runtime_process
+Command: "D:/Python/python.exe" "C:/Users/HC2026071403/Desktop/graduationProject/tests/integration/server_runtime.py" "D:/graduationProject-deps/build/product-debug/bin/palletizing_server.exe" "D:/graduationProject-deps/build/product-debug/bin/capabilities_probe.exe" "D:/graduationProject-deps/build/product-debug/evidence"
+Directory: D:/graduationProject-deps/build/product-debug/tests
+"server_runtime_process" start time: Dec 16 11:55 中国标准时间
+Output:
+----------------------------------------------------------
+["relative config/data/log paths, durable writer startup, readiness, graceful auto shutdown, SQLite reopen", "invalid config rejected before listening without secret echo", "unwritable data path and database kind errors prevent readiness"]
+<end of output>
+Test time =   8.46 sec
+----------------------------------------------------------
+Test Passed.
+"server_runtime_process" end time: Dec 16 11:55 中国标准时间
+"server_runtime_process" time elapsed: 00:00:08
+----------------------------------------------------------
+
+End testing: Dec 16 11:55 中国标准时间

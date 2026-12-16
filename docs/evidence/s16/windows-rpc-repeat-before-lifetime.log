@@ -1,0 +1,48 @@
+**********************************************************************
+** Visual Studio 2026 Developer PowerShell v18.8.2
+** Copyright (c) 2026 Microsoft Corporation
+**********************************************************************
+Test project D:/graduationProject-deps/build/product-debug
+    Start 4: rpc_and_client_smoke
+    Test #4: rpc_and_client_smoke .............   Passed   14.49 sec
+    Start 4: rpc_and_client_smoke
+    Test #4: rpc_and_client_smoke .............***Failed    9.81 sec
+Traceback (most recent call last):
+  File "C:\Users\HC2026071403\Desktop\graduationProject\tests\integration\rpc_smoke.py", line 38, in <module>
+    concurrent_results = list(pool.map(lambda _: call(), range(12)))
+  File "D:\Python\Lib\concurrent\futures\_base.py", line 625, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "D:\Python\Lib\concurrent\futures\_base.py", line 318, in _result_or_cancel
+    return fut.result(timeout)
+           ~~~~~~~~~~^^^^^^^^^
+  File "D:\Python\Lib\concurrent\futures\_base.py", line 460, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "D:\Python\Lib\concurrent\futures\_base.py", line 402, in __get_result
+    raise self._exception
+  File "D:\Python\Lib\concurrent\futures\thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+  File "C:\Users\HC2026071403\Desktop\graduationProject\tests\integration\rpc_smoke.py", line 38, in <lambda>
+    concurrent_results = list(pool.map(lambda _: call(), range(12)))
+                                                 ~~~~^^
+  File "C:\Users\HC2026071403\Desktop\graduationProject\tests\integration\rpc_smoke.py", line 18, in call
+    p = subprocess.run([probe, "--endpoint", endpoint, *args], capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=5)
+  File "D:\Python\Lib\subprocess.py", line 556, in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Python\Lib\subprocess.py", line 1222, in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Python\Lib\subprocess.py", line 1665, in _communicate
+    raise TimeoutExpired(self.args, orig_timeout)
+subprocess.TimeoutExpired: Command '['D:/graduationProject-deps/build/product-debug/bin/capabilities_probe.exe', '--endpoint', '127.0.0.1:61005']' timed out after 5 seconds
+
+
+0% tests passed, 1 tests failed out of 1
+
+Total Test time (real) =  24.31 sec
+
+The following tests FAILED:
+	  4 - rpc_and_client_smoke (Failed)
+Errors while running CTest

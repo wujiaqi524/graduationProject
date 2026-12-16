@@ -45,3 +45,13 @@ target_link_libraries(contract_probe PRIVATE palletizing_proto)
 add_executable(consistency_test unit/consistency_test.cpp)
 target_link_libraries(consistency_test PRIVATE palletizing_protocol_rules Qt6::Test)
 add_test(NAME idempotency_policy_rules COMMAND consistency_test)
+
+if(BUILD_SERVER)
+  add_executable(server_runtime_test unit/server_runtime_test.cpp)
+  target_link_libraries(server_runtime_test PRIVATE palletizing_server_runtime Qt6::Test)
+  add_test(NAME server_runtime_unit COMMAND server_runtime_test)
+  add_test(NAME server_runtime_process COMMAND "${Python3_EXECUTABLE}"
+    "${CMAKE_CURRENT_SOURCE_DIR}/integration/server_runtime.py"
+    $<TARGET_FILE:palletizing_server> $<TARGET_FILE:capabilities_probe> "${CMAKE_BINARY_DIR}/evidence")
+  set_tests_properties(server_runtime_unit server_runtime_process PROPERTIES TIMEOUT 35)
+endif()
