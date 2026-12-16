@@ -1,0 +1,64 @@
+{
+  "listen": "127.0.0.1:50051",
+  "data_directory": "../../runtime/multi-robot-demo",
+  "database": "server.db",
+  "log_file": "logs/server.jsonl",
+  "log_max_bytes": 1048576,
+  "log_backups": 3,
+  "db_queue_capacity": 128,
+  "db_busy_timeout_ms": 2000,
+  "shutdown_grace_ms": 2000,
+  "run_for_ms": 0,
+  "password_iterations": 600000,
+  "session_ttl_seconds": 28800,
+  "robots": [
+    {
+      "robot_id": "palletizer-a",
+      "name": "仿真码垛站 A",
+      "group": "装箱线",
+      "mode": "AUTO",
+      "axes": [
+        {
+          "axis_id": "joint-1",
+          "kind": "ROTARY_DEG"
+        },
+        {
+          "axis_id": "joint-2",
+          "kind": "ROTARY_DEG"
+        },
+        {
+          "axis_id": "joint-3",
+          "kind": "ROTARY_DEG"
+        },
+        {
+          "axis_id": "joint-4",
+          "kind": "ROTARY_DEG"
+        },
+        {
+          "axis_id": "joint-5",
+          "kind": "ROTARY_DEG"
+        },
+        {
+          "axis_id": "joint-6",
+          "kind": "ROTARY_DEG"
+        }
+      ]
+    },
+    {
+      "robot_id": "palletizer-b",
+      "name": "仿真直线站 B",
+      "group": "缓存线",
+      "mode": "MANUAL",
+      "axes": [
+        {
+          "axis_id": "slide-x",
+          "kind": "LINEAR_MM"
+        },
+        {
+          "axis_id": "turn-z",
+          "kind": "ROTARY_DEG"
+        }
+      ]
+    }
+  ]
+}

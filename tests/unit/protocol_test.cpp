@@ -15,6 +15,11 @@ private slots:
         const auto* robot=v1::RobotCapability::descriptor();
         const char* fields[]{"robot_id","name","group","axis_count","simulated"};
         for (int n=0;n<5;++n) QCOMPARE(robot->FindFieldByName(fields[n])->number(),n+1);
+        QCOMPARE(robot->FindFieldByName("axes")->number(),6);
+        QCOMPARE(robot->FindFieldByName("mode")->number(),7);
+        QCOMPARE(robot->FindFieldByName("metadata_version")->number(),8);
+        QCOMPARE(v1::AxisDefinition::descriptor()->FindFieldByName("axis_id")->number(),1);
+        QCOMPARE(v1::AxisDefinition::descriptor()->FindFieldByName("kind")->number(),2);
         const auto* response=v1::GetCapabilitiesResponse::descriptor();
         const char* responseFields[]{"server_version","protocol_major","robots","features"};
         for (int n=0;n<4;++n) QCOMPARE(response->FindFieldByName(responseFields[n])->number(),n+1);

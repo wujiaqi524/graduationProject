@@ -1,0 +1,22 @@
+[0/1] Re-running CMake...
+-- Found OpenSSL: /home/zx/.local/share/graduationProject/sysroot/usr/lib/x86_64-linux-gnu/libcrypto.a (found version "3.0.13")  
+-- Found OpenSSL: /home/zx/.local/share/graduationProject/sysroot/usr/lib/x86_64-linux-gnu/libcrypto.a (found version "3.0.13") found components: Crypto 
+-- Configuring done (6.2s)
+-- Generating done (0.2s)
+-- Build files have been written to: /home/zx/.cache/graduationProject/build-wsl-debug
+[1/40] Automatic MOC for target sqlite_probe
+[2/38] Automatic MOC for target chart_test
+[3/36] Automatic MOC for target domain_test
+[4/34] Automatic MOC for target migration_test
+[5/32] Automatic MOC for target migration_probe
+[6/30] Automatic MOC for target protocol_test
+[7/28] Automatic MOC for target contract_probe
+[8/26] Automatic MOC for target consistency_test
+[9/24] Automatic MOC for target server_runtime_test
+[10/22] Automatic MOC for target auth_test
+[11/20] Automatic MOC for target auth_rpc_probe
+[12/18] Automatic MOC for target robot_catalog_test
+[13/16] Automatic MOC for target robot_rpc_probe
+[14/16] Building CXX object tests/CMakeFiles/robot_rpc_probe.dir/robot_rpc_probe_autogen/mocs_compilation.cpp.o
+[15/16] Building CXX object tests/CMakeFiles/robot_rpc_probe.dir/integration/robot_rpc_probe.cpp.o
+[16/16] Linking CXX executable bin/robot_rpc_probe

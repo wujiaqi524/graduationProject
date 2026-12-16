@@ -1,4 +1,5 @@
 #include "server/auth_manager.h"
+#include "server/sql_helpers.h"
 #include "domain/rpc_policy.h"
 #include <openssl/crypto.h>
 #include <QDateTime>
@@ -15,13 +16,9 @@ using Code=grpc::StatusCode;
 constexpr auto kCreate="/palletizing.v1.UserService/CreateUser";
 constexpr auto kUpdate="/palletizing.v1.UserService/UpdateUser";
 const QString userColumns="user_id,username,display_name,role,enabled,auth_version,version";
-struct StorageError {};
-QSqlQuery sql(QSqlDatabase& db,const QString& text,const QVariantList& values={}) {
-    QSqlQuery query(db);if(!query.prepare(text))throw StorageError{};
-    for(const auto& value:values)query.addBindValue(value);
-    if(!query.exec())throw StorageError{};
-    return query;
-}
+using StorageError=DatabaseFailure;
+QSqlQuery sql(QSqlDatabase& db,const QString& text,const QVariantList& values={}) {return checkedQuery(db,text,values);}
+
 QByteArray bytes(const google::protobuf::MessageLite& message) { return QByteArray::fromStdString(message.SerializeAsString()); }
 QVariantMap envelope(Code code=Code::OK,v1::BusinessCode business=v1::BUSINESS_CODE_OK,const QString& message={},
                      const QByteArray& payload={},const QString& entity={},quint64 version=0) {
@@ -78,13 +75,15 @@ QByteArray canonical(const v1::UpdateUserRequest& r) {
     number(out,r.has_new_password());frame(out,r.new_password());number(out,r.has_display_name());frame(out,r.display_name());return out;
 }
 struct Replay {bool found=false;QVariantMap body;};
-Replay replay(QSqlDatabase& db,const QString& actor,const std::string& request,const char* method,const QMap<QString,QByteArray>& fingerprints) {
+Replay replay(QSqlDatabase& db,const QString& actor,const std::string& request,const char* method,const QMap<QString,QByteArray>& fingerprints,const QString& algorithm="HMAC-SHA256") {
     auto q=sql(db,"SELECT method,payload_hash,payload_hash_algorithm,payload_hash_key_id,canonical_version,grpc_code,result_code,result_body,entity_id,entity_version FROM command_results WHERE user_id=? AND request_id=?",{actor,QString::fromStdString(request)});
     if(!q.next())return {};
     if(q.value(0).toString()!=QString::fromLatin1(method))return {true,envelope(Code::ALREADY_EXISTS,v1::BUSINESS_CODE_REQUEST_ID_REUSED,"Request ID already used for different content")};
+        const auto storedAlgorithm=q.value(2).toString();
+    if(storedAlgorithm!=algorithm)return {true,envelope(Code::ALREADY_EXISTS,v1::BUSINESS_CODE_REQUEST_ID_REUSED,"Request ID already used for different content")};
     const auto key=q.value(3).toString();
     if(!fingerprints.contains(key))return {true,envelope(Code::FAILED_PRECONDITION,v1::BUSINESS_CODE_STORAGE_FAILURE,"Required idempotency key unavailable")};
-    if(q.value(0).toString()!=QString::fromLatin1(method)||q.value(2).toString()!="HMAC-SHA256"||q.value(4).toInt()!=1||!constantTimeEqual(q.value(1).toByteArray(),fingerprints[key]))
+    if(q.value(0).toString()!=QString::fromLatin1(method)||q.value(2).toString()!=algorithm||q.value(4).toInt()!=1||!constantTimeEqual(q.value(1).toByteArray(),fingerprints[key]))
         return {true,envelope(Code::ALREADY_EXISTS,v1::BUSINESS_CODE_REQUEST_ID_REUSED,"Request ID already used for different content")};
     bool ok=false;const int business=q.value(6).toString().toInt(&ok);const int code=q.value(5).toInt();
     if(!ok || !v1::BusinessCode_IsValid(business) || code<0 || code>16)throw StorageError{};
@@ -96,14 +95,14 @@ Replay replay(QSqlDatabase& db,const QString& actor,const std::string& request,c
     return {true,envelope(Code::OK,static_cast<v1::BusinessCode>(business),{},q.value(7).toByteArray(),q.value(8).toString(),q.value(9).toULongLong())};
 }
 void storeResult(QSqlDatabase& db,const QString& actor,const std::string& request,const char* method,const AuthKeys& keys,
-                 const QMap<QString,QByteArray>& fingerprints,const QVariantMap& body,qint64 time) {
+                 const QMap<QString,QByteArray>& fingerprints,const QVariantMap& body,qint64 time,const QString& algorithm="HMAC-SHA256") {
     auto payload=body["payload"].toByteArray();
     if(body["code"].toInt()!=0) {
         v1::ErrorDetail detail;detail.set_code(static_cast<v1::BusinessCode>(body["business"].toInt()));detail.set_message(body["message"].toString().toStdString());
         detail.set_request_id(request);detail.set_entity_id(body["entity"].toString().toStdString());detail.set_latest_version(body["version"].toULongLong());payload=bytes(detail);
     }
     sql(db,"INSERT INTO command_results(user_id,request_id,method,payload_hash,payload_hash_algorithm,payload_hash_key_id,canonical_version,result_code,grpc_code,result_body,entity_id,entity_version,server_time_ms) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)",
-        {actor,QString::fromStdString(request),QString::fromLatin1(method),fingerprints[keys.activeId()],"HMAC-SHA256",keys.activeId(),1,QString::number(body["business"].toInt()),body["code"],payload,body["entity"],body["version"].toLongLong(),time});
+        {actor,QString::fromStdString(request),QString::fromLatin1(method),fingerprints[algorithm=="SHA256"?QString{}:keys.activeId()],algorithm,algorithm=="SHA256"?QVariant(QMetaType::fromType<QString>()):QVariant(keys.activeId()),1,QString::number(body["business"].toInt()),body["code"],payload,body["entity"],body["version"].toLongLong(),time});
 }
 void mutation(v1::MutationResult* result,const QString& id,quint64 version,qint64 time,const std::string& request) {
     result->set_entity_id(id.toStdString());result->set_latest_version(version);result->set_server_time_utc_ms(time);result->set_request_id(request);result->set_code(v1::BUSINESS_CODE_OK);
@@ -149,10 +148,10 @@ AuthResult AuthManager::work(DatabaseExecutor::Work callback,DatabaseWorkMode mo
     if(result.code==RuntimeCode::QueueFull)return unpack(envelope(Code::RESOURCE_EXHAUSTED,v1::BUSINESS_CODE_STORAGE_FAILURE,"Database queue full"));
     return unpack(envelope(result.code==RuntimeCode::ExecutionFailure?Code::INTERNAL:Code::UNAVAILABLE,v1::BUSINESS_CODE_STORAGE_FAILURE,"Authentication storage unavailable"));
 }
-void AuthManager::audit(QSqlDatabase& db,const QString& actor,const QString& request,const QString& action,v1::BusinessCode result,const QJsonObject& fields) {
-    sql(db,"INSERT INTO operation_logs(actor_id,request_id,action,before_after_json,result_code,occurred_at_ms) VALUES(?,?,?,?,?,?)",
+void AuthManager::audit(QSqlDatabase& db,const QString& actor,const QString& request,const QString& action,v1::BusinessCode result,const QJsonObject& fields,const QString& robotId) {
+    sql(db,"INSERT INTO operation_logs(actor_id,request_id,action,before_after_json,result_code,occurred_at_ms,robot_id) VALUES(?,?,?,?,?,?,?)",
         {actor.isEmpty()?QVariant(QMetaType::fromType<QString>()):QVariant(actor),request.isEmpty()?QVariant(QMetaType::fromType<QString>()):QVariant(request),action,
-         QString::fromUtf8(QJsonDocument(fields).toJson(QJsonDocument::Compact)),QString::number(int(result)),now_()});
+         QString::fromUtf8(QJsonDocument(fields).toJson(QJsonDocument::Compact)),QString::number(int(result)),now_(),robotId.isEmpty()?QVariant(QMetaType::fromType<QString>()):QVariant(robotId)});
 }
 QVariantMap AuthManager::checkedUser(QSqlDatabase& db,const RpcIdentity& identity,const std::string& method) {
     if(identity.deadlineMs>0 && identity.deadlineMs<=now_())return envelope(Code::DEADLINE_EXCEEDED,v1::BUSINESS_CODE_INVALID_ARGUMENT,"Request deadline elapsed");
@@ -171,6 +170,45 @@ QVariantMap AuthManager::checkedUser(QSqlDatabase& db,const RpcIdentity& identit
 AuthResult AuthManager::authorize(const RpcIdentity& identity,const std::string& method) {
     // Uses the same actor boundary as mutations; denied authenticated attempts are audited.
     return work([this,identity,method](QSqlDatabase& db){return response(checkedUser(db,identity,method));});
+}
+AuthResult AuthManager::queryAuthorized(const RpcIdentity& identity,const std::string& method,AuthorizedQuery callback) {
+    return work([this,identity,method,callback=std::move(callback)](QSqlDatabase& db) {
+        const auto checked=checkedUser(db,identity,method);if(checked["code"].toInt()!=0)return response(checked);
+        const auto result=callback(db,userInfo(checked["user"].toMap()),now_());
+        return response(envelope(result.code,result.business,QString::fromStdString(result.message),result.payload,QString::fromStdString(result.entity),result.version));
+    });
+}
+AuthResult AuthManager::mutatePublic(const RpcIdentity& identity,const std::string& method,const v1::MutationContext& context,const QByteArray& canonical,PublicEdit callback,bool validPayload) {
+    const auto allowed=authorize(identity,method);if(!allowed.ok())return allowed;
+    const auto policy=domain::rpcPolicy(method);
+    // Do not let a future caller accidentally hash an account password without a private key.
+    if(!validPayload || !policy || !policy->persistedIdempotency || method.find("/palletizing.v1.UserService/")==0 || canonical.size()>8192 ||
+       !contextValid(context,policy->expectedVersionRequired))return unpack(invalid());
+    const QMap<QString,QByteArray> fingerprints{{QString{},sha256(canonical)}};
+    return work([this,identity,method,context,fingerprints,callback=std::move(callback)](QSqlDatabase& db) {
+        const auto checked=checkedUser(db,identity,method);if(checked["code"].toInt()!=0)return response(checked);
+        const auto principal=userInfo(checked["user"].toMap());const auto actor=QString::fromStdString(principal.user_id());
+        const auto cached=replay(db,actor,context.request_id(),method.c_str(),fingerprints,"SHA256");if(cached.found)return response(cached.body);
+        const auto effect=callback(db,principal,now_());const auto& result=effect.result;
+        const auto body=envelope(result.code,result.business,QString::fromStdString(result.message),result.payload,QString::fromStdString(result.entity),result.version);
+        audit(db,actor,QString::fromStdString(context.request_id()),QString::fromStdString(method),result.business,effect.auditFields,effect.robotId);
+        storeResult(db,actor,context.request_id(),method.c_str(),keys_,fingerprints,body,now_(),"SHA256");return response(body);
+    });
+}
+std::string AuthManager::signCursor(QJsonObject object) const {
+    object["key"]=keys_.activeId();const auto encoded=QJsonDocument(object).toJson(QJsonDocument::Compact);
+    return (encoded.toBase64(QByteArray::Base64UrlEncoding|QByteArray::OmitTrailingEquals)+'.'+hmac256(keys_.key(keys_.activeId()),encoded).toHex()).toStdString();
+}
+bool AuthManager::decodeCursor(const std::string& token,QJsonObject* output) const {
+    if(!output||token.empty()||token.size()>2048)return false;
+    const auto parts=QByteArray::fromStdString(token).split('.');
+    if(parts.size()!=2||parts[1].size()!=64||QByteArray::fromHex(parts[1]).toHex()!=parts[1])return false;
+    const auto decoded=QByteArray::fromBase64(parts[0],QByteArray::Base64UrlEncoding|QByteArray::AbortOnBase64DecodingErrors);
+    if(decoded.toBase64(QByteArray::Base64UrlEncoding|QByteArray::OmitTrailingEquals)!=parts[0])return false;
+    const auto document=QJsonDocument::fromJson(decoded);if(!document.isObject())return false;
+    const auto object=document.object();const auto key=keys_.key(object["key"].toString());
+    if(key.isEmpty()||!constantTimeEqual(QByteArray::fromHex(parts[1]),hmac256(key,decoded)))return false;
+    *output=object;return true;
 }
 bool AuthManager::startLogin(const QString& username) {
     std::lock_guard<std::mutex> lock(limiterMutex_);const auto time=steady_();

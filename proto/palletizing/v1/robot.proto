@@ -1,7 +1,7 @@
 syntax = "proto3";
 package palletizing.v1;
 import "palletizing/v1/types.proto";
-// GetCapabilities is implemented. The additional RPCs are the S13 contract, not advertised capabilities.
+// S18: capabilities, list and metadata edits implemented. Snapshot/subscription require later telemetry support.
 service RobotService {
   rpc GetCapabilities(GetCapabilitiesRequest) returns (GetCapabilitiesResponse);
   rpc ListRobots(ListRobotsRequest) returns (ListRobotsResponse);
@@ -19,7 +19,11 @@ message RobotCapability {
   string group = 3;
   uint32 axis_count = 4;
   bool simulated = 5;
+  repeated AxisDefinition axes = 6;
+  RobotMode mode = 7;
+  uint64 metadata_version = 8;
 }
+message AxisDefinition { string axis_id = 1; AxisKind kind = 2; }
 message GetCapabilitiesResponse {
   string server_version = 1;
   uint32 protocol_major = 2;

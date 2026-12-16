@@ -1,0 +1,25 @@
+{
+  "checks": [
+    "three configured IDs, axis kinds/modes, identity mismatch, role checks, grouped pagination, 12 concurrent replays, two concurrent version edits, restart persistence",
+    "one effective metadata audit, SHA256 canonical golden check, cross-method ID collision, HMAC user records retained, no credentials in results",
+    "strict nested configuration and atomic registry conflict rollback",
+    "inactive registry rows retained, identity mismatch rejected, SQL active-task fixture blocks omission"
+  ],
+  "rpc_assertions": 94,
+  "ready": {
+    "auth_initialized": true,
+    "database": "/tmp/多机器人 registry 17ynz7y0/robots.db",
+    "endpoint": "127.0.0.1:45297",
+    "event": "server_ready",
+    "journal_mode": "wal",
+    "log_file": "/tmp/多机器人 registry 17ynz7y0/robots.jsonl",
+    "robots": 3,
+    "schema_version": 1,
+    "version": "0.1.0"
+  },
+  "versions": {
+    "robot-gamma": 1,
+    "robot-alpha": 4,
+    "robot-beta": 1
+  }
+}

@@ -10,5 +10,71 @@
   "shutdown_grace_ms": 2000,
   "run_for_ms": 0,
   "password_iterations": 600000,
-  "session_ttl_seconds": 28800
+  "session_ttl_seconds": 28800,
+  "robots": [
+    {
+      "robot_id": "robot-001",
+      "name": "仿真码垛机器人 01",
+      "group": "仿真产线 A",
+      "mode": "AUTO",
+      "axes": [
+        {
+          "axis_id": "joint-1",
+          "kind": "ROTARY_DEG"
+        },
+        {
+          "axis_id": "joint-2",
+          "kind": "ROTARY_DEG"
+        },
+        {
+          "axis_id": "joint-3",
+          "kind": "ROTARY_DEG"
+        },
+        {
+          "axis_id": "joint-4",
+          "kind": "ROTARY_DEG"
+        },
+        {
+          "axis_id": "joint-5",
+          "kind": "ROTARY_DEG"
+        },
+        {
+          "axis_id": "joint-6",
+          "kind": "ROTARY_DEG"
+        }
+      ]
+    },
+    {
+      "robot_id": "robot-002",
+      "name": "仿真码垛机器人 02",
+      "group": "仿真产线 A",
+      "mode": "AUTO",
+      "axes": [
+        {
+          "axis_id": "joint-1",
+          "kind": "ROTARY_DEG"
+        },
+        {
+          "axis_id": "joint-2",
+          "kind": "ROTARY_DEG"
+        },
+        {
+          "axis_id": "joint-3",
+          "kind": "ROTARY_DEG"
+        },
+        {
+          "axis_id": "joint-4",
+          "kind": "ROTARY_DEG"
+        },
+        {
+          "axis_id": "joint-5",
+          "kind": "ROTARY_DEG"
+        },
+        {
+          "axis_id": "joint-6",
+          "kind": "ROTARY_DEG"
+        }
+      ]
+    }
+  ]
 }

@@ -1,0 +1,36 @@
+Internal ctest changing into directory: /home/zx/.cache/graduationProject/build-wsl-debug
+Test project /home/zx/.cache/graduationProject/build-wsl-debug
+      Start  1: sqlite_process_reopen
+ 1/15 Test  #1: sqlite_process_reopen ............   Passed    0.27 sec
+      Start  2: server_invalid_endpoint
+ 2/15 Test  #2: server_invalid_endpoint ..........   Passed    0.06 sec
+      Start  3: chart_render
+ 3/15 Test  #3: chart_render .....................   Passed    0.38 sec
+      Start  4: rpc_and_client_smoke
+ 4/15 Test  #4: rpc_and_client_smoke .............   Passed    3.86 sec
+      Start  5: domain_rules
+ 5/15 Test  #5: domain_rules .....................   Passed    0.01 sec
+      Start  6: database_migrations
+ 6/15 Test  #6: database_migrations ..............   Passed    0.19 sec
+      Start  7: concurrent_migration_processes
+ 7/15 Test  #7: concurrent_migration_processes ...   Passed    0.25 sec
+      Start  8: protocol_contract
+ 8/15 Test  #8: protocol_contract ................   Passed    0.02 sec
+      Start  9: idempotency_policy_rules
+ 9/15 Test  #9: idempotency_policy_rules .........   Passed    0.02 sec
+      Start 10: server_runtime_unit
+10/15 Test #10: server_runtime_unit ..............   Passed    0.08 sec
+      Start 11: server_runtime_process
+11/15 Test #11: server_runtime_process ...........   Passed    0.64 sec
+      Start 12: authentication_unit
+12/15 Test #12: authentication_unit ..............   Passed    8.74 sec
+      Start 13: authentication_rpc_process
+13/15 Test #13: authentication_rpc_process .......   Passed    6.35 sec
+      Start 14: robot_catalog_unit
+14/15 Test #14: robot_catalog_unit ...............   Passed    1.59 sec
+      Start 15: robot_registry_rpc_process
+15/15 Test #15: robot_registry_rpc_process .......   Passed    4.57 sec
+
+100% tests passed, 0 tests failed out of 15
+
+Total Test time (real) =  27.07 sec

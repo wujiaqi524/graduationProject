@@ -44,9 +44,10 @@ RuntimeResult loadServerConfig(const QString& filename, const QMap<QString, QStr
         configBase = QFileInfo(filename).absolutePath();
     }
     const QSet<QString> keys{"listen","data_directory","database","log_file","log_max_bytes","log_backups",
-                             "db_queue_capacity","db_busy_timeout_ms","run_for_ms","shutdown_grace_ms","auth_key_file","password_iterations","session_ttl_seconds"};
+                             "db_queue_capacity","db_busy_timeout_ms","run_for_ms","shutdown_grace_ms","auth_key_file","password_iterations","session_ttl_seconds","robots"};
     for (auto i = object.begin(); i != object.end(); ++i) if (!keys.contains(i.key())) return bad("unknown_field");
     for (auto i = overrides.begin(); i != overrides.end(); ++i) if (!keys.contains(i.key())) return bad("unknown_override");
+    if(overrides.contains("robots"))return bad("robots (JSON configuration only)");
     ServerConfig config;
     auto string = [&](const QString& key, const QString& fallback, QString* value) {
         if (object.contains(key) && (!object[key].isString() || object[key].toString().isEmpty())) return false;
@@ -116,6 +117,7 @@ RuntimeResult loadServerConfig(const QString& filename, const QMap<QString, QStr
     if(!number("password_iterations",600000,5000000,config.passwordIterations,&n))return bad("password_iterations");
     config.passwordIterations=int(n);
     if(!number("session_ttl_seconds",1,86400,config.sessionTtlSeconds,&config.sessionTtlSeconds))return bad("session_ttl_seconds");
+    if(object.contains("robots")) {const auto parsed=parseRobotConfiguration(object["robots"],&config.robots);if(!parsed.ok())return parsed;}
     *out = std::move(config);
     return RuntimeResult::success();
 }

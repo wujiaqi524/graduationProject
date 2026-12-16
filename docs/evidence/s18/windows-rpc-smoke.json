@@ -1,0 +1,45 @@
+{
+  "checks": [
+    "protected contract RPCs reject anonymous calls before unimplemented business handlers",
+    "two identities, filtered identity, NOT_FOUND, INVALID_ARGUMENT, protocol mismatch",
+    "12 concurrent independent probe processes return consistent metadata",
+    "GUI queries actual server, displays metadata, renders screenshot, persists endpoint",
+    "offline endpoint causes explicit client failure; bounded exit",
+    "separate auto shutdown and restart checks; stable identities without cold-start timer race"
+  ],
+  "server": {
+    "auth_initialized": false,
+    "database": "C:/Users/HC2026~1/AppData/Local/Temp/毕业设计 RPC uv9ykuox/服务端.db",
+    "endpoint": "127.0.0.1:51344",
+    "event": "server_ready",
+    "journal_mode": "wal",
+    "log_file": "C:/Users/HC2026~1/AppData/Local/Temp/毕业设计 RPC uv9ykuox/服务端.jsonl",
+    "robots": 2,
+    "schema_version": 1,
+    "version": "0.1.0"
+  },
+  "capabilities": {
+    "error": "",
+    "grpc_code": 0,
+    "ok": true,
+    "protocol_major": 1,
+    "robots": [
+      {
+        "axis_count": 6,
+        "name": "仿真码垛机器人 01",
+        "robot_id": "robot-001",
+        "simulated": true
+      },
+      {
+        "axis_count": 6,
+        "name": "仿真码垛机器人 02",
+        "robot_id": "robot-002",
+        "simulated": true
+      }
+    ],
+    "server_version": "0.1.0"
+  },
+  "client_stdout": "CLIENT_SMOKE_PASS",
+  "server_exit": 1,
+  "server_stderr": ""
+}

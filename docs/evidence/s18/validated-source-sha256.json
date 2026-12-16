@@ -1,0 +1,18 @@
+{
+  "proto/palletizing/v1/robot.proto": "3441ae1105b44276d5965dd44488fee1697fb7295572e1e6d881561e4a6fa30a",
+  "src/server/auth_manager.cpp": "bd197f39e53114e366657108b3fae10031ac75101476da5c83cdb2eff9a08cbc",
+  "src/server/auth_manager.h": "96f06ff61fa464d6219b7a0b9563f5af6a357076921edab10ec437da7f00a9a8",
+  "src/server/main.cpp": "610a479fc7c6b58da99fdfc732c4f7b7959025048ae77f0a762b956f0d58b632",
+  "src/server/robot_catalog.cpp": "d7a5995b3293b285bedbd787eaca9255801a12df92221edc53591049df4b1c60",
+  "src/server/robot_catalog.h": "9fcc761fac20bfdd992b48499fd6b6eb4a61a573b9f2f44e03664289c702b09e",
+  "src/server/robot_configuration.cpp": "80ea48ab7d0aa8fece6dd1ec4dab3e1c67477a3335361693b74a7f1c9ebbc609",
+  "src/server/robot_configuration.h": "ff2429fd0663e3cbd03668ef7044c5e28a4b9d9df1d006f2d7c71d629e2af4d5",
+  "src/server/robot_service.cpp": "5617651f00c6180013b54b1846eb4ec2271be787fc8ca3aca7ccbc950b7f01e7",
+  "src/server/robot_service.h": "382346b9d601836b24700a4ec361156015b9bb0d311e94fa579eeb24feacca0e",
+  "src/server/runtime_config.cpp": "fde05123d13f8b5a736d2a1e4ceed6dd262df11914ee865036180207f6ac6b93",
+  "src/server/sql_helpers.h": "632c49cfc47a92cf812bd29a255b3aa75df2087dd5188d7c9afa3eab528a49c8",
+  "tests/integration/robot_process.py": "aa4a9307cc4786eb997b209067dd9d49e12d979397efb6e92635c029a0674e4f",
+  "tests/integration/robot_rpc_probe.cpp": "d17f0de8b39c7ed9a62176b18f1600ca89fbbf922dc20ea9eca3beca3bfb2370",
+  "tests/unit/protocol_test.cpp": "f8dec320ffc357dd52dcd9c7edf921f04decfcb50046ab6f432cd5b2fa42211b",
+  "tests/unit/robot_catalog_test.cpp": "e3d264719d5b9fc1d6b9f04da5d9b3a64cb1ff4fbdd7a36d1cb565ca543576e7"
+}

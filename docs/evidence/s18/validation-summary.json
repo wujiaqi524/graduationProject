@@ -1,0 +1,49 @@
+{
+  "stage": "S18 robot registry and metadata backend",
+  "base_commit": "84830e6697d1e5621f3ab6f62bc8fb0321c432bb",
+  "checked_utc": "2026-12-16T07:21:25.852660+00:00",
+  "wsl": {
+    "build": "passed",
+    "ctest_passed": 15,
+    "ctest_total": 15,
+    "robot_rpc_assertions": 94,
+    "robot_unit_slots_including_init_cleanup": 6,
+    "appended_protocol_field_locks_test": "passed"
+  },
+  "windows": {
+    "build": "passed",
+    "ctest_passed": 15,
+    "ctest_total": 15,
+    "robot_rpc_assertions": 94,
+    "robot_unit_slots_including_init_cleanup": 6,
+    "project_source_compiler_warnings": 0
+  },
+  "server_only": {
+    "clean_build": "passed",
+    "build_client": false,
+    "build_testing": false,
+    "robot_rpc_assertions": 94,
+    "uses_legacy_s17_capabilities_probe": true,
+    "legacy_probe_sha256": "60792787e07d85e3156bd15a65b55f3134ce4d50be4dfdcadbdd2704e2981a7c",
+    "links_widgets": false,
+    "links_charts": false,
+    "links_x_sdk": false
+  },
+  "schema_version": 1,
+  "implemented_rpc_methods": 9,
+  "unimplemented_business_methods_after_auth": 21,
+  "registered_robot_ids_tested": [
+    "robot-alpha",
+    "robot-beta",
+    "robot-gamma"
+  ],
+  "formal_administrator_created": false,
+  "not_verified": [
+    "live robot motion/state/telemetry",
+    "client login and metadata editing UI",
+    "recipes and audit query",
+    "FT01-FT30 complete UI/business acceptance",
+    "TLS/cross-machine/clean Windows deployment",
+    "8-hour performance"
+  ]
+}

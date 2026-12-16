@@ -1,10 +1,10 @@
 # gRPC接口基线 V0.2（S13）
 
-`proto/palletizing/v1/types.proto` 为公共消息，`robot.proto` 保留既有能力查询并扩展设备接口，`management.proto` 定义账号/配方/任务/报警/历史/仿真。共8服务、30方法。S17已实现GetCapabilities及Auth/User共6个账号RPC；其余23个业务处理器先鉴权，授权后返回UNIMPLEMENTED。features增加auth_sessions和user_management，仍只公布已实现能力。
+`proto/palletizing/v1/types.proto` 为公共消息，`robot.proto` 保留既有能力查询并扩展设备接口，`management.proto` 定义账号/配方/任务/报警/历史/仿真。共8服务、30方法。S18已实现GetCapabilities/ListRobots/UpdateRobotMetadata及Auth/User共6个账号RPC，合计9方法；其余21个业务处理器鉴权后返回UNIMPLEMENTED。features只公布已实现能力。
 
 ## 调用、错误与兼容
 
-传输：gRPC一元及服务端流。生产连接TLS与Bearer会话；当前S17开发版只允许回环、无TLS；能力查询匿名，Auth/User已实现，其他已定义方法鉴权后返回UNIMPLEMENTED。请求设置deadline；样例一元默认2秒。Query分页默认50、范围1—200，非法范围返回INVALID_ARGUMENT；page_token为服务端不透明游标，绑定筛选、排序、用户与首批水位，不接受客户端SQL。时间区间[from,to)使用UTC毫秒，反向/负值拒绝，缺省表示单边无界；实际性能时间使用单调时钟。
+传输：gRPC一元及服务端流。生产连接TLS与Bearer会话；当前开发版只允许回环、无TLS；能力发现匿名，Auth/User及设备清单/元数据已实现，其他业务方法鉴权后返回UNIMPLEMENTED。请求设置deadline；样例一元默认2秒。Query分页默认50、范围1—200，非法范围返回INVALID_ARGUMENT；page_token为服务端不透明游标，绑定筛选、排序、用户与首批水位，不接受客户端SQL。时间区间[from,to)使用UTC毫秒，反向/负值拒绝，缺省表示单边无界；实际性能时间使用单调时钟。
 
 成功返回对应消息，MutationResult.code=OK。拒绝使用非OK gRPC状态，尾部`palletizing-error-bin`可携带序列化ErrorDetail；客户端即使没有详情也必须处理状态，不从消息文本解析业务码。任务指令结果查询作用域只来自当前会话用户。
 
@@ -24,7 +24,7 @@ GetCapabilities原字段号不变；协议major维持1，传0仅能力发现，�
 
 ## 方法策略与实现状态
 
-下面由当前`src/domain/rpc_policy.cpp`生成；Read允许三角色，ManageUsers/ManageConnections/InjectFault仅管理员，EditRecipe/ControlTask/AcknowledgeAlarm为管理员或操作员。开发模式标志还需服务端配置检查。策略表已在S17接入已定义方法的运行鉴权；业务处理器是否实现需另看实际状态，不能因鉴权通过宣称任务或仿真已完成。
+下面由当前`src/domain/rpc_policy.cpp`生成；Read允许三角色，ManageUsers/ManageConnections/InjectFault仅管理员，EditRecipe/ControlTask/AcknowledgeAlarm为管理员或操作员。开发模式标志还需服务端配置检查。策略表已在S17接入已定义方法的运行鉴权，S18增加设备修改事务内权限复核；业务处理器是否实现需另看实际状态，不能因鉴权通过宣称任务或仿真已完成。
 
 | 完整方法 | 权限 | 会话 | 修改 | 必需expected_version | 持久幂等设计 | 仅开发模式 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -76,3 +76,10 @@ Login为认证例外，无MutationContext，不重放含token回执。Logout按�
 ## 验证边界
 
 协议测试锁定旧字段号、30方法策略覆盖、12个带context的修改接口、服务端流方向、oneof、optional presence、64位计数及领域状态词汇。S17真实RPC测试覆盖匿名及三角色调用、伪造/重复元数据、撤权、退出、账号幂等和重启：Robot.ListRobots与Task.CreateTask匿名调用为UNAUTHENTICATED，有权限但业务未实现时为UNIMPLEMENTED，无权限为PERMISSION_DENIED。485项探针断言不等于485个业务验收用例，也不代表30方法均已业务实现。
+
+
+## S18协议扩展与实施状态
+
+RobotCapability原字段1—5保持；追加axes=6、mode=7、metadata_version=8；AxisDefinition字段axis_id=1、kind=2。GetCapabilities发现/筛选当前配置中的稳定ID并读取数据库最新标签，未知ID返回NOT_FOUND。ListRobots三角色可读，UpdateRobotMetadata仅管理员，成功修改metadata version+1并持久化SHA256幂等结果；账号变更仍用HMAC。字段号测试与S17保留探针的真实通信验证扩展兼容。
+
+Robot.ListRobots授权后现返回真实清单；Robot.UpdateRobotMetadata授权后校验输入并执行编辑，不再返回UNIMPLEMENTED。GetRobotSnapshot与SubscribeRobot仍未实现运行状态/推流；S17历史485项断言对应当时状态，S18回归探针按新增实现调整预期，实际断言数以evidence/s18为准。分组分页绑定登记库修订，变化后要求重新分页；命令重放返回提交时结果，不能当成最新设备状态。

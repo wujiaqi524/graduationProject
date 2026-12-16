@@ -1,8 +1,10 @@
 #pragma once
 #include "server/runtime_result.h"
+#include "server/robot_configuration.h"
 #include <QMap>
 namespace palletizing {
 struct ServerConfig {
+    RobotConfiguration robots=defaultRobotConfiguration();
     QString listen = QStringLiteral("127.0.0.1:50051");
     QString dataDirectory, databasePath, logPath, authKeyPath;
     int passwordIterations=600000;

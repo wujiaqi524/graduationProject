@@ -103,7 +103,10 @@ int main(int argc, char** argv) {
         std::cout << "{\"event\":\"administrator_initialized\"}" << std::endl;
         database.shutdown();return 0;
     }
-    palletizing::RobotService service(authentication);
+    palletizing::RobotCatalog catalog(database,authentication,config.robots);
+    const auto registered=catalog.initialize();
+    if(!registered.ok())return fail(palletizing::runtimeCodeName(registered.code),registered.message,3);
+    palletizing::RobotService service(authentication,catalog);
     palletizing::AuthService authService(authentication);
     palletizing::UserService userService(authentication);
     palletizing::ProtectedRecipeService recipeService(authentication);
@@ -130,11 +133,11 @@ int main(int argc, char** argv) {
     std::signal(SIGINT, requestStop); std::signal(SIGTERM, requestStop);
     const auto endpoint = QStringLiteral("127.0.0.1:%1").arg(selectedPort);
     const auto metadata = database.startupResult().value.toMap();
-    if (!logger.write("info","server_ready",{{"endpoint",endpoint},{"schema_version",metadata["schema_version"].toInt()},{"robot_count",2}})) {
+    if (!logger.write("info","server_ready",{{"endpoint",endpoint},{"schema_version",metadata["schema_version"].toInt()},{"robot_count",catalog.size()}})) {
         server->Shutdown(); return fail("LOG_FAILURE", "Cannot write readiness record", 3);
     }
     const QJsonObject ready{{"event","server_ready"},{"endpoint",endpoint},{"version",palletizing::kServerVersion},
-                            {"robots",2},{"auth_initialized",initialized},{"database",config.databasePath},{"log_file",config.logPath},
+                            {"robots",catalog.size()},{"auth_initialized",initialized},{"database",config.databasePath},{"log_file",config.logPath},
                             {"schema_version",metadata["schema_version"].toInt()},{"journal_mode",metadata["journal_mode"].toString()}};
     std::cout << QJsonDocument(ready).toJson(QJsonDocument::Compact).constData() << std::endl;
     const auto started = std::chrono::steady_clock::now();
