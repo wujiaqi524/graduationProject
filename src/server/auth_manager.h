@@ -24,7 +24,7 @@ struct AuthResult {
 qint64 requestDeadline(grpc::ServerContext*);
 AuthResult identityFromContext(grpc::ServerContext*,RpcIdentity*);
 grpc::Status finishAuth(grpc::ServerContext*,const AuthResult&,const std::string& requestId={});
-struct PublicMutation {AuthResult result;QJsonObject auditFields;QString robotId;};
+struct PublicMutation {AuthResult result;QJsonObject auditFields;QString robotId;QString taskId={};};
 class AuthManager {
 public:
     using Clock=std::function<qint64()>;
@@ -47,7 +47,7 @@ public:
 private:
     AuthResult work(DatabaseExecutor::Work,DatabaseWorkMode=DatabaseWorkMode::WriteTransaction);
     QVariantMap checkedUser(QSqlDatabase&,const RpcIdentity&,const std::string& method);
-    void audit(QSqlDatabase&,const QString& actor,const QString& request,const QString& action,v1::BusinessCode,const QJsonObject& fields={},const QString& robotId={});
+    void audit(QSqlDatabase&,const QString& actor,const QString& request,const QString& action,v1::BusinessCode,const QJsonObject& fields={},const QString& robotId={},const QString& taskId={});
     bool startLogin(const QString& username);
     void endLogin(const QString& username,bool success);
     DatabaseExecutor& database_;

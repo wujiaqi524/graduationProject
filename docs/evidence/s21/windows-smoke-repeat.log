@@ -1,0 +1,11 @@
+Test project D:/graduationProject-deps/build/product-debug
+    Start 4: rpc_and_client_smoke
+    Test #4: rpc_and_client_smoke .............   Passed   15.31 sec
+    Start 4: rpc_and_client_smoke
+    Test #4: rpc_and_client_smoke .............   Passed   19.84 sec
+    Start 4: rpc_and_client_smoke
+1/1 Test #4: rpc_and_client_smoke .............   Passed   14.46 sec
+
+100% tests passed, 0 tests failed out of 1
+
+Total Test time (real) =  49.63 sec

@@ -1,0 +1,21 @@
+[0/1] Re-running CMake...
+-- Found OpenSSL: /home/zx/.local/share/graduationProject/sysroot/usr/lib/x86_64-linux-gnu/libcrypto.a (found version "3.0.13")  
+-- Found OpenSSL: /home/zx/.local/share/graduationProject/sysroot/usr/lib/x86_64-linux-gnu/libcrypto.a (found version "3.0.13") found components: Crypto 
+-- Configuring done (5.7s)
+-- Generating done (0.2s)
+-- Build files have been written to: /home/zx/.cache/graduationProject/build-wsl-debug
+[1/66] Building CXX object src/server/CMakeFiles/palletizing_service.dir/task_catalog.cpp.o
+FAILED: src/server/CMakeFiles/palletizing_service.dir/task_catalog.cpp.o 
+/usr/bin/c++ -DQT_CORE_LIB -DQT_SQL_LIB -I/home/zx/.cache/graduationProject/build-wsl-debug/src/server/palletizing_service_autogen/include -I/home/zx/.cache/graduationProject/build-wsl-debug/proto/generated -I/mnt/c/Users/HC2026071403/Desktop/graduationProject/src/domain/.. -I/mnt/c/Users/HC2026071403/Desktop/graduationProject/src/common/.. -isystem /home/zx/.local/share/graduationProject/sysroot/usr/include -isystem /usr/include/x86_64-linux-gnu/qt6/QtCore -isystem /usr/include/x86_64-linux-gnu/qt6 -isystem /usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt6/QtSql -g -std=c++17 -Wall -Wextra -Wpedantic -fPIC -MD -MT src/server/CMakeFiles/palletizing_service.dir/task_catalog.cpp.o -MF src/server/CMakeFiles/palletizing_service.dir/task_catalog.cpp.o.d -o src/server/CMakeFiles/palletizing_service.dir/task_catalog.cpp.o -c /mnt/c/Users/HC2026071403/Desktop/graduationProject/src/server/task_catalog.cpp
+/mnt/c/Users/HC2026071403/Desktop/graduationProject/src/server/task_catalog.cpp: In lambda function:
+/mnt/c/Users/HC2026071403/Desktop/graduationProject/src/server/task_catalog.cpp:101:33: error: declaration does not declare anything [-fpermissive]
+  101 |         if(!statuses.isEmpty()){QStringList placeholders;for(const auto& status:statuses){placeholders.append("?");values.append(status);}condition+=" AND t.status IN ("+placeholders.join(',')+")";}values.append(size+1);
+      |                                 ^~~~~~~~~~~
+/mnt/c/Users/HC2026071403/Desktop/graduationProject/src/server/task_catalog.cpp:101:89: error: expected primary-expression before ‘.’ token
+  101 |         if(!statuses.isEmpty()){QStringList placeholders;for(const auto& status:statuses){placeholders.append("?");values.append(status);}condition+=" AND t.status IN ("+placeholders.join(',')+")";}values.append(size+1);
+      |                                                                                         ^
+/mnt/c/Users/HC2026071403/Desktop/graduationProject/src/server/task_catalog.cpp:101:162: error: expected primary-expression before ‘.’ token
+  101 |         if(!statuses.isEmpty()){QStringList placeholders;for(const auto& status:statuses){placeholders.append("?");values.append(status);}condition+=" AND t.status IN ("+placeholders.join(',')+")";}values.append(size+1);
+      |                                                                                                                                                                  ^
+[2/66] Building CXX object src/server/CMakeFiles/palletizing_service.dir/task_service.cpp.o
+ninja: build stopped: subcommand failed.

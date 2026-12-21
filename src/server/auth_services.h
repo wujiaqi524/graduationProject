@@ -19,16 +19,6 @@ public:
     grpc::Status UpdateUser(grpc::ServerContext*,const v1::UpdateUserRequest*,v1::UpdateUserResponse*) override;
 private: AuthManager& auth_;
 };
-class ProtectedTaskService final : public v1::TaskService::Service {
-public:
-    explicit ProtectedTaskService(AuthManager& auth):auth_(auth){}
-    grpc::Status CreateTask(grpc::ServerContext* context,const v1::CreateTaskRequest*,v1::CreateTaskResponse*) override {return guardedUnavailable(auth_,context,"/palletizing.v1.TaskService/CreateTask");}
-    grpc::Status ExecuteTaskCommand(grpc::ServerContext* context,const v1::ExecuteTaskCommandRequest*,v1::ExecuteTaskCommandResponse*) override {return guardedUnavailable(auth_,context,"/palletizing.v1.TaskService/ExecuteTaskCommand");}
-    grpc::Status GetTask(grpc::ServerContext* context,const v1::GetTaskRequest*,v1::TaskSnapshot*) override {return guardedUnavailable(auth_,context,"/palletizing.v1.TaskService/GetTask");}
-    grpc::Status ListTasks(grpc::ServerContext* context,const v1::ListTasksRequest*,v1::ListTasksResponse*) override {return guardedUnavailable(auth_,context,"/palletizing.v1.TaskService/ListTasks");}
-    grpc::Status GetCommandResult(grpc::ServerContext* context,const v1::GetCommandResultRequest*,v1::GetCommandResultResponse*) override {return guardedUnavailable(auth_,context,"/palletizing.v1.TaskService/GetCommandResult");}
-private: AuthManager& auth_;
-};
 class ProtectedAlarmService final : public v1::AlarmService::Service {
 public:
     explicit ProtectedAlarmService(AuthManager& auth):auth_(auth){}

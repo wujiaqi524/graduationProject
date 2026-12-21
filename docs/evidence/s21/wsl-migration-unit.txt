@@ -1,0 +1,13 @@
+********* Start testing of MigrationTest *********
+Config: Using QtTest library 6.4.2, Qt 6.4.2 (x86_64-little_endian-lp64 shared (dynamic) release build; by GCC 13.2.0), ubuntu 24.04
+PASS   : MigrationTest::initTestCase()
+PASS   : MigrationTest::freshReopenAndLegacyAdoption()
+PASS   : MigrationTest::failingUpgradeRollsBackEverythingPending()
+PASS   : MigrationTest::v1UpgradePreservesRowsAndRepairsTriggerAtomically()
+PASS   : MigrationTest::failedFirstInstallIsEmptyAndRecoverable()
+PASS   : MigrationTest::driftFutureVersionAndUnknownDatabaseRejected()
+PASS   : MigrationTest::idempotencyKeyAndCursorScope()
+PASS   : MigrationTest::schemaGuardsAndTransactionRollback()
+PASS   : MigrationTest::cleanupTestCase()
+Totals: 9 passed, 0 failed, 0 skipped, 0 blacklisted, 279ms
+********* Finished testing of MigrationTest *********

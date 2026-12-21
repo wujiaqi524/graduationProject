@@ -1,0 +1,43 @@
+Internal ctest changing into directory: /home/zx/.cache/graduationProject/build-wsl-debug
+Test project /home/zx/.cache/graduationProject/build-wsl-debug
+    Start 20: task_catalog_unit
+Could not find executable /home/zx/.cache/graduationProject/build-wsl-debug/bin/task_catalog_test
+Looked in the following places:
+/home/zx/.cache/graduationProject/build-wsl-debug/bin/task_catalog_test
+/home/zx/.cache/graduationProject/build-wsl-debug/bin/task_catalog_test
+/home/zx/.cache/graduationProject/build-wsl-debug/bin/Release/task_catalog_test
+/home/zx/.cache/graduationProject/build-wsl-debug/bin/Release/task_catalog_test
+/home/zx/.cache/graduationProject/build-wsl-debug/bin/Debug/task_catalog_test
+/home/zx/.cache/graduationProject/build-wsl-debug/bin/Debug/task_catalog_test
+/home/zx/.cache/graduationProject/build-wsl-debug/bin/MinSizeRel/task_catalog_test
+/home/zx/.cache/graduationProject/build-wsl-debug/bin/MinSizeRel/task_catalog_test
+/home/zx/.cache/graduationProject/build-wsl-debug/bin/RelWithDebInfo/task_catalog_test
+/home/zx/.cache/graduationProject/build-wsl-debug/bin/RelWithDebInfo/task_catalog_test
+/home/zx/.cache/graduationProject/build-wsl-debug/bin/Deployment/task_catalog_test
+/home/zx/.cache/graduationProject/build-wsl-debug/bin/Deployment/task_catalog_test
+/home/zx/.cache/graduationProject/build-wsl-debug/bin/Development/task_catalog_test
+/home/zx/.cache/graduationProject/build-wsl-debug/bin/Development/task_catalog_test
+home/zx/.cache/graduationProject/build-wsl-debug/bin/task_catalog_test
+home/zx/.cache/graduationProject/build-wsl-debug/bin/task_catalog_test
+home/zx/.cache/graduationProject/build-wsl-debug/bin/Release/task_catalog_test
+home/zx/.cache/graduationProject/build-wsl-debug/bin/Release/task_catalog_test
+home/zx/.cache/graduationProject/build-wsl-debug/bin/Debug/task_catalog_test
+home/zx/.cache/graduationProject/build-wsl-debug/bin/Debug/task_catalog_test
+home/zx/.cache/graduationProject/build-wsl-debug/bin/MinSizeRel/task_catalog_test
+home/zx/.cache/graduationProject/build-wsl-debug/bin/MinSizeRel/task_catalog_test
+home/zx/.cache/graduationProject/build-wsl-debug/bin/RelWithDebInfo/task_catalog_test
+home/zx/.cache/graduationProject/build-wsl-debug/bin/RelWithDebInfo/task_catalog_test
+home/zx/.cache/graduationProject/build-wsl-debug/bin/Deployment/task_catalog_test
+home/zx/.cache/graduationProject/build-wsl-debug/bin/Deployment/task_catalog_test
+home/zx/.cache/graduationProject/build-wsl-debug/bin/Development/task_catalog_test
+home/zx/.cache/graduationProject/build-wsl-debug/bin/Development/task_catalog_test
+Unable to find executable: /home/zx/.cache/graduationProject/build-wsl-debug/bin/task_catalog_test
+1/1 Test #20: task_catalog_unit ................***Not Run   0.00 sec
+
+0% tests passed, 1 tests failed out of 1
+
+Total Test time (real) =   0.00 sec
+
+The following tests FAILED:
+	 20 - task_catalog_unit (Not Run)
+Errors while running CTest

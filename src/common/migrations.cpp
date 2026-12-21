@@ -21,13 +21,20 @@ QList<Migration> bundledMigrations(DatabaseKind kind) {
     static const bool resourcesReady = [] { initializeMigrationResources(); return true; }();
     (void)resourcesReady;
     const auto directory = kind == DatabaseKind::Server ? QStringLiteral("server") : QStringLiteral("client");
-    QFile file(QStringLiteral(":/migrations/%1/001_initial.sql").arg(directory));
-    if (!file.open(QIODevice::ReadOnly)) return {};
-    const auto text = QString::fromUtf8(file.readAll()).replace(QStringLiteral("\r\n"), QStringLiteral("\n"));
-    auto statements = text.split(QStringLiteral("-- @statement\n"), Qt::SkipEmptyParts);
-    for (auto& s : statements) s = s.trimmed();
-    statements.removeAll(QString{});
-    return {{1, directory + QStringLiteral("_initial"), statements}};
+    struct Bundle { int version; QString name, file; };
+    QList<Bundle> bundles{{1,directory+"_initial", "001_initial.sql"}};
+    if(kind==DatabaseKind::Server)bundles.append({2,"server_task_guards","002_task_guards.sql"});
+    QList<Migration> result;
+    for(const auto& bundle:bundles){
+        QFile file(QStringLiteral(":/migrations/%1/%2").arg(directory,bundle.file));
+        if(!file.open(QIODevice::ReadOnly))return {};
+        const auto text=QString::fromUtf8(file.readAll()).replace(QStringLiteral("\r\n"),QStringLiteral("\n"));
+        auto statements=text.split(QStringLiteral("-- @statement\n"),Qt::SkipEmptyParts);
+        for(auto& statement:statements)statement=statement.trimmed();
+        statements.removeAll(QString{});
+        result.append({bundle.version,bundle.name,statements});
+    }
+    return result;
 }
 bool migrateDatabase(QSqlDatabase& db, DatabaseKind kind, const QList<Migration>& migrations, QString* error) {
     QString localError;

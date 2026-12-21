@@ -1,0 +1,10 @@
+Internal ctest changing into directory: /home/zx/.cache/graduationProject/build-wsl-debug
+Test project /home/zx/.cache/graduationProject/build-wsl-debug
+    Start 6: database_migrations
+1/2 Test #6: database_migrations ..............   Passed    0.28 sec
+    Start 7: concurrent_migration_processes
+2/2 Test #7: concurrent_migration_processes ...   Passed    0.29 sec
+
+100% tests passed, 0 tests failed out of 2
+
+Total Test time (real) =   0.58 sec

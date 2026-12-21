@@ -1,0 +1,10 @@
+Internal ctest changing into directory: /home/zx/.cache/graduationProject/build-wsl-debug
+Test project /home/zx/.cache/graduationProject/build-wsl-debug
+    Start 20: task_catalog_unit
+1/2 Test #20: task_catalog_unit ................   Passed    3.60 sec
+    Start 21: task_rpc_process
+2/2 Test #21: task_rpc_process .................   Passed    4.50 sec
+
+100% tests passed, 0 tests failed out of 2
+
+Total Test time (real) =   8.11 sec

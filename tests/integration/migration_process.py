@@ -9,8 +9,8 @@ with tempfile.TemporaryDirectory(prefix="迁移 concurrent ") as folder:
     with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
         list(pool.map(run,range(4)))
     with closing(sqlite3.connect(path)) as db:
-        assert db.execute("PRAGMA user_version").fetchone()[0] == 1
-        assert db.execute("SELECT count(*) FROM schema_migrations").fetchone()[0] == 1
+        assert db.execute("PRAGMA user_version").fetchone()[0] == 2
+        assert db.execute("SELECT count(*) FROM schema_migrations").fetchone()[0] == 2
         assert db.execute("PRAGMA integrity_check").fetchone()[0] == "ok"
         assert not db.execute("PRAGMA foreign_key_check").fetchall()
     p = subprocess.run([probe,"client",path],capture_output=True,text=True,encoding="utf-8",timeout=5)

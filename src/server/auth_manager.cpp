@@ -151,10 +151,10 @@ AuthResult AuthManager::work(DatabaseExecutor::Work callback,DatabaseWorkMode mo
     if(result.code==RuntimeCode::QueueFull)return unpack(envelope(Code::RESOURCE_EXHAUSTED,v1::BUSINESS_CODE_STORAGE_FAILURE,"Database queue full"));
     return unpack(envelope(result.code==RuntimeCode::ExecutionFailure?Code::INTERNAL:Code::UNAVAILABLE,v1::BUSINESS_CODE_STORAGE_FAILURE,"Authentication storage unavailable"));
 }
-void AuthManager::audit(QSqlDatabase& db,const QString& actor,const QString& request,const QString& action,v1::BusinessCode result,const QJsonObject& fields,const QString& robotId) {
-    sql(db,"INSERT INTO operation_logs(actor_id,request_id,action,before_after_json,result_code,occurred_at_ms,robot_id) VALUES(?,?,?,?,?,?,?)",
+void AuthManager::audit(QSqlDatabase& db,const QString& actor,const QString& request,const QString& action,v1::BusinessCode result,const QJsonObject& fields,const QString& robotId,const QString& taskId) {
+    sql(db,"INSERT INTO operation_logs(actor_id,request_id,action,before_after_json,result_code,occurred_at_ms,robot_id,task_id) VALUES(?,?,?,?,?,?,?,?)",
         {actor.isEmpty()?QVariant(QMetaType::fromType<QString>()):QVariant(actor),request.isEmpty()?QVariant(QMetaType::fromType<QString>()):QVariant(request),action,
-         QString::fromUtf8(QJsonDocument(fields).toJson(QJsonDocument::Compact)),QString::number(int(result)),now_(),robotId.isEmpty()?QVariant(QMetaType::fromType<QString>()):QVariant(robotId)});
+         QString::fromUtf8(QJsonDocument(fields).toJson(QJsonDocument::Compact)),QString::number(int(result)),now_(),robotId.isEmpty()?QVariant(QMetaType::fromType<QString>()):QVariant(robotId),taskId.isEmpty()?QVariant(QMetaType::fromType<QString>()):QVariant(taskId)});
 }
 QVariantMap AuthManager::checkedUser(QSqlDatabase& db,const RpcIdentity& identity,const std::string& method) {
     if(identity.deadlineMs>0 && identity.deadlineMs<=now_())return envelope(Code::DEADLINE_EXCEEDED,v1::BUSINESS_CODE_INVALID_ARGUMENT,"Request deadline elapsed");
@@ -194,7 +194,7 @@ AuthResult AuthManager::mutatePublic(const RpcIdentity& identity,const std::stri
         const auto cached=replay(db,actor,context.request_id(),method.c_str(),fingerprints,"SHA256");if(cached.found)return response(cached.body);
         const auto effect=callback(db,principal,now_());const auto& result=effect.result;
         const auto body=envelope(result.code,result.business,QString::fromStdString(result.message),result.payload,QString::fromStdString(result.entity),result.version);
-        audit(db,actor,QString::fromStdString(context.request_id()),QString::fromStdString(method),result.business,effect.auditFields,effect.robotId);
+        audit(db,actor,QString::fromStdString(context.request_id()),QString::fromStdString(method),result.business,effect.auditFields,effect.robotId,effect.taskId);
         storeResult(db,actor,context.request_id(),method.c_str(),keys_,fingerprints,body,now_(),"SHA256");return response(body);
     });
 }

@@ -37,7 +37,7 @@ private slots:
         QVERIFY2(initializeDatabase(path,DatabaseKind::Server,&error),qPrintable(error));
         QString value; QVERIFY(readSetting(path,"last_endpoint",&value,&error)); QCOMPARE(value,QString("127.0.0.1:50051"));
         QVERIFY(withSqliteDatabase(path,&error,[&](QSqlDatabase& db,QString*) {
-            return scalar(db,"PRAGMA user_version").toInt()==1 && scalar(db,"SELECT count(*) FROM schema_migrations").toInt()==1
+            return scalar(db,"PRAGMA user_version").toInt()==2 && scalar(db,"SELECT count(*) FROM schema_migrations").toInt()==2
                 && scalar(db,"PRAGMA integrity_check").toString()=="ok" && scalar(db,"PRAGMA foreign_keys").toInt()==1;
         }));
         QVERIFY(!initializeDatabase(path,DatabaseKind::Client,&error)); QVERIFY(error.contains("mismatch"));
@@ -53,14 +53,37 @@ private slots:
         QVERIFY(initializeDatabase(path,DatabaseKind::Server,&error));
         QVERIFY(withSqliteDatabase(path,&error,[&](QSqlDatabase& db,QString* e) {
             auto migrations=bundledMigrations(DatabaseKind::Server);
-            migrations.append({2,"deliberate_failure",{"CREATE TABLE temporary_upgrade (id INTEGER)","INSERT INTO no_such_table VALUES(1)"}});
+            migrations.append({3,"deliberate_failure",{"CREATE TABLE temporary_upgrade (id INTEGER)","INSERT INTO no_such_table VALUES(1)"}});
             const bool rejected=!migrateDatabase(db,DatabaseKind::Server,migrations,e);
-            return rejected && scalar(db,"PRAGMA user_version").toInt()==1
+            return rejected && scalar(db,"PRAGMA user_version").toInt()==2
                 && scalar(db,"SELECT count(*) FROM sqlite_master WHERE name='temporary_upgrade'").toInt()==0
-                && scalar(db,"SELECT count(*) FROM schema_migrations").toInt()==1;
+                && scalar(db,"SELECT count(*) FROM schema_migrations").toInt()==2;
         }));
-        QVERIFY(error.contains("Migration 2"));
+        QVERIFY(error.contains("Migration 3"));
         QVERIFY(initializeDatabase(path,DatabaseKind::Server,&error));
+    }
+    void v1UpgradePreservesRowsAndRepairsTriggerAtomically(){
+        QTemporaryDir temp;QString error;const auto path=temp.filePath("v1.db");
+        QVERIFY2(withSqliteDatabase(path,&error,[&](QSqlDatabase& db,QString* e){
+            const auto migrations=bundledMigrations(DatabaseKind::Server);const QList<Migration> old{migrations.front()};
+            if(!migrateDatabase(db,DatabaseKind::Server,old,e)||!seed(db))return false;
+            const auto checksum=scalar(db,"SELECT checksum FROM schema_migrations WHERE version=1").toString();
+            auto broken=migrations;broken[1].statements.append("INSERT INTO no_such_table VALUES(1)");
+            if(migrateDatabase(db,DatabaseKind::Server,broken,e)||scalar(db,"PRAGMA user_version").toInt()!=1)return false;
+            if(!scalar(db,"SELECT sql FROM sqlite_master WHERE name='task_pallet_target_immutable'").toString().contains("NEW.source_task_id"))return false;
+            if(scalar(db,"SELECT count(*) FROM bootstrap_settings WHERE key='tasks_revision'").toInt()!=0)return false;
+            if(!migrateDatabase(db,DatabaseKind::Server,migrations,e))return false;
+            if(scalar(db,"SELECT checksum FROM schema_migrations WHERE version=1").toString()!=checksum)return false;
+            if(scalar(db,"SELECT count(*) FROM tasks").toInt()!=2||scalar(db,"SELECT count(*) FROM task_pallets").toInt()!=2)return false;
+            if(!exec(db,"UPDATE task_pallets SET target_layers=target_layers,task_id=task_id,side=side,enabled=enabled,boxes_per_layer=boxes_per_layer WHERE task_id='t1'"))return false;
+            QSqlQuery changed(db);if(changed.exec("UPDATE task_pallets SET target_layers=4 WHERE task_id='t1' AND side='LEFT'")||!changed.lastError().text().contains("Pallet targets are immutable"))return false;
+            if(!exec(db,"UPDATE task_pallets SET completed_boxes=1 WHERE task_id='t1' AND side='LEFT'"))return false;
+            if(!exec(db,"ALTER TABLE business_events RENAME TO renamed_events")||!exec(db,"ALTER TABLE renamed_events RENAME TO business_events"))return false;
+            if(!exec(db,"BEGIN")||!exec(db,"UPDATE bootstrap_settings SET value='9223372036854775807' WHERE key='tasks_revision'"))return false;
+            if(exec(db,"UPDATE task_pallets SET completed_boxes=2 WHERE task_id='t1' AND side='LEFT'")||!exec(db,"ROLLBACK"))return false;
+            return scalar(db,"SELECT completed_boxes FROM task_pallets WHERE task_id='t1' AND side='LEFT'").toInt()==1
+                &&scalar(db,"PRAGMA user_version").toInt()==2&&scalar(db,"PRAGMA integrity_check").toString()=="ok";
+        }),qPrintable(error));
     }
     void failedFirstInstallIsEmptyAndRecoverable() {
         QTemporaryDir temp; QString error; const auto path=temp.filePath("new.db");

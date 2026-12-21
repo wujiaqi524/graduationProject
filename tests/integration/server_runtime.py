@@ -10,7 +10,7 @@ with tempfile.TemporaryDirectory(prefix="基础设施 config ") as folder:
     p=subprocess.run([server,"--config",str(cfg)],capture_output=True,text=True,encoding="utf-8",timeout=12)
     assert p.returncode==0,(p.returncode,p.stdout,p.stderr)
     ready=json.loads(p.stdout.strip())
-    assert ready["event"]=="server_ready" and ready["schema_version"]==1 and ready["journal_mode"]=="wal"
+    assert ready["event"]=="server_ready" and ready["schema_version"]==2 and ready["journal_mode"]=="wal"
     with closing(sqlite3.connect(root/"数据/server.db")) as db:
         assert db.execute("PRAGMA integrity_check").fetchone()[0]=="ok"
         assert db.execute("select value from bootstrap_settings where key='server_version'").fetchone()[0]=="0.1.0"

@@ -1,10 +1,10 @@
 # gRPC接口基线 V0.2（S13）
 
-`proto/palletizing/v1/types.proto` 为公共消息，`robot.proto` 保留既有能力查询并扩展设备接口，`management.proto` 定义账号/配方/任务/报警/历史/仿真。共8服务、30方法。S20已实现设备3方法、账号6方法、配方4方法及历史3方法，合计16方法；其余14个业务处理器鉴权后返回UNIMPLEMENTED。features只公布已实现能力。
+`proto/palletizing/v1/types.proto` 为公共消息，`robot.proto` 保留既有能力查询并扩展设备接口，`management.proto` 定义账号/配方/任务/报警/历史/仿真。共8服务、30方法。S21已实现设备3方法、账号6方法、配方4方法、历史3方法及任务3方法，合计19方法；其余11个业务处理器鉴权后返回UNIMPLEMENTED。features只公布已实现能力。
 
 ## 调用、错误与兼容
 
-传输：gRPC一元及服务端流。生产连接TLS与Bearer会话；当前开发版只允许回环、无TLS；能力发现匿名，Auth/User、设备清单/元数据、RecipeService及三类历史查询已实现，其他业务方法鉴权后返回UNIMPLEMENTED。请求设置deadline；样例一元默认2秒。Query分页默认50、范围1—200，非法范围返回INVALID_ARGUMENT；page_token为服务端不透明游标，绑定筛选、排序、用户与首批水位，不接受客户端SQL。时间区间[from,to)使用UTC毫秒，反向/负值拒绝，缺省表示单边无界；实际性能时间使用单调时钟。
+传输：gRPC一元及服务端流。生产连接TLS与Bearer会话；当前开发版只允许回环、无TLS；能力发现匿名，Auth/User、设备清单/元数据、RecipeService、三类历史查询及任务创建/详情/列表已实现，其他业务方法鉴权后返回UNIMPLEMENTED。请求设置deadline；样例一元默认2秒。Query分页默认50、范围1—200，非法范围返回INVALID_ARGUMENT；page_token为服务端不透明游标，绑定筛选、排序、用户与首批水位，不接受客户端SQL。时间区间[from,to)使用UTC毫秒，反向/负值拒绝，缺省表示单边无界；实际性能时间使用单调时钟。
 
 成功返回对应消息，MutationResult.code=OK。拒绝使用非OK gRPC状态，尾部`palletizing-error-bin`可携带序列化ErrorDetail；客户端即使没有详情也必须处理状态，不从消息文本解析业务码。任务指令结果查询作用域只来自当前会话用户。
 
@@ -101,3 +101,10 @@ QueryAudit、QueryEvents、QueryProduction已实现，三角色Read；QueryTelem
 时间[from,to)非负，缺省端点无界，相等为空，反向拒绝。ID/request_id采用1—128字节公开ASCII资源字符集，空值为不限；已存在任务与设备不匹配拒绝。返回按log_id/event_seq/生产内部rowid提交序号升序，时间仅为筛选。签名游标绑定方法/用户/筛选/页大小/首批水位，页间新记录不混入，刷新可见；当前追加写入前提下生效，未来清理/VACUUM/换库需加入代次失效，不能永久复用旧游标。
 
 审计保存目标、主体、request_id、结果和公开前后值；账号只保存安全摘要及变化布尔值，配方保存完整公开参数。查询递归移除敏感字段，超长返回RESOURCE_EXHAUSTED，存储形态错误返回DATA_LOSS，SQL失败返回UNAVAILABLE；均附STORAGE_FAILURE业务码且不返回部分成功页。过滤不能识别任意自由文本中的秘密，生产者仍须只写允许字段。完整边界与复现命令见S20文档。
+
+
+## S21任务创建与查询实施
+
+CreateTask/GetTask/ListTasks已实现，命令与回执查询仍未实现。CreateTask指定活动设备、明确配方参数版本和左右目标，服务器在同一事务复制权威快照，写入QUEUED任务、两侧、TASK_CREATED事件、带task_id外键审计及SHA256回执。三角色读取，管理员/操作员创建；可同设备多QUEUED，启动校验在S22。终态来源仅作为同设备关系，不原地重启。新建无expected_version，重放先鉴权。
+
+GetTask可检查expected_robot_id，快照取创建时存储值，不随配方名称/参数/归档变化；已有任务在设备移出配置后仍可查。ListTasks按task_id升序、创建时间[from,to)和规范化statuses集合筛选，默认50/最大200、512KiB预算。签名游标绑定用户/排序/筛选/页大小与聚合修订，任务/侧/运行段持久写入后需RESYNC_REQUIRED刷新；非法/跨用户游标为INVALID_ARGUMENT。server schema升级2，client仍1；协议字段号和major未变。细节、错误边界与复现见S21文档。

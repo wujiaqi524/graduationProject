@@ -1,0 +1,84 @@
+{
+  "stage": "S21 queued task creation and immutable snapshots",
+  "base_commit": "a8d04860a602ba5c8dd8cdaddbe4e40a0cc56535",
+  "checked_utc": "2026-12-21T11:50:26.669221+00:00",
+  "wsl": {
+    "build": "passed",
+    "ctest_passed": 21,
+    "ctest_total": 21,
+    "ctest_elapsed_seconds": 53.68,
+    "task_rpc_assertions": 141,
+    "task_unit_slots_including_init_cleanup": 7,
+    "migration_unit_slots_including_init_cleanup": 9,
+    "project_source_compiler_warnings": 0
+  },
+  "windows": {
+    "build": "passed",
+    "first_full_suite_passed": 20,
+    "first_full_suite_total": 21,
+    "ctest_passed": 21,
+    "ctest_total": 21,
+    "ctest_elapsed_seconds": 129.12,
+    "task_rpc_assertions": 141,
+    "task_unit_slots_including_init_cleanup": 7,
+    "migration_unit_slots_including_init_cleanup": 9,
+    "rpc_client_smoke_repeat_runs_passed": 3,
+    "rpc_deadline_seconds_unchanged": 2,
+    "probe_process_limit_seconds_unchanged": 5,
+    "project_source_compiler_warnings": 0
+  },
+  "server_only": {
+    "platform": "WSL",
+    "clean_build": "passed",
+    "build_dir": "/home/zx/.cache/graduationProject/build-server-s21",
+    "build_client": false,
+    "build_testing": false,
+    "task_rpc_assertions": 141,
+    "links_widgets": false,
+    "links_charts": false,
+    "links_x_sdk": false
+  },
+  "schema": {
+    "server": 2,
+    "client": 1,
+    "frozen_server_001_modified": false,
+    "v1_upgrade_rows_preserved": true,
+    "migration_failure_rolled_back": true,
+    "bug_007_fixed": true
+  },
+  "implemented_rpc_methods": 19,
+  "unimplemented_business_methods_after_auth": 11,
+  "formal_accounts_or_business_fixtures_created": false,
+  "rpc_business_tasks_from_sql_fixture": false,
+  "v1_schema_and_ledger_fixture_used": true,
+  "terminal_source_rule_unit_test_uses_sql_state_update": true,
+  "observations": [
+    {
+      "id": "OBS-002",
+      "issue": "First Windows full suite: capabilities probe emitted successful response but exceeded 5-second total process budget",
+      "root_cause_confirmed": false,
+      "fixed": false,
+      "evidence": [
+        "windows-first-build-test-failure.log",
+        "windows-first-ctest-full.log"
+      ],
+      "subsequent_results": "Unchanged binaries and budgets passed full 21/21 and RPC/client smoke three consecutive repeats",
+      "long_term_stability_verified": false
+    },
+    {
+      "id": "OBS-001",
+      "issue": "Earlier intermittent authentication deadline remains unresolved; no recurrence in S21 full regression",
+      "root_cause_confirmed": false,
+      "fixed": false
+    }
+  ],
+  "not_completed": [
+    "ExecuteTaskCommand and GetCommandResult (S22)",
+    "actual simulator motion, production counting and telemetry",
+    "alarm/statistics/CSV",
+    "client business UI",
+    "TLS/cross-machine/clean Windows deployment",
+    "FT01-FT30 complete acceptance",
+    "8-hour performance"
+  ]
+}
