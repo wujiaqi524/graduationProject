@@ -1,0 +1,11 @@
+********* Start testing of HistoryCatalogTest *********
+Config: Using QtTest library 6.8.3, Qt 6.8.3 (x86_64-little_endian-llp64 shared (dynamic) debug build; by MSVC 2022), windows 11
+PASS   : HistoryCatalogTest::initTestCase()
+PASS   : HistoryCatalogTest::auditRestoresActualMutation()
+PASS   : HistoryCatalogTest::auditBoundedPagesAndWatermark()
+PASS   : HistoryCatalogTest::eventWatermarkFiltersAndCursorBinding()
+PASS   : HistoryCatalogTest::productionUsesTaskRobotAndTime()
+FAIL!  : HistoryCatalogTest::boundedPagesAndInvalidStoredPayload() Caught unhandled exception
+C:\Users\qt\work\qt\qtbase\src\testlib\qtestcase.cpp(1982) : failure location
+Totals: 5 passed, 1 failed, 0 skipped, 0 blacklisted, 4884ms
+********* Finished testing of HistoryCatalogTest *********

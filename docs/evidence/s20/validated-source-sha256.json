@@ -1,0 +1,20 @@
+{
+  "migrations/server/001_initial.sql": "03fb976161a186f30e6759b4d4a8f618a0eb98b5ee4337af7340103ebe2c35e3",
+  "src/server/CMakeLists.txt": "1f4b29a135fcf0da6bfd082bdc44df189d9419a34dc556799502a4e99c825ffe",
+  "src/server/auth_manager.cpp": "4f5a0378a5d1ed185e8c630228b7e02edfa07eb57d5880c13ac84204f92a2cce",
+  "src/server/auth_services.h": "60a578379ff56f54f33c53e0702afe54960c0909a06e600ace3209bc2e02d1f6",
+  "src/server/history_catalog.cpp": "f8ba919c286dc1811014b780076f55df7af4b96a71ca3ff3da62db3e43a360e3",
+  "src/server/history_catalog.h": "c345d47fd1e59898a99fe7d3277102140bab90a037e51dc10be3f95c2372978f",
+  "src/server/history_query.cpp": "2d949e26140688d21fa67cf49a126d6d45c512878c0dfde162e15ead59367d88",
+  "src/server/history_query.h": "a8ba9bdfcc2ad69dceddd742fd4a17e84ec082af5be5aec60e167d419eae20e4",
+  "src/server/history_service.cpp": "12c1f15bcae3180e1e4d061d3015a79c006fa7e2dd32cb5bbf3a921dced36900",
+  "src/server/history_service.h": "3805c4e5a30e7f6fc3b6b249e3452c768564ed41f754fe364eafc33f128c1c83",
+  "src/server/main.cpp": "c3be73c1f4c92e1380dc9b2c99ae981a315be8d5b1a7845088387f5e02dfe128",
+  "src/server/recipe_catalog.cpp": "db921a21a34d9612ce1d761b9e4125d9bcaeffc62b48e477a6588d600aaa658f",
+  "src/server/robot_catalog.cpp": "bc9f8ffebc6c732b7195293421342e91cd4e031f72aa5e254d028aa1408a59ba",
+  "tests/CMakeLists.txt": "c13054d0c8480efa3adf33875e02dbce38fcffe752907500da1a3eeae89cd777",
+  "tests/integration/auth_rpc_probe.cpp": "a9b838961156b0d0a9c6ae8e0d8c5ad95e30be15be0b2e95bd15b441aa8a29fe",
+  "tests/integration/history_process.py": "155f770336cb8c124183b1fefc78074a01257a8ab2cafd88151c800d318dd962",
+  "tests/integration/history_rpc_probe.cpp": "7915be5287e7cb7766c81cb1cde4269fe1f9784debd6660ace6d457ffa98c643",
+  "tests/unit/history_catalog_test.cpp": "27fe5e3519fd16bc7009939762c8f768951e5489a838364ba5f1873344cc6615"
+}

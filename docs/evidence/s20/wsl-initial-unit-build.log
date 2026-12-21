@@ -1,0 +1,37 @@
+[0/1] Re-running CMake...
+-- Found OpenSSL: /home/zx/.local/share/graduationProject/sysroot/usr/lib/x86_64-linux-gnu/libcrypto.a (found version "3.0.13")  
+-- Found OpenSSL: /home/zx/.local/share/graduationProject/sysroot/usr/lib/x86_64-linux-gnu/libcrypto.a (found version "3.0.13") found components: Crypto 
+-- Configuring done (6.3s)
+-- Generating done (0.3s)
+-- Build files have been written to: /home/zx/.cache/graduationProject/build-wsl-debug
+[1/60] Automatic MOC for target sqlite_probe
+[2/58] Automatic MOC for target palletizing_auth
+[3/57] Automatic MOC for target chart_test
+[4/55] Automatic MOC for target domain_test
+[5/53] Automatic MOC for target migration_test
+[6/51] Automatic MOC for target migration_probe
+[7/49] Automatic MOC for target protocol_test
+[8/47] Automatic MOC for target contract_probe
+[9/45] Automatic MOC for target consistency_test
+[10/43] Automatic MOC for target server_runtime_test
+[11/41] Automatic MOC for target auth_rpc_probe
+[12/39] Automatic MOC for target robot_rpc_probe
+[13/37] Automatic MOC for target recipe_rpc_probe
+[14/35] Building CXX object src/server/CMakeFiles/palletizing_auth.dir/auth_manager.cpp.o
+[15/35] Linking CXX static library src/server/libpalletizing_auth.a
+[16/35] Automatic MOC for target palletizing_service
+[17/34] Automatic MOC for target auth_test
+[18/33] Building CXX object src/server/CMakeFiles/palletizing_service.dir/history_query.cpp.o
+[19/33] Building CXX object src/server/CMakeFiles/palletizing_service.dir/recipe_catalog.cpp.o
+[20/33] Linking CXX executable bin/auth_test
+[21/33] Building CXX object src/server/CMakeFiles/palletizing_service.dir/history_catalog.cpp.o
+[22/33] Linking CXX static library src/server/libpalletizing_service.a
+[23/33] Automatic MOC for target robot_catalog_test
+[24/32] Linking CXX executable bin/robot_catalog_test
+[25/32] Automatic MOC for target recipe_catalog_test
+[26/31] Linking CXX executable bin/palletizing_server
+[27/31] Linking CXX executable bin/recipe_catalog_test
+[28/31] Automatic MOC for target history_catalog_test
+[29/31] Building CXX object tests/CMakeFiles/history_catalog_test.dir/history_catalog_test_autogen/mocs_compilation.cpp.o
+[30/31] Building CXX object tests/CMakeFiles/history_catalog_test.dir/unit/history_catalog_test.cpp.o
+[31/31] Linking CXX executable bin/history_catalog_test

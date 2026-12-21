@@ -1,0 +1,58 @@
+[1/58] Generating generated/palletizing/v1/robot.pb.cc, generated/palletizing/v1/robot.pb.h, generated/palletizing/v1/robot.grpc.pb.cc, generated/palletizing/v1/robot.grpc.pb.h
+[2/58] Generating generated/palletizing/v1/types.pb.cc, generated/palletizing/v1/types.pb.h, generated/palletizing/v1/types.grpc.pb.cc, generated/palletizing/v1/types.grpc.pb.h
+[3/58] Generating generated/palletizing/v1/management.pb.cc, generated/palletizing/v1/management.pb.h, generated/palletizing/v1/management.grpc.pb.cc, generated/palletizing/v1/management.grpc.pb.h
+[4/58] Automatic MOC for target palletizing_common
+[5/58] Building CXX object proto/CMakeFiles/palletizing_proto.dir/generated/palletizing/v1/types.grpc.pb.cc.o
+[6/58] Building CXX object proto/CMakeFiles/palletizing_proto.dir/generated/palletizing/v1/types.pb.cc.o
+[7/58] Building CXX object proto/CMakeFiles/palletizing_proto.dir/generated/palletizing/v1/robot.pb.cc.o
+[8/58] Building CXX object proto/CMakeFiles/palletizing_proto.dir/generated/palletizing/v1/robot.grpc.pb.cc.o
+[9/58] Building CXX object proto/CMakeFiles/palletizing_proto.dir/generated/palletizing/v1/management.pb.cc.o
+[10/58] Automatic RCC for ../../migrations/migrations.qrc
+[11/58] Building CXX object src/common/CMakeFiles/palletizing_common.dir/palletizing_common_autogen/mocs_compilation.cpp.o
+[12/58] Building CXX object src/common/CMakeFiles/palletizing_common.dir/sqlite_store.cpp.o
+[13/58] Building CXX object src/common/CMakeFiles/palletizing_common.dir/database.cpp.o
+[14/58] Building CXX object proto/CMakeFiles/palletizing_proto.dir/generated/palletizing/v1/management.grpc.pb.cc.o
+[15/58] Linking CXX static library proto/libpalletizing_proto.a
+[16/58] Building CXX object src/common/CMakeFiles/palletizing_common.dir/palletizing_common_autogen/M6ZXBVXEHM/qrc_migrations.cpp.o
+[17/58] Building CXX object src/domain/CMakeFiles/palletizing_domain.dir/models.cpp.o
+[18/58] Building CXX object src/domain/CMakeFiles/palletizing_domain.dir/rpc_policy.cpp.o
+[19/58] Linking CXX static library src/domain/libpalletizing_domain.a
+[20/58] Building CXX object src/common/CMakeFiles/palletizing_common.dir/migrations.cpp.o
+[21/58] Linking CXX static library src/common/libpalletizing_common.a
+[22/58] Automatic MOC for target palletizing_simulator
+[23/58] Building CXX object src/simulator/CMakeFiles/palletizing_simulator.dir/palletizing_simulator_autogen/mocs_compilation.cpp.o
+[24/58] Building CXX object src/simulator/CMakeFiles/palletizing_simulator.dir/robot_registry.cpp.o
+[25/58] Linking CXX static library src/simulator/libpalletizing_simulator.a
+[26/58] Automatic MOC for target palletizing_server_runtime
+[27/58] Building CXX object src/server/CMakeFiles/palletizing_server_runtime.dir/palletizing_server_runtime_autogen/mocs_compilation.cpp.o
+[28/58] Building CXX object src/protocol/CMakeFiles/palletizing_protocol_rules.dir/command_fingerprint.cpp.o
+[29/58] Linking CXX static library src/protocol/libpalletizing_protocol_rules.a
+[30/58] Building CXX object src/server/CMakeFiles/palletizing_server_runtime.dir/runtime_config.cpp.o
+[31/58] Building CXX object src/server/CMakeFiles/palletizing_server_runtime.dir/structured_logger.cpp.o
+[32/58] Building CXX object src/server/CMakeFiles/palletizing_server_runtime.dir/database_executor.cpp.o
+[33/58] Automatic MOC for target capabilities_probe
+[34/58] Building CXX object tools/scenario_runner/CMakeFiles/capabilities_probe.dir/capabilities_probe_autogen/mocs_compilation.cpp.o
+[35/58] Building CXX object src/server/CMakeFiles/palletizing_server_runtime.dir/robot_configuration.cpp.o
+[36/58] Linking CXX static library src/server/libpalletizing_server_runtime.a
+[37/58] Automatic MOC for target palletizing_auth
+[38/58] Building CXX object src/server/CMakeFiles/palletizing_auth.dir/palletizing_auth_autogen/mocs_compilation.cpp.o
+[39/58] Building CXX object src/server/CMakeFiles/palletizing_auth.dir/auth_crypto.cpp.o
+[40/58] Building CXX object tools/scenario_runner/CMakeFiles/capabilities_probe.dir/capabilities_probe.cpp.o
+[41/58] Building CXX object src/server/CMakeFiles/palletizing_auth.dir/auth_manager.cpp.o
+[42/58] Building CXX object src/server/CMakeFiles/palletizing_auth.dir/auth_services.cpp.o
+[43/58] Linking CXX static library src/server/libpalletizing_auth.a
+[44/58] Automatic MOC for target palletizing_service
+[45/58] Building CXX object src/server/CMakeFiles/palletizing_service.dir/palletizing_service_autogen/mocs_compilation.cpp.o
+[46/58] Linking CXX executable bin/capabilities_probe
+[47/58] Building CXX object src/server/CMakeFiles/palletizing_service.dir/robot_catalog.cpp.o
+[48/58] Building CXX object src/server/CMakeFiles/palletizing_service.dir/robot_service.cpp.o
+[49/58] Building CXX object src/server/CMakeFiles/palletizing_service.dir/recipe_service.cpp.o
+[50/58] Building CXX object src/server/CMakeFiles/palletizing_service.dir/recipe_catalog.cpp.o
+[51/58] Building CXX object src/server/CMakeFiles/palletizing_service.dir/history_query.cpp.o
+[52/58] Building CXX object src/server/CMakeFiles/palletizing_service.dir/history_catalog.cpp.o
+[53/58] Building CXX object src/server/CMakeFiles/palletizing_service.dir/history_service.cpp.o
+[54/58] Linking CXX static library src/server/libpalletizing_service.a
+[55/58] Automatic MOC for target palletizing_server
+[56/58] Building CXX object src/server/CMakeFiles/palletizing_server.dir/palletizing_server_autogen/mocs_compilation.cpp.o
+[57/58] Building CXX object src/server/CMakeFiles/palletizing_server.dir/main.cpp.o
+[58/58] Linking CXX executable bin/palletizing_server

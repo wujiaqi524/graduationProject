@@ -36,16 +36,6 @@ public:
     grpc::Status AcknowledgeAlarm(grpc::ServerContext* context,const v1::AcknowledgeAlarmRequest*,v1::AcknowledgeAlarmResponse*) override {return guardedUnavailable(auth_,context,"/palletizing.v1.AlarmService/AcknowledgeAlarm");}
 private: AuthManager& auth_;
 };
-class ProtectedHistoryService final : public v1::HistoryService::Service {
-public:
-    explicit ProtectedHistoryService(AuthManager& auth):auth_(auth){}
-    grpc::Status QueryEvents(grpc::ServerContext* context,const v1::QueryEventsRequest*,v1::QueryEventsResponse*) override {return guardedUnavailable(auth_,context,"/palletizing.v1.HistoryService/QueryEvents");}
-    grpc::Status QueryTelemetry(grpc::ServerContext* context,const v1::QueryTelemetryRequest*,v1::QueryTelemetryResponse*) override {return guardedUnavailable(auth_,context,"/palletizing.v1.HistoryService/QueryTelemetry");}
-    grpc::Status QueryAudit(grpc::ServerContext* context,const v1::QueryAuditRequest*,v1::QueryAuditResponse*) override {return guardedUnavailable(auth_,context,"/palletizing.v1.HistoryService/QueryAudit");}
-    grpc::Status QueryProduction(grpc::ServerContext* context,const v1::QueryProductionRequest*,v1::QueryProductionResponse*) override {return guardedUnavailable(auth_,context,"/palletizing.v1.HistoryService/QueryProduction");}
-    grpc::Status GetProductionStatistics(grpc::ServerContext* context,const v1::GetProductionStatisticsRequest*,v1::ProductionStatistics*) override {return guardedUnavailable(auth_,context,"/palletizing.v1.HistoryService/GetProductionStatistics");}
-private: AuthManager& auth_;
-};
 class ProtectedSimulatorService final : public v1::SimulatorService::Service {
 public:
     explicit ProtectedSimulatorService(AuthManager& auth):auth_(auth){}

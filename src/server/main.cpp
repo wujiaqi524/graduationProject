@@ -1,5 +1,6 @@
 #include "server/robot_service.h"
 #include "server/recipe_service.h"
+#include "server/history_service.h"
 #include "server/auth_services.h"
 #include "server/runtime_config.h"
 #include "server/structured_logger.h"
@@ -114,7 +115,8 @@ int main(int argc, char** argv) {
     palletizing::RecipeService recipeService(recipeCatalog);
     palletizing::ProtectedTaskService taskService(authentication);
     palletizing::ProtectedAlarmService alarmService(authentication);
-    palletizing::ProtectedHistoryService historyService(authentication);
+    palletizing::HistoryCatalog historyCatalog(authentication);
+    palletizing::HistoryService historyService(historyCatalog,authentication);
     palletizing::ProtectedSimulatorService simulatorService(authentication);
     grpc::ServerBuilder builder;
     builder.SetSyncServerOption(grpc::ServerBuilder::NUM_CQS, 1);

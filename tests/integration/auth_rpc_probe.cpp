@@ -19,8 +19,10 @@ std::string call(const char* method,const Request& request,Reply* reply,const st
     context.AddMetadata("x-user-role","ADMIN");context.AddMetadata("x-user-id","forged-administrator");
     if(!token.empty())context.AddMetadata("authorization","Bearer "+token);
     if(duplicate)context.AddMetadata("authorization","Bearer "+token);
+    const auto started=std::chrono::steady_clock::now();
     const auto status=fn(&context,request,reply);
-    if(status.error_code()!=expected)throw std::runtime_error(std::string(method)+" expected code="+std::to_string(expected)+" actual="+std::to_string(status.error_code())+" "+status.error_message());
+    const auto elapsed=std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::steady_clock::now()-started).count();
+    if(status.error_code()!=expected)throw std::runtime_error(std::string(method)+" expected code="+std::to_string(expected)+" actual="+std::to_string(status.error_code())+" elapsed_ms="+std::to_string(elapsed)+" "+status.error_message());
     ++checks;
     if(!status.ok()) {
         const auto& metadata=context.GetServerTrailingMetadata();const auto found=metadata.find("palletizing-error-bin");
@@ -80,10 +82,10 @@ int main(int argc,char** argv) {
             {v1::GetCommandResultRequest request;v1::GetCommandResultResponse reply;RPC(tasks,GetCommandResult,request,reply,token,readCode);}
             {v1::ListAlarmsRequest request;v1::ListAlarmsResponse reply;RPC(alarms,ListAlarms,request,reply,token,readCode);}
             {v1::AcknowledgeAlarmRequest request;v1::AcknowledgeAlarmResponse reply;RPC(alarms,AcknowledgeAlarm,request,reply,token,operateCode);}
-            {v1::QueryEventsRequest request;v1::QueryEventsResponse reply;RPC(history,QueryEvents,request,reply,token,readCode);}
+            {v1::QueryEventsRequest request;v1::QueryEventsResponse reply;RPC(history,QueryEvents,request,reply,token,role==3?Code::UNAUTHENTICATED:Code::OK);}
             {v1::QueryTelemetryRequest request;v1::QueryTelemetryResponse reply;RPC(history,QueryTelemetry,request,reply,token,readCode);}
-            {v1::QueryAuditRequest request;v1::QueryAuditResponse reply;RPC(history,QueryAudit,request,reply,token,readCode);}
-            {v1::QueryProductionRequest request;v1::QueryProductionResponse reply;RPC(history,QueryProduction,request,reply,token,readCode);}
+            {v1::QueryAuditRequest request;v1::QueryAuditResponse reply;RPC(history,QueryAudit,request,reply,token,role==3?Code::UNAUTHENTICATED:Code::OK);}
+            {v1::QueryProductionRequest request;v1::QueryProductionResponse reply;RPC(history,QueryProduction,request,reply,token,role==3?Code::UNAUTHENTICATED:Code::OK);}
             {v1::GetProductionStatisticsRequest request;v1::ProductionStatistics reply;RPC(history,GetProductionStatistics,request,reply,token,readCode);}
             {v1::LoadScenarioRequest request;v1::MutationResult reply;RPC(simulator,LoadScenario,request,reply,token,adminCode);}
             {v1::InjectFaultRequest request;v1::MutationResult reply;RPC(simulator,InjectFault,request,reply,token,adminCode);}

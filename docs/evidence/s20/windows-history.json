@@ -1,0 +1,23 @@
+{
+  "phase": "complete",
+  "checks": 104,
+  "checks_description": [
+    "real RPC mutations traced by authenticated actor, target and request_id; public before/after values and safe user flags",
+    "all three roles read; anonymous/forged/revoked/disabled sessions rejected",
+    "time [from,to), robot/task separation, event lower bound, cursor binding and tamper rejection",
+    "interleaved SQL fixture appends excluded by event/production page watermarks; fresh query includes them; restart preserves sessions, audit and cursor",
+    "SQLite integrity and foreign keys; five production rows are SQL fixtures, task engine not implemented"
+  ],
+  "task_engine_implemented": false,
+  "ready": {
+    "auth_initialized": true,
+    "database": "C:/Users/HC2026~1/AppData/Local/Temp/历史查询 audit 8n4awy20/history.db",
+    "endpoint": "127.0.0.1:57551",
+    "event": "server_ready",
+    "journal_mode": "wal",
+    "log_file": "C:/Users/HC2026~1/AppData/Local/Temp/历史查询 audit 8n4awy20/history.jsonl",
+    "robots": 2,
+    "schema_version": 1,
+    "version": "0.1.0"
+  }
+}

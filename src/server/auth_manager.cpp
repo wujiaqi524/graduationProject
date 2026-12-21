@@ -54,6 +54,9 @@ v1::UserInfo userInfo(const QVariantMap& row) {
     info.set_display_name(row["display_name"].toString().toStdString());info.set_role(protoRole(row["role"].toString()));
     info.set_enabled(row["enabled"].toBool());info.set_auth_version(row["auth_version"].toULongLong());info.set_version(row["version"].toULongLong());return info;
 }
+QJsonObject securitySummary(const v1::UserInfo& user) {
+    return {{"role",roleName(user.role())},{"enabled",user.enabled()},{"auth_version",QString::number(user.auth_version())},{"version",QString::number(user.version())}};
+}
 bool requestIdValid(const std::string& id) {
     if(id.empty()||id.size()>128)return false;
     for(const unsigned char c:id)if(!((c>='a'&&c<='z')||(c>='A'&&c<='Z')||(c>='0'&&c<='9')||c=='_'||c=='.'||c==':'||c=='-'))return false;
@@ -327,7 +330,7 @@ AuthResult AuthManager::createUser(const RpcIdentity& identity,const v1::CreateU
     return work([this,identity,request,fingerprints,salt,hash](QSqlDatabase& db) {
         const auto checked=checkedUser(db,identity,kCreate);if(checked["code"].toInt()!=0)return response(checked);
         const auto actor=checked["user"].toMap()["user_id"].toString();const auto cached=replay(db,actor,request.context().request_id(),kCreate,fingerprints);if(cached.found)return response(cached.body);
-        const auto id=QUuid::createUuid().toString(QUuid::WithoutBraces);QVariantMap result;
+        const auto id=QUuid::createUuid().toString(QUuid::WithoutBraces);QVariantMap result;QJsonObject auditFields;
         auto existing=sql(db,"SELECT user_id FROM users WHERE username=? COLLATE NOCASE",{QString::fromStdString(request.username())});
         if(existing.next())result=envelope(Code::ALREADY_EXISTS,v1::BUSINESS_CODE_INVALID_ARGUMENT,"Username unavailable");
         else {
@@ -336,8 +339,10 @@ AuthResult AuthManager::createUser(const RpcIdentity& identity,const v1::CreateU
             auto q=sql(db,"SELECT "+userColumns+" FROM users WHERE user_id=?",{id});if(!q.next())throw StorageError{};
             v1::CreateUserResponse reply;*reply.mutable_user()=userInfo(userRow(q));mutation(reply.mutable_result(),id,1,now_(),request.context().request_id());
             result=envelope(Code::OK,v1::BUSINESS_CODE_OK,{},bytes(reply),id,1);
+            auditFields["after"]=securitySummary(reply.user());
         }
-        audit(db,actor,QString::fromStdString(request.context().request_id()),"USER_CREATE",static_cast<v1::BusinessCode>(result["business"].toInt()),{{"target_user_id",result["entity"].toString()}});
+        auditFields["target_user_id"]=result["entity"].toString();
+        audit(db,actor,QString::fromStdString(request.context().request_id()),"USER_CREATE",static_cast<v1::BusinessCode>(result["business"].toInt()),auditFields);
         storeResult(db,actor,request.context().request_id(),kCreate,keys_,fingerprints,result,now_());return response(result);
     });
 }
@@ -352,10 +357,10 @@ AuthResult AuthManager::updateUser(const RpcIdentity& identity,const v1::UpdateU
     return work([this,identity,request,fingerprints,salt,hash](QSqlDatabase& db) {
         const auto checked=checkedUser(db,identity,kUpdate);if(checked["code"].toInt()!=0)return response(checked);
         const auto actor=checked["user"].toMap()["user_id"].toString();const auto cached=replay(db,actor,request.context().request_id(),kUpdate,fingerprints);if(cached.found)return response(cached.body);
-        const auto id=QString::fromStdString(request.user_id());auto q=sql(db,"SELECT "+userColumns+" FROM users WHERE user_id=?",{id});QVariantMap result;
+        const auto id=QString::fromStdString(request.user_id());auto q=sql(db,"SELECT "+userColumns+" FROM users WHERE user_id=?",{id});QVariantMap result;QJsonObject auditFields{{"target_user_id",id},{"password_changed",false}};
         if(!q.next())result=envelope(Code::NOT_FOUND,v1::BUSINESS_CODE_NOT_FOUND,"User not found");
         else {
-            auto row=userRow(q);const auto version=row["version"].toLongLong();const auto authVersion=row["auth_version"].toLongLong();
+            auto row=userRow(q);auditFields["before"]=securitySummary(userInfo(row));const auto version=row["version"].toLongLong();const auto authVersion=row["auth_version"].toLongLong();
             const auto role=request.has_role()?roleName(request.role()):row["role"].toString();const bool enabled=request.has_enabled()?request.enabled():row["enabled"].toBool();
             const bool authChanged=request.has_new_password() || role!=row["role"].toString() || enabled!=row["enabled"].toBool();
             bool lastAdmin=false;
@@ -373,9 +378,10 @@ AuthResult AuthManager::updateUser(const RpcIdentity& identity,const v1::UpdateU
                 auto updated=sql(db,"SELECT "+userColumns+" FROM users WHERE user_id=?",{id});if(!updated.next())throw StorageError{};
                 v1::UpdateUserResponse reply;*reply.mutable_user()=userInfo(userRow(updated));mutation(reply.mutable_result(),id,quint64(version+1),now_(),request.context().request_id());
                 result=envelope(Code::OK,v1::BUSINESS_CODE_OK,{},bytes(reply),id,quint64(version+1));
+                auditFields["after"]=securitySummary(reply.user());auditFields["password_changed"]=request.has_new_password();auditFields["display_name_changed"]=request.has_display_name()&&QString::fromStdString(request.display_name())!=row["display_name"].toString();
             }
         }
-        audit(db,actor,QString::fromStdString(request.context().request_id()),"USER_UPDATE",static_cast<v1::BusinessCode>(result["business"].toInt()),{{"target_user_id",id}});
+        audit(db,actor,QString::fromStdString(request.context().request_id()),"USER_UPDATE",static_cast<v1::BusinessCode>(result["business"].toInt()),auditFields);
         storeResult(db,actor,request.context().request_id(),kUpdate,keys_,fingerprints,result,now_());return response(result);
     });
 }

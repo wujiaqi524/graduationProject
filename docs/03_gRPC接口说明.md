@@ -1,10 +1,10 @@
 # gRPC接口基线 V0.2（S13）
 
-`proto/palletizing/v1/types.proto` 为公共消息，`robot.proto` 保留既有能力查询并扩展设备接口，`management.proto` 定义账号/配方/任务/报警/历史/仿真。共8服务、30方法。S19已实现设备3方法、账号6方法和配方4方法，合计13方法；其余17个业务处理器鉴权后返回UNIMPLEMENTED。features只公布已实现能力。
+`proto/palletizing/v1/types.proto` 为公共消息，`robot.proto` 保留既有能力查询并扩展设备接口，`management.proto` 定义账号/配方/任务/报警/历史/仿真。共8服务、30方法。S20已实现设备3方法、账号6方法、配方4方法及历史3方法，合计16方法；其余14个业务处理器鉴权后返回UNIMPLEMENTED。features只公布已实现能力。
 
 ## 调用、错误与兼容
 
-传输：gRPC一元及服务端流。生产连接TLS与Bearer会话；当前开发版只允许回环、无TLS；能力发现匿名，Auth/User、设备清单/元数据及RecipeService已实现，其他业务方法鉴权后返回UNIMPLEMENTED。请求设置deadline；样例一元默认2秒。Query分页默认50、范围1—200，非法范围返回INVALID_ARGUMENT；page_token为服务端不透明游标，绑定筛选、排序、用户与首批水位，不接受客户端SQL。时间区间[from,to)使用UTC毫秒，反向/负值拒绝，缺省表示单边无界；实际性能时间使用单调时钟。
+传输：gRPC一元及服务端流。生产连接TLS与Bearer会话；当前开发版只允许回环、无TLS；能力发现匿名，Auth/User、设备清单/元数据、RecipeService及三类历史查询已实现，其他业务方法鉴权后返回UNIMPLEMENTED。请求设置deadline；样例一元默认2秒。Query分页默认50、范围1—200，非法范围返回INVALID_ARGUMENT；page_token为服务端不透明游标，绑定筛选、排序、用户与首批水位，不接受客户端SQL。时间区间[from,to)使用UTC毫秒，反向/负值拒绝，缺省表示单边无界；实际性能时间使用单调时钟。
 
 成功返回对应消息，MutationResult.code=OK。拒绝使用非OK gRPC状态，尾部`palletizing-error-bin`可携带序列化ErrorDetail；客户端即使没有详情也必须处理状态，不从消息文本解析业务码。任务指令结果查询作用域只来自当前会话用户。
 
@@ -92,3 +92,12 @@ Robot.ListRobots授权后现返回真实清单；Robot.UpdateRobotMetadata授权
 历史GetRecipe(version)的parameters/创建时间来自对应不可变参数行，name/archived/metadata_version为当前配方元数据；任务创建时的名称/参数/版本由独立快照冻结。Save/Archive使用非秘密SHA256规范指纹，版本、回执与审计同事务。列表为索引定位+LIMIT，签名游标绑定用户/页大小/归档筛选/库修订，数据改变要求重新分页。
 
 任务快照编码辅助函数与SQL合成任务行已验证，不代表Task.Create或任务引擎实现。S17/S18原授权UNIMPLEMENTED测试按新配方实现调整为成功/输入拒绝，匿名和越权拒绝覆盖保留。
+
+
+## S20查询与审计实施
+
+QueryAudit、QueryEvents、QueryProduction已实现，三角色Read；QueryTelemetry与GetProductionStatistics尚未实现。新增特性history_audit/history_events/history_production。筛选的actor_id/request_id不授予身份；单页默认50、最大200，SQL定位+LIMIT，JSON原始载荷16KiB/行、整页预算512KiB，字节预算可能使实际条数低于page_size，始终以next_page_token判断结束。
+
+时间[from,to)非负，缺省端点无界，相等为空，反向拒绝。ID/request_id采用1—128字节公开ASCII资源字符集，空值为不限；已存在任务与设备不匹配拒绝。返回按log_id/event_seq/生产内部rowid提交序号升序，时间仅为筛选。签名游标绑定方法/用户/筛选/页大小/首批水位，页间新记录不混入，刷新可见；当前追加写入前提下生效，未来清理/VACUUM/换库需加入代次失效，不能永久复用旧游标。
+
+审计保存目标、主体、request_id、结果和公开前后值；账号只保存安全摘要及变化布尔值，配方保存完整公开参数。查询递归移除敏感字段，超长返回RESOURCE_EXHAUSTED，存储形态错误返回DATA_LOSS，SQL失败返回UNAVAILABLE；均附STORAGE_FAILURE业务码且不返回部分成功页。过滤不能识别任意自由文本中的秘密，生产者仍须只写允许字段。完整边界与复现命令见S20文档。

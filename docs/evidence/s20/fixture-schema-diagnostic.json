@@ -1,0 +1,8 @@
+{
+  "sqlite": "3.45.1",
+  "foreign_keys": true,
+  "statements": {
+    "ALTER TABLE business_events RENAME TO unavailable_events": "error in trigger task_pallet_target_immutable: no such column: NEW.source_task_id",
+    "DROP TABLE business_events": "accepted"
+  }
+}

@@ -43,7 +43,10 @@ AuthResult read(QSqlDatabase& db,const std::string& id,quint64 version,bool expl
     const auto value=row(q);if(forTask&&value.archived())return failure(Code::FAILED_PRECONDITION,v1::BUSINESS_CODE_INVALID_STATE,"Archived recipe cannot create new tasks");
     return successful(value);
 }
-QJsonObject label(const v1::RecipeVersion& recipe){return {{"recipe_id",QString::fromStdString(recipe.recipe_id())},{"parameter_version",QString::number(recipe.version())},{"metadata_version",QString::number(recipe.metadata_version())},{"archived",recipe.archived()}};}
+QJsonObject label(const v1::RecipeVersion& recipe){
+    const auto& p=recipe.parameters();QJsonObject parameters{{"box_length_mm",p.box_length_mm()},{"box_width_mm",p.box_width_mm()},{"box_height_mm",p.box_height_mm()},{"pallet_length_mm",p.pallet_length_mm()},{"pallet_width_mm",p.pallet_width_mm()},{"boxes_per_layer",int(p.boxes_per_layer())},{"default_layers",int(p.default_layers())},{"max_height_mm",p.max_height_mm()},{"cycle_ms",int(p.cycle_ms())},{"rotate_boxes",p.rotate_boxes()}};
+    return {{"recipe_id",QString::fromStdString(recipe.recipe_id())},{"name",QString::fromStdString(recipe.name())},{"parameters",parameters},{"parameter_version",QString::number(recipe.version())},{"metadata_version",QString::number(recipe.metadata_version())},{"archived",recipe.archived()}};
+}
 }
 bool validRecipeParameters(const v1::RecipeParameters& p){
     if(p.boxes_per_layer()>1000000||p.default_layers()>10000||p.cycle_ms()>600000)return false;
@@ -103,7 +106,7 @@ AuthResult RecipeCatalog::archive(const RpcIdentity& identity,const v1::ArchiveR
         if(current.archived())return PublicMutation{failure(Code::FAILED_PRECONDITION,v1::BUSINESS_CODE_INVALID_STATE,"Recipe already archived",id,current.metadata_version()),{{"before",before}},{}};
         const auto generation=revision(db);if(current.metadata_version()>=quint64(std::numeric_limits<qint64>::max())||generation==std::numeric_limits<qint64>::max())return PublicMutation{failure(Code::FAILED_PRECONDITION,v1::BUSINESS_CODE_INVALID_STATE,"Recipe version exhausted",id,current.metadata_version()),{{"before",before}},{}};
         checkedQuery(db,"UPDATE recipes SET archived=1,version=version+1 WHERE recipe_id=?",{id});advance(db,generation);v1::MutationResult result;result.set_entity_id(request.recipe_id());result.set_latest_version(current.metadata_version()+1);result.set_server_time_utc_ms(time);result.set_request_id(request.context().request_id());result.set_code(v1::BUSINESS_CODE_OK);
-        auto reply=successful(result);reply.entity=request.recipe_id();reply.version=current.metadata_version()+1;return PublicMutation{reply,{{"before",before},{"archived",true}},{}};
+        auto reply=successful(result);reply.entity=request.recipe_id();reply.version=current.metadata_version()+1;auto after=current;after.set_archived(true);after.set_metadata_version(current.metadata_version()+1);return PublicMutation{reply,{{"before",before},{"after",label(after)}},{}};
     },valid);
 }
 QString encodeRecipeSnapshot(const v1::RecipeVersion& snapshot){

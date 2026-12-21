@@ -1,0 +1,12 @@
+[1/15] Automatic MOC for target auth_rpc_probe
+[2/14] Automatic MOC for target palletizing_service
+[3/13] Building CXX object src/server/CMakeFiles/palletizing_service.dir/history_catalog.cpp.o
+[4/13] Linking CXX static library src/server/libpalletizing_service.a
+[5/13] Linking CXX executable bin/palletizing_server
+[6/13] Building CXX object tests/CMakeFiles/auth_rpc_probe.dir/integration/auth_rpc_probe.cpp.o
+[7/13] Linking CXX executable bin/robot_catalog_test
+[8/13] Linking CXX executable bin/auth_rpc_probe
+[9/13] Linking CXX executable bin/recipe_catalog_test
+[10/13] Automatic MOC for target history_catalog_test
+[11/12] Building CXX object tests/CMakeFiles/history_catalog_test.dir/unit/history_catalog_test.cpp.o
+[12/12] Linking CXX executable bin/history_catalog_test
