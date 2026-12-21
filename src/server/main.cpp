@@ -1,4 +1,5 @@
 #include "server/robot_service.h"
+#include "server/recipe_service.h"
 #include "server/auth_services.h"
 #include "server/runtime_config.h"
 #include "server/structured_logger.h"
@@ -109,7 +110,8 @@ int main(int argc, char** argv) {
     palletizing::RobotService service(authentication,catalog);
     palletizing::AuthService authService(authentication);
     palletizing::UserService userService(authentication);
-    palletizing::ProtectedRecipeService recipeService(authentication);
+    palletizing::RecipeCatalog recipeCatalog(authentication);
+    palletizing::RecipeService recipeService(recipeCatalog);
     palletizing::ProtectedTaskService taskService(authentication);
     palletizing::ProtectedAlarmService alarmService(authentication);
     palletizing::ProtectedHistoryService historyService(authentication);

@@ -1,10 +1,10 @@
 # gRPC接口基线 V0.2（S13）
 
-`proto/palletizing/v1/types.proto` 为公共消息，`robot.proto` 保留既有能力查询并扩展设备接口，`management.proto` 定义账号/配方/任务/报警/历史/仿真。共8服务、30方法。S18已实现GetCapabilities/ListRobots/UpdateRobotMetadata及Auth/User共6个账号RPC，合计9方法；其余21个业务处理器鉴权后返回UNIMPLEMENTED。features只公布已实现能力。
+`proto/palletizing/v1/types.proto` 为公共消息，`robot.proto` 保留既有能力查询并扩展设备接口，`management.proto` 定义账号/配方/任务/报警/历史/仿真。共8服务、30方法。S19已实现设备3方法、账号6方法和配方4方法，合计13方法；其余17个业务处理器鉴权后返回UNIMPLEMENTED。features只公布已实现能力。
 
 ## 调用、错误与兼容
 
-传输：gRPC一元及服务端流。生产连接TLS与Bearer会话；当前开发版只允许回环、无TLS；能力发现匿名，Auth/User及设备清单/元数据已实现，其他业务方法鉴权后返回UNIMPLEMENTED。请求设置deadline；样例一元默认2秒。Query分页默认50、范围1—200，非法范围返回INVALID_ARGUMENT；page_token为服务端不透明游标，绑定筛选、排序、用户与首批水位，不接受客户端SQL。时间区间[from,to)使用UTC毫秒，反向/负值拒绝，缺省表示单边无界；实际性能时间使用单调时钟。
+传输：gRPC一元及服务端流。生产连接TLS与Bearer会话；当前开发版只允许回环、无TLS；能力发现匿名，Auth/User、设备清单/元数据及RecipeService已实现，其他业务方法鉴权后返回UNIMPLEMENTED。请求设置deadline；样例一元默认2秒。Query分页默认50、范围1—200，非法范围返回INVALID_ARGUMENT；page_token为服务端不透明游标，绑定筛选、排序、用户与首批水位，不接受客户端SQL。时间区间[from,to)使用UTC毫秒，反向/负值拒绝，缺省表示单边无界；实际性能时间使用单调时钟。
 
 成功返回对应消息，MutationResult.code=OK。拒绝使用非OK gRPC状态，尾部`palletizing-error-bin`可携带序列化ErrorDetail；客户端即使没有详情也必须处理状态，不从消息文本解析业务码。任务指令结果查询作用域只来自当前会话用户。
 
@@ -83,3 +83,12 @@ Login为认证例外，无MutationContext，不重放含token回执。Logout按�
 RobotCapability原字段1—5保持；追加axes=6、mode=7、metadata_version=8；AxisDefinition字段axis_id=1、kind=2。GetCapabilities发现/筛选当前配置中的稳定ID并读取数据库最新标签，未知ID返回NOT_FOUND。ListRobots三角色可读，UpdateRobotMetadata仅管理员，成功修改metadata version+1并持久化SHA256幂等结果；账号变更仍用HMAC。字段号测试与S17保留探针的真实通信验证扩展兼容。
 
 Robot.ListRobots授权后现返回真实清单；Robot.UpdateRobotMetadata授权后校验输入并执行编辑，不再返回UNIMPLEMENTED。GetRobotSnapshot与SubscribeRobot仍未实现运行状态/推流；S17历史485项断言对应当时状态，S18回归探针按新增实现调整预期，实际断言数以evidence/s18为准。分组分页绑定登记库修订，变化后要求重新分页；命令重放返回提交时结果，不能当成最新设备状态。
+
+
+## S19配方实施
+
+四个RecipeService方法已实现。新建SaveRecipe不带recipe_id/expected_version；编辑需ID及当前metadata_version，服务端插入新参数版本并递增元数据版本。Archive只递增metadata_version，不删除参数行。管理员/操作员可写，只读用户只读；归档后默认列表隐藏，历史版本可查，新任务快照来源拒绝已归档配方。
+
+历史GetRecipe(version)的parameters/创建时间来自对应不可变参数行，name/archived/metadata_version为当前配方元数据；任务创建时的名称/参数/版本由独立快照冻结。Save/Archive使用非秘密SHA256规范指纹，版本、回执与审计同事务。列表为索引定位+LIMIT，签名游标绑定用户/页大小/归档筛选/库修订，数据改变要求重新分页。
+
+任务快照编码辅助函数与SQL合成任务行已验证，不代表Task.Create或任务引擎实现。S17/S18原授权UNIMPLEMENTED测试按新配方实现调整为成功/输入拒绝，匿名和越权拒绝覆盖保留。

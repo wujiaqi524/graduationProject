@@ -19,15 +19,6 @@ public:
     grpc::Status UpdateUser(grpc::ServerContext*,const v1::UpdateUserRequest*,v1::UpdateUserResponse*) override;
 private: AuthManager& auth_;
 };
-class ProtectedRecipeService final : public v1::RecipeService::Service {
-public:
-    explicit ProtectedRecipeService(AuthManager& auth):auth_(auth){}
-    grpc::Status ListRecipes(grpc::ServerContext* context,const v1::ListRecipesRequest*,v1::ListRecipesResponse*) override {return guardedUnavailable(auth_,context,"/palletizing.v1.RecipeService/ListRecipes");}
-    grpc::Status GetRecipe(grpc::ServerContext* context,const v1::GetRecipeRequest*,v1::RecipeVersion*) override {return guardedUnavailable(auth_,context,"/palletizing.v1.RecipeService/GetRecipe");}
-    grpc::Status SaveRecipe(grpc::ServerContext* context,const v1::SaveRecipeRequest*,v1::SaveRecipeResponse*) override {return guardedUnavailable(auth_,context,"/palletizing.v1.RecipeService/SaveRecipe");}
-    grpc::Status ArchiveRecipe(grpc::ServerContext* context,const v1::ArchiveRecipeRequest*,v1::MutationResult*) override {return guardedUnavailable(auth_,context,"/palletizing.v1.RecipeService/ArchiveRecipe");}
-private: AuthManager& auth_;
-};
 class ProtectedTaskService final : public v1::TaskService::Service {
 public:
     explicit ProtectedTaskService(AuthManager& auth):auth_(auth){}

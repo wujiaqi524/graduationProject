@@ -1,0 +1,14 @@
+{
+  "config/examples/recipes.json": "88e1b82ea198f00ef7a8bee92ea51c2b55cee1c9d98af0dd2582d0afe522bd4b",
+  "src/server/auth_manager.cpp": "f9f93a3104acb66bbdaef6ab9454cf9988b40b4c8e2492c6241d23a7505a20a3",
+  "src/server/auth_manager.h": "3bcf64a2544749e28121482adcbb9ed4a5ad73976921e1d4f3c5f2e1be8e6295",
+  "src/server/main.cpp": "0555fb5abdc655f093e9f4dc9ff916ebf4e066deda599cc7b7349b2e178c72d4",
+  "src/server/recipe_catalog.cpp": "2588faf3b7b6f616fef0da3f2b7bc56f427f9a79771f6a9a32c13a815c52fb60",
+  "src/server/recipe_catalog.h": "888b463c0f25076eb7b07577cf329e2f2820f35191ec9eaa889b387bcec11170",
+  "src/server/recipe_service.cpp": "07df6d0af16eadcce443399700a53938e4ba1c5e9be82b91ae2dbd3b9d82f3d8",
+  "src/server/recipe_service.h": "a71584fc51faf0c11549387f5792e0d04d9dee43daa7379daab49ebfcd1987eb",
+  "src/server/robot_catalog.cpp": "bbdfe7a6158a56346524fc4a84069dcee56cd8df4f9a667914fa7782754f3aee",
+  "tests/integration/recipe_process.py": "41813fdb0a6bb93b6d122d23d81c801d48523b88b9d959e0895863995922c2d3",
+  "tests/integration/recipe_rpc_probe.cpp": "fe95b4b70eba3233d04008ab0b8f9f12df9febbae77c7296b8c525c6ce24975f",
+  "tests/unit/recipe_catalog_test.cpp": "51f2c8068b146cf1f5c7ea7bbb5965dcd31687a95827d0638e2cef0a7970451e"
+}

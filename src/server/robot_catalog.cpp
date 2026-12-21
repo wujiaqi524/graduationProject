@@ -75,7 +75,7 @@ AuthResult RobotCatalog::capabilities(const v1::GetCapabilitiesRequest& request)
                     else throw DatabaseFailure{};
                 }
             }
-            for(const auto* feature:{"get_capabilities","simulated_identity","auth_sessions","user_management","robot_registry","robot_list","robot_metadata"})response.add_features(feature);
+            for(const auto* feature:{"get_capabilities","simulated_identity","auth_sessions","user_management","robot_registry","robot_list","robot_metadata","recipe_versions"})response.add_features(feature);
             return RuntimeResult::success(QByteArray::fromStdString(response.SerializeAsString()));
         }catch(const DatabaseFailure&){return storageFailure();}
     },DatabaseWorkMode::ReadOnly).get();

@@ -69,10 +69,10 @@ int main(int argc,char** argv) {
             {v1::ListRobotsRequest request;v1::ListRobotsResponse reply;RPC(robots,ListRobots,request,reply,token,role==3?Code::UNAUTHENTICATED:Code::OK);}
             {v1::GetRobotSnapshotRequest request;v1::RobotSnapshot reply;RPC(robots,GetRobotSnapshot,request,reply,token,readCode);}
             {v1::UpdateRobotMetadataRequest request;v1::UpdateRobotMetadataResponse reply;RPC(robots,UpdateRobotMetadata,request,reply,token,role==3?Code::UNAUTHENTICATED:role==0?Code::INVALID_ARGUMENT:Code::PERMISSION_DENIED);}
-            {v1::ListRecipesRequest request;v1::ListRecipesResponse reply;RPC(recipes,ListRecipes,request,reply,token,readCode);}
-            {v1::GetRecipeRequest request;v1::RecipeVersion reply;RPC(recipes,GetRecipe,request,reply,token,readCode);}
-            {v1::SaveRecipeRequest request;v1::SaveRecipeResponse reply;RPC(recipes,SaveRecipe,request,reply,token,operateCode);}
-            {v1::ArchiveRecipeRequest request;v1::MutationResult reply;RPC(recipes,ArchiveRecipe,request,reply,token,operateCode);}
+            {v1::ListRecipesRequest request;v1::ListRecipesResponse reply;RPC(recipes,ListRecipes,request,reply,token,role==3?Code::UNAUTHENTICATED:Code::OK);}
+            {v1::GetRecipeRequest request;v1::RecipeVersion reply;RPC(recipes,GetRecipe,request,reply,token,role==3?Code::UNAUTHENTICATED:Code::INVALID_ARGUMENT);}
+            {v1::SaveRecipeRequest request;v1::SaveRecipeResponse reply;RPC(recipes,SaveRecipe,request,reply,token,role==3?Code::UNAUTHENTICATED:role==2?Code::PERMISSION_DENIED:Code::INVALID_ARGUMENT);}
+            {v1::ArchiveRecipeRequest request;v1::MutationResult reply;RPC(recipes,ArchiveRecipe,request,reply,token,role==3?Code::UNAUTHENTICATED:role==2?Code::PERMISSION_DENIED:Code::INVALID_ARGUMENT);}
             {v1::CreateTaskRequest request;v1::CreateTaskResponse reply;RPC(tasks,CreateTask,request,reply,token,operateCode);}
             {v1::ExecuteTaskCommandRequest request;v1::ExecuteTaskCommandResponse reply;RPC(tasks,ExecuteTaskCommand,request,reply,token,operateCode);}
             {v1::GetTaskRequest request;v1::TaskSnapshot reply;RPC(tasks,GetTask,request,reply,token,readCode);}

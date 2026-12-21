@@ -1,0 +1,40 @@
+Internal ctest changing into directory: /home/zx/.cache/graduationProject/build-wsl-debug
+Test project /home/zx/.cache/graduationProject/build-wsl-debug
+      Start  1: sqlite_process_reopen
+ 1/17 Test  #1: sqlite_process_reopen ............   Passed    0.34 sec
+      Start  2: server_invalid_endpoint
+ 2/17 Test  #2: server_invalid_endpoint ..........   Passed    0.07 sec
+      Start  3: chart_render
+ 3/17 Test  #3: chart_render .....................   Passed    0.48 sec
+      Start  4: rpc_and_client_smoke
+ 4/17 Test  #4: rpc_and_client_smoke .............   Passed    3.95 sec
+      Start  5: domain_rules
+ 5/17 Test  #5: domain_rules .....................   Passed    0.02 sec
+      Start  6: database_migrations
+ 6/17 Test  #6: database_migrations ..............   Passed    0.22 sec
+      Start  7: concurrent_migration_processes
+ 7/17 Test  #7: concurrent_migration_processes ...   Passed    0.29 sec
+      Start  8: protocol_contract
+ 8/17 Test  #8: protocol_contract ................   Passed    0.02 sec
+      Start  9: idempotency_policy_rules
+ 9/17 Test  #9: idempotency_policy_rules .........   Passed    0.02 sec
+      Start 10: server_runtime_unit
+10/17 Test #10: server_runtime_unit ..............   Passed    0.09 sec
+      Start 11: server_runtime_process
+11/17 Test #11: server_runtime_process ...........   Passed    0.70 sec
+      Start 12: authentication_unit
+12/17 Test #12: authentication_unit ..............   Passed    8.49 sec
+      Start 13: authentication_rpc_process
+13/17 Test #13: authentication_rpc_process .......   Passed    6.32 sec
+      Start 14: robot_catalog_unit
+14/17 Test #14: robot_catalog_unit ...............   Passed    1.67 sec
+      Start 15: robot_registry_rpc_process
+15/17 Test #15: robot_registry_rpc_process .......   Passed    4.55 sec
+      Start 16: recipe_catalog_unit
+16/17 Test #16: recipe_catalog_unit ..............   Passed    3.11 sec
+      Start 17: recipe_registry_rpc_process
+17/17 Test #17: recipe_registry_rpc_process ......   Passed    4.07 sec
+
+100% tests passed, 0 tests failed out of 17
+
+Total Test time (real) =  34.42 sec

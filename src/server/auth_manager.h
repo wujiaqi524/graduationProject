@@ -38,7 +38,7 @@ public:
     using PublicEdit=std::function<PublicMutation(QSqlDatabase&,const v1::UserInfo&,qint64)>;
     AuthResult queryAuthorized(const RpcIdentity&,const std::string& method,AuthorizedQuery);
     // For non-secret payloads only. Secret-bearing user commands keep their HMAC path.
-    AuthResult mutatePublic(const RpcIdentity&,const std::string& method,const v1::MutationContext&,const QByteArray& canonical,PublicEdit,bool validPayload=true);
+    AuthResult mutatePublic(const RpcIdentity&,const std::string& method,const v1::MutationContext&,const QByteArray& canonical,PublicEdit,bool validPayload=true,bool requireExpectedVersion=false);
     std::string signCursor(QJsonObject) const;
     bool decodeCursor(const std::string&,QJsonObject*) const;
     AuthResult listUsers(const RpcIdentity&,const v1::ListUsersRequest&);

@@ -1,0 +1,784 @@
+**********************************************************************
+** Visual Studio 2026 Developer PowerShell v18.8.2
+** Copyright (c) 2026 Microsoft Corporation
+**********************************************************************
+-- Running vcpkg install
+Detecting compiler hash for triplet x64-windows...
+-- Using %HTTP(S)_PROXY% in environment variables.
+Compiler found: D:/vs/vs2026/VC/Tools/MSVC/14.51.36231/bin/Hostx64/x64/cl.exe
+The following packages are already installed:
+  * abseil:x64-windows@20260107.1#3
+  * c-ares:x64-windows@1.34.9
+    grpc[core,codegen]:x64-windows@1.84.0#1
+    openssl:x64-windows@3.6.5#2
+    protobuf[core,libprotoc]:x64-windows@7.36.2#1
+  * re2:x64-windows@2025-11-05
+  * utf8-range:x64-windows@7.36.2
+  * vcpkg-cmake:x64-windows@2026-11-09
+  * vcpkg-cmake-config:x64-windows@2026-07-21
+  * vcpkg-cmake-get-vars:x64-windows@2025-05-29
+  * zlib:x64-windows@1.4
+protobuf provides CMake targets:
+
+  # this is heuristically generated, and may not be correct
+  find_package(protobuf CONFIG REQUIRED)
+  target_link_libraries(main PRIVATE protobuf::libupb protobuf::libprotoc protobuf::libprotobuf protobuf::libprotobuf-lite)
+
+protobuf provides pkg-config modules:
+
+  # Google's Data Interchange Format
+  protobuf-lite
+
+  # Google's Data Interchange Format
+  protobuf
+
+  # Google's Data Interchange Format
+  upb
+
+openssl is compatible with built-in CMake targets:
+
+  find_package(OpenSSL REQUIRED)
+  target_link_libraries(main PRIVATE OpenSSL::SSL)
+  target_link_libraries(main PRIVATE OpenSSL::Crypto)
+
+grpc provides CMake targets:
+
+  # this is heuristically generated, and may not be correct
+  find_package(gRPC CONFIG REQUIRED)
+  # note: 20 additional targets are not displayed.
+  target_link_libraries(main PRIVATE gRPC::gpr gRPC::grpc gRPC::grpc++ gRPC::grpc++_alts)
+
+All requested installations completed successfully in: 864 us
+-- Running vcpkg install - done
+-- Found OpenSSL: optimized;D:/graduationProject-deps/build/product-debug/vcpkg_installed/x64-windows/lib/libcrypto.lib;debug;D:/graduationProject-deps/build/product-debug/vcpkg_installed/x64-windows/debug/lib/libcrypto.lib (found version "3.6.5")
+-- Found OpenSSL: optimized;D:/graduationProject-deps/build/product-debug/vcpkg_installed/x64-windows/lib/libcrypto.lib;debug;D:/graduationProject-deps/build/product-debug/vcpkg_installed/x64-windows/debug/lib/libcrypto.lib (found version "3.6.5") found components: Crypto
+-- Could NOT find WrapVulkanHeaders (missing: Vulkan_INCLUDE_DIR) 
+-- Could NOT find WrapVulkanHeaders (missing: Vulkan_INCLUDE_DIR) 
+-- Configuring done (52.9s)
+-- Generating done (3.8s)
+-- Build files have been written to: D:/graduationProject-deps/build/product-debug
+[1/94] Generating generated/palletizing/v1/robot.pb.cc, generated/palletizing/v1/robot.pb.h, generated/palletizing/v1/robot.grpc.pb.cc, generated/palletizing/v1/robot.grpc.pb.h
+[2/94] Generating generated/palletizing/v1/types.pb.cc, generated/palletizing/v1/types.pb.h, generated/palletizing/v1/types.grpc.pb.cc, generated/palletizing/v1/types.grpc.pb.h
+[3/94] Automatic MOC for target palletizing_server_runtime
+[4/92] Automatic MOC for target sqlite_probe
+[5/90] Automatic MOC for target domain_test
+[6/88] Automatic MOC for target migration_test
+[7/86] Automatic MOC for target migration_probe
+[8/84] Automatic MOC for target server_runtime_test
+[9/82] Generating generated/palletizing/v1/management.pb.cc, generated/palletizing/v1/management.pb.h, generated/palletizing/v1/management.grpc.pb.cc, generated/palletizing/v1/management.grpc.pb.h
+[10/82] Building CXX object proto\CMakeFiles\palletizing_proto.dir\generated\palletizing\v1\types.pb.cc.obj
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\types.pb.cc(211): warning C4100: 'tc_table': 未引用的参数
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\types.pb.cc(193): warning C4100: 'class_data': 未引用的参数
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\types.pb.cc(193): note: 模板实例化上下文(最早的实例化上下文)为
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\types.pb.cc(244): note: 查看对正在编译的函数 模板 实例化“palletizing::v1::UserInfo::UserInfo<void>(google::protobuf::internal::ConstantInitialized,const google::protobuf::internal::ClassData *)”的引用
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\types.pb.cc(358): warning C4100: 'tc_table': 未引用的参数
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\types.pb.cc(340): warning C4100: 'class_data': 未引用的参数
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\types.pb.cc(340): note: 模板实例化上下文(最早的实例化上下文)为
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\types.pb.cc(391): note: 查看对正在编译的函数 模板 实例化“palletizing::v1::TimeRange::TimeRange<void>(google::protobuf::internal::ConstantInitialized,const google::protobuf::internal::ClassData *)”的引用
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\types.pb.cc(552): warning C4100: 'tc_table': 未引用的参数
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\types.pb.cc(534): warning C4100: 'class_data': 未引用的参数
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\types.pb.cc(534): note: 模板实例化上下文(最早的实例化上下文)为
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\types.pb.cc(585): note: 查看对正在编译的函数 模板 实例化“palletizing::v1::RobotInfo::RobotInfo<void>(google::protobuf::internal::ConstantInitialized,const google::protobuf::internal::ClassData *)”的引用
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\types.pb.cc(715): warning C4100: 'tc_table': 未引用的参数
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\types.pb.cc(697): warning C4100: 'class_data': 未引用的参数
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\types.pb.cc(697): note: 模板实例化上下文(最早的实例化上下文)为
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\types.pb.cc(748): note: 查看对正在编译的函数 模板 实例化“palletizing::v1::ResyncRequired::ResyncRequired<void>(google::protobuf::internal::ConstantInitialized,const google::protobuf::internal::ClassData *)”的引用
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\types.pb.cc(924): warning C4100: 'tc_table': 未引用的参数
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\types.pb.cc(906): warning C4100: 'class_data': 未引用的参数
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\types.pb.cc(906): note: 模板实例化上下文(最早的实例化上下文)为
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\types.pb.cc(957): note: 查看对正在编译的函数 模板 实例化“palletizing::v1::RecipeParameters::RecipeParameters<void>(google::protobuf::internal::ConstantInitialized,const google::protobuf::internal::ClassData *)”的引用
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\types.pb.cc(1141): warning C4100: 'tc_table': 未引用的参数
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\types.pb.cc(1123): warning C4100: 'class_data': 未引用的参数
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\types.pb.cc(1123): note: 模板实例化上下文(最早的实例化上下文)为
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\types.pb.cc(1174): note: 查看对正在编译的函数 模板 实例化“palletizing::v1::ProductionRecord::ProductionRecord<void>(google::protobuf::internal::ConstantInitialized,const google::protobuf::internal::ClassData *)”的引用
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\types.pb.cc(1288): warning C4100: 'tc_table': 未引用的参数
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\types.pb.cc(1270): warning C4100: 'class_data': 未引用的参数
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\types.pb.cc(1270): note: 模板实例化上下文(最早的实例化上下文)为
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\types.pb.cc(1321): note: 查看对正在编译的函数 模板 实例化“palletizing::v1::PalletTarget::PalletTarget<void>(google::protobuf::internal::ConstantInitialized,const google::protobuf::internal::ClassData *)”的引用
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\types.pb.cc(1433): warning C4100: 'tc_table': 未引用的参数
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\types.pb.cc(1415): warning C4100: 'class_data': 未引用的参数
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\types.pb.cc(1415): note: 模板实例化上下文(最早的实例化上下文)为
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\types.pb.cc(1466): note: 查看对正在编译的函数 模板 实例化“palletizing::v1::PageResult::PageResult<void>(google::protobuf::internal::ConstantInitialized,const google::protobuf::internal::ClassData *)”的引用
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\types.pb.cc(1585): warning C4100: 'tc_table': 未引用的参数
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\types.pb.cc(1567): warning C4100: 'class_data': 未引用的参数
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\types.pb.cc(1567): note: 模板实例化上下文(最早的实例化上下文)为
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\types.pb.cc(1618): note: 查看对正在编译的函数 模板 实例化“palletizing::v1::PageRequest::PageRequest<void>(google::protobuf::internal::ConstantInitialized,const google::protobuf::internal::ClassData *)”的引用
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\types.pb.cc(1773): warning C4100: 'tc_table': 未引用的参数
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\types.pb.cc(1755): warning C4100: 'class_data': 未引用的参数
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\types.pb.cc(1755): note: 模板实例化上下文(最早的实例化上下文)为
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\types.pb.cc(1806): note: 查看对正在编译的函数 模板 实例化“palletizing::v1::MutationResult::MutationResult<void>(google::protobuf::internal::ConstantInitialized,const google::protobuf::internal::ClassData *)”的引用
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\types.pb.cc(1925): warning C4100: 'tc_table': 未引用的参数
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\types.pb.cc(1907): warning C4100: 'class_data': 未引用的参数
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\types.pb.cc(1907): note: 模板实例化上下文(最早的实例化上下文)为
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\types.pb.cc(1958): note: 查看对正在编译的函数 模板 实例化“palletizing::v1::MutationContext::MutationContext<void>(google::protobuf::internal::ConstantInitialized,const google::protobuf::internal::ClassData *)”的引用
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\types.pb.cc(2085): warning C4100: 'tc_table': 未引用的参数
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\types.pb.cc(2067): warning C4100: 'class_data': 未引用的参数
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\types.pb.cc(2067): note: 模板实例化上下文(最早的实例化上下文)为
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\types.pb.cc(2118): note: 查看对正在编译的函数 模板 实例化“palletizing::v1::Heartbeat::Heartbeat<void>(google::protobuf::internal::ConstantInitialized,const google::protobuf::internal::ClassData *)”的引用
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\types.pb.cc(2273): warning C4100: 'tc_table': 未引用的参数
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\types.pb.cc(2255): warning C4100: 'class_data': 未引用的参数
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\types.pb.cc(2255): note: 模板实例化上下文(最早的实例化上下文)为
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\types.pb.cc(2306): note: 查看对正在编译的函数 模板 实例化“palletizing::v1::ErrorDetail::ErrorDetail<void>(google::protobuf::internal::ConstantInitialized,const google::protobuf::internal::ClassData *)”的引用
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\types.pb.cc(2397): warning C4100: 'tc_table': 未引用的参数
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\types.pb.cc(2380): warning C4100: 'class_data': 未引用的参数
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\types.pb.cc(2380): note: 模板实例化上下文(最早的实例化上下文)为
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\types.pb.cc(2430): note: 查看对正在编译的函数 模板 实例化“palletizing::v1::Empty::Empty<void>(google::protobuf::internal::ConstantInitialized,const google::protobuf::internal::ClassData *)”的引用
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\types.pb.cc(2596): warning C4100: 'tc_table': 未引用的参数
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\types.pb.cc(2578): warning C4100: 'class_data': 未引用的参数
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\types.pb.cc(2578): note: 模板实例化上下文(最早的实例化上下文)为
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\types.pb.cc(2629): note: 查看对正在编译的函数 模板 实例化“palletizing::v1::BusinessEvent::BusinessEvent<void>(google::protobuf::internal::ConstantInitialized,const google::protobuf::internal::ClassData *)”的引用
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\types.pb.cc(2756): warning C4100: 'tc_table': 未引用的参数
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\types.pb.cc(2738): warning C4100: 'class_data': 未引用的参数
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\types.pb.cc(2738): note: 模板实例化上下文(最早的实例化上下文)为
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\types.pb.cc(2789): note: 查看对正在编译的函数 模板 实例化“palletizing::v1::AxisPosition::AxisPosition<void>(google::protobuf::internal::ConstantInitialized,const google::protobuf::internal::ClassData *)”的引用
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\types.pb.cc(2978): warning C4100: 'tc_table': 未引用的参数
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\types.pb.cc(2960): warning C4100: 'class_data': 未引用的参数
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\types.pb.cc(2960): note: 模板实例化上下文(最早的实例化上下文)为
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\types.pb.cc(3011): note: 查看对正在编译的函数 模板 实例化“palletizing::v1::AuditEntry::AuditEntry<void>(google::protobuf::internal::ConstantInitialized,const google::protobuf::internal::ClassData *)”的引用
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\types.pb.cc(3210): warning C4100: 'tc_table': 未引用的参数
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\types.pb.cc(3192): warning C4100: 'class_data': 未引用的参数
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\types.pb.cc(3192): note: 模板实例化上下文(最早的实例化上下文)为
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\types.pb.cc(3243): note: 查看对正在编译的函数 模板 实例化“palletizing::v1::Alarm::Alarm<void>(google::protobuf::internal::ConstantInitialized,const google::protobuf::internal::ClassData *)”的引用
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\types.pb.cc(3407): warning C4100: 'tc_table': 未引用的参数
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\types.pb.cc(3389): warning C4100: 'class_data': 未引用的参数
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\types.pb.cc(3389): note: 模板实例化上下文(最早的实例化上下文)为
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\types.pb.cc(3440): note: 查看对正在编译的函数 模板 实例化“palletizing::v1::RecipeVersion::RecipeVersion<void>(google::protobuf::internal::ConstantInitialized,const google::protobuf::internal::ClassData *)”的引用
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\types.pb.cc(3596): warning C4100: 'tc_table': 未引用的参数
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\types.pb.cc(3578): warning C4100: 'class_data': 未引用的参数
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\types.pb.cc(3578): note: 模板实例化上下文(最早的实例化上下文)为
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\types.pb.cc(3629): note: 查看对正在编译的函数 模板 实例化“palletizing::v1::PalletProgress::PalletProgress<void>(google::protobuf::internal::ConstantInitialized,const google::protobuf::internal::ClassData *)”的引用
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\types.pb.cc(3776): warning C4100: 'tc_table': 未引用的参数
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\types.pb.cc(3758): warning C4100: 'class_data': 未引用的参数
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\types.pb.cc(3758): note: 模板实例化上下文(最早的实例化上下文)为
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\types.pb.cc(3809): note: 查看对正在编译的函数 模板 实例化“palletizing::v1::HistoryFilter::HistoryFilter<void>(google::protobuf::internal::ConstantInitialized,const google::protobuf::internal::ClassData *)”的引用
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\types.pb.cc(4016): warning C4100: 'tc_table': 未引用的参数
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\types.pb.cc(3998): warning C4100: 'class_data': 未引用的参数
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\types.pb.cc(3998): note: 模板实例化上下文(最早的实例化上下文)为
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\types.pb.cc(4049): note: 查看对正在编译的函数 模板 实例化“palletizing::v1::TelemetrySample::TelemetrySample<void>(google::protobuf::internal::ConstantInitialized,const google::protobuf::internal::ClassData *)”的引用
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\types.pb.cc(4288): warning C4100: 'tc_table': 未引用的参数
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\types.pb.cc(4270): warning C4100: 'class_data': 未引用的参数
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\types.pb.cc(4270): note: 模板实例化上下文(最早的实例化上下文)为
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\types.pb.cc(4321): note: 查看对正在编译的函数 模板 实例化“palletizing::v1::TaskSnapshot::TaskSnapshot<void>(google::protobuf::internal::ConstantInitialized,const google::protobuf::internal::ClassData *)”的引用
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\types.pb.cc(4540): warning C4100: 'tc_table': 未引用的参数
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\types.pb.cc(4522): warning C4100: 'class_data': 未引用的参数
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\types.pb.cc(4522): note: 模板实例化上下文(最早的实例化上下文)为
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\types.pb.cc(4573): note: 查看对正在编译的函数 模板 实例化“palletizing::v1::RobotSnapshot::RobotSnapshot<void>(google::protobuf::internal::ConstantInitialized,const google::protobuf::internal::ClassData *)”的引用
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\types.pb.cc(4717): warning C4100: 'tc_table': 未引用的参数
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\types.pb.cc(4699): warning C4100: 'class_data': 未引用的参数
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\types.pb.cc(4699): note: 模板实例化上下文(最早的实例化上下文)为
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\types.pb.cc(4750): note: 查看对正在编译的函数 模板 实例化“palletizing::v1::SnapshotBoundary::SnapshotBoundary<void>(google::protobuf::internal::ConstantInitialized,const google::protobuf::internal::ClassData *)”的引用
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\types.pb.cc(4894): warning C4100: 'tc_table': 未引用的参数
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\types.pb.cc(4876): warning C4100: 'class_data': 未引用的参数
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\types.pb.cc(4876): note: 模板实例化上下文(最早的实例化上下文)为
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\types.pb.cc(4927): note: 查看对正在编译的函数 模板 实例化“palletizing::v1::RobotStreamMessage::RobotStreamMessage<void>(google::protobuf::internal::ConstantInitialized,const google::protobuf::internal::ClassData *)”的引用
+[11/82] Building CXX object proto\CMakeFiles\palletizing_proto.dir\generated\palletizing\v1\types.grpc.pb.cc.obj
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\xmemory(741): warning C4996: 'grpc::experimental::IdentityKeyCertPair::~IdentityKeyCertPair': Use IdentityKeyOrSignerCertPair instead
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\xmemory(741): note: 模板实例化上下文(最早的实例化上下文)为
+D:\graduationProject-deps\build\product-debug\vcpkg_installed\x64-windows\include\grpcpp/security/tls_certificate_provider.h(75): note: 查看对正在编译的 类 模板 实例化“std::vector<grpc::experimental::IdentityKeyCertPair,std::allocator<grpc::experimental::IdentityKeyCertPair>>”的引用
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\vector(2089): note: 在编译 类 模板 成员函数“void std::vector<grpc::experimental::IdentityKeyCertPair,std::allocator<grpc::experimental::IdentityKeyCertPair>>::_Tidy(void) noexcept”时
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\vector(832): note: 请参阅 "std::vector<grpc::experimental::IdentityKeyCertPair,std::allocator<grpc::experimental::IdentityKeyCertPair>>::~vector" 中对 "std::vector<grpc::experimental::IdentityKeyCertPair,std::allocator<grpc::experimental::IdentityKeyCertPair>>::_Tidy" 的第一个引用
+D:\graduationProject-deps\build\product-debug\vcpkg_installed\x64-windows\include\grpcpp/security/tls_certificate_provider.h(75): note: 请参阅 "grpc::experimental::StaticDataCertificateProvider::StaticDataCertificateProvider" 中对 "std::vector<grpc::experimental::IdentityKeyCertPair,std::allocator<grpc::experimental::IdentityKeyCertPair>>::~vector" 的第一个引用
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\vector(2099): note: 查看对正在编译的函数 模板 实例化“void std::_Destroy_range<std::allocator<grpc::experimental::IdentityKeyCertPair>>(grpc::experimental::IdentityKeyCertPair *,grpc::experimental::IdentityKeyCertPair *const ,_Alloc &) noexcept”的引用
+        with
+        [
+            _Alloc=std::allocator<grpc::experimental::IdentityKeyCertPair>
+        ]
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\xmemory(1107): note: 查看对正在编译的函数 模板 实例化“void std::_Default_allocator_traits<_Alloc>::destroy<_Ty>(_Alloc &,_Uty *const )”的引用
+        with
+        [
+            _Alloc=std::allocator<grpc::experimental::IdentityKeyCertPair>,
+            _Ty=grpc::experimental::IdentityKeyCertPair,
+            _Uty=grpc::experimental::IdentityKeyCertPair
+        ]
+[12/82] Building CXX object proto\CMakeFiles\palletizing_proto.dir\generated\palletizing\v1\robot.pb.cc.obj
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\robot.pb.cc(167): warning C4100: 'tc_table': 未引用的参数
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\robot.pb.cc(149): warning C4100: 'class_data': 未引用的参数
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\robot.pb.cc(149): note: 模板实例化上下文(最早的实例化上下文)为
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\robot.pb.cc(200): note: 查看对正在编译的函数 模板 实例化“palletizing::v1::SubscribeRobotRequest::SubscribeRobotRequest<void>(google::protobuf::internal::ConstantInitialized,const google::protobuf::internal::ClassData *)”的引用
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\robot.pb.cc(312): warning C4100: 'tc_table': 未引用的参数
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\robot.pb.cc(294): warning C4100: 'class_data': 未引用的参数
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\robot.pb.cc(294): note: 模板实例化上下文(最早的实例化上下文)为
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\robot.pb.cc(345): note: 查看对正在编译的函数 模板 实例化“palletizing::v1::GetRobotSnapshotRequest::GetRobotSnapshotRequest<void>(google::protobuf::internal::ConstantInitialized,const google::protobuf::internal::ClassData *)”的引用
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\robot.pb.cc(464): warning C4100: 'tc_table': 未引用的参数
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\robot.pb.cc(446): warning C4100: 'class_data': 未引用的参数
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\robot.pb.cc(446): note: 模板实例化上下文(最早的实例化上下文)为
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\robot.pb.cc(497): note: 查看对正在编译的函数 模板 实例化“palletizing::v1::GetCapabilitiesRequest::GetCapabilitiesRequest<void>(google::protobuf::internal::ConstantInitialized,const google::protobuf::internal::ClassData *)”的引用
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\robot.pb.cc(616): warning C4100: 'tc_table': 未引用的参数
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\robot.pb.cc(598): warning C4100: 'class_data': 未引用的参数
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\robot.pb.cc(598): note: 模板实例化上下文(最早的实例化上下文)为
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\robot.pb.cc(649): note: 查看对正在编译的函数 模板 实例化“palletizing::v1::AxisDefinition::AxisDefinition<void>(google::protobuf::internal::ConstantInitialized,const google::protobuf::internal::ClassData *)”的引用
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\robot.pb.cc(774): warning C4100: 'tc_table': 未引用的参数
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\robot.pb.cc(756): warning C4100: 'class_data': 未引用的参数
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\robot.pb.cc(756): note: 模板实例化上下文(最早的实例化上下文)为
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\robot.pb.cc(807): note: 查看对正在编译的函数 模板 实例化“palletizing::v1::UpdateRobotMetadataResponse::UpdateRobotMetadataResponse<void>(google::protobuf::internal::ConstantInitialized,const google::protobuf::internal::ClassData *)”的引用
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\robot.pb.cc(952): warning C4100: 'tc_table': 未引用的参数
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\robot.pb.cc(934): warning C4100: 'class_data': 未引用的参数
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\robot.pb.cc(934): note: 模板实例化上下文(最早的实例化上下文)为
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\robot.pb.cc(985): note: 查看对正在编译的函数 模板 实例化“palletizing::v1::UpdateRobotMetadataRequest::UpdateRobotMetadataRequest<void>(google::protobuf::internal::ConstantInitialized,const google::protobuf::internal::ClassData *)”的引用
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\robot.pb.cc(1162): warning C4100: 'tc_table': 未引用的参数
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\robot.pb.cc(1144): warning C4100: 'class_data': 未引用的参数
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\robot.pb.cc(1144): note: 模板实例化上下文(最早的实例化上下文)为
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\robot.pb.cc(1195): note: 查看对正在编译的函数 模板 实例化“palletizing::v1::RobotCapability::RobotCapability<void>(google::protobuf::internal::ConstantInitialized,const google::protobuf::internal::ClassData *)”的引用
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\robot.pb.cc(1324): warning C4100: 'tc_table': 未引用的参数
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\robot.pb.cc(1306): warning C4100: 'class_data': 未引用的参数
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\robot.pb.cc(1306): note: 模板实例化上下文(最早的实例化上下文)为
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\robot.pb.cc(1357): note: 查看对正在编译的函数 模板 实例化“palletizing::v1::ListRobotsResponse::ListRobotsResponse<void>(google::protobuf::internal::ConstantInitialized,const google::protobuf::internal::ClassData *)”的引用
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\robot.pb.cc(1482): warning C4100: 'tc_table': 未引用的参数
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\robot.pb.cc(1464): warning C4100: 'class_data': 未引用的参数
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\robot.pb.cc(1464): note: 模板实例化上下文(最早的实例化上下文)为
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\robot.pb.cc(1515): note: 查看对正在编译的函数 模板 实例化“palletizing::v1::ListRobotsRequest::ListRobotsRequest<void>(google::protobuf::internal::ConstantInitialized,const google::protobuf::internal::ClassData *)”的引用
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\robot.pb.cc(1663): warning C4100: 'tc_table': 未引用的参数
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\robot.pb.cc(1645): warning C4100: 'class_data': 未引用的参数
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\robot.pb.cc(1645): note: 模板实例化上下文(最早的实例化上下文)为
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\robot.pb.cc(1696): note: 查看对正在编译的函数 模板 实例化“palletizing::v1::GetCapabilitiesResponse::GetCapabilitiesResponse<void>(google::protobuf::internal::ConstantInitialized,const google::protobuf::internal::ClassData *)”的引用
+[13/82] Building CXX object proto\CMakeFiles\palletizing_proto.dir\generated\palletizing\v1\robot.grpc.pb.cc.obj
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\xmemory(741): warning C4996: 'grpc::experimental::IdentityKeyCertPair::~IdentityKeyCertPair': Use IdentityKeyOrSignerCertPair instead
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\xmemory(741): note: 模板实例化上下文(最早的实例化上下文)为
+D:\graduationProject-deps\build\product-debug\vcpkg_installed\x64-windows\include\grpcpp/security/tls_certificate_provider.h(75): note: 查看对正在编译的 类 模板 实例化“std::vector<grpc::experimental::IdentityKeyCertPair,std::allocator<grpc::experimental::IdentityKeyCertPair>>”的引用
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\vector(2089): note: 在编译 类 模板 成员函数“void std::vector<grpc::experimental::IdentityKeyCertPair,std::allocator<grpc::experimental::IdentityKeyCertPair>>::_Tidy(void) noexcept”时
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\vector(832): note: 请参阅 "std::vector<grpc::experimental::IdentityKeyCertPair,std::allocator<grpc::experimental::IdentityKeyCertPair>>::~vector" 中对 "std::vector<grpc::experimental::IdentityKeyCertPair,std::allocator<grpc::experimental::IdentityKeyCertPair>>::_Tidy" 的第一个引用
+D:\graduationProject-deps\build\product-debug\vcpkg_installed\x64-windows\include\grpcpp/security/tls_certificate_provider.h(75): note: 请参阅 "grpc::experimental::StaticDataCertificateProvider::StaticDataCertificateProvider" 中对 "std::vector<grpc::experimental::IdentityKeyCertPair,std::allocator<grpc::experimental::IdentityKeyCertPair>>::~vector" 的第一个引用
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\vector(2099): note: 查看对正在编译的函数 模板 实例化“void std::_Destroy_range<std::allocator<grpc::experimental::IdentityKeyCertPair>>(grpc::experimental::IdentityKeyCertPair *,grpc::experimental::IdentityKeyCertPair *const ,_Alloc &) noexcept”的引用
+        with
+        [
+            _Alloc=std::allocator<grpc::experimental::IdentityKeyCertPair>
+        ]
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\xmemory(1107): note: 查看对正在编译的函数 模板 实例化“void std::_Default_allocator_traits<_Alloc>::destroy<_Ty>(_Alloc &,_Uty *const )”的引用
+        with
+        [
+            _Alloc=std::allocator<grpc::experimental::IdentityKeyCertPair>,
+            _Ty=grpc::experimental::IdentityKeyCertPair,
+            _Uty=grpc::experimental::IdentityKeyCertPair
+        ]
+[14/82] Building CXX object proto\CMakeFiles\palletizing_proto.dir\generated\palletizing\v1\management.pb.cc.obj
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(230): warning C4100: 'tc_table': 未引用的参数
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(212): warning C4100: 'class_data': 未引用的参数
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(212): note: 模板实例化上下文(最早的实例化上下文)为
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(263): note: 查看对正在编译的函数 模板 实例化“palletizing::v1::ProductionStatistics::ProductionStatistics<void>(google::protobuf::internal::ConstantInitialized,const google::protobuf::internal::ClassData *)”的引用
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(385): warning C4100: 'tc_table': 未引用的参数
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(367): warning C4100: 'class_data': 未引用的参数
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(367): note: 模板实例化上下文(最早的实例化上下文)为
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(418): note: 查看对正在编译的函数 模板 实例化“palletizing::v1::LoginRequest::LoginRequest<void>(google::protobuf::internal::ConstantInitialized,const google::protobuf::internal::ClassData *)”的引用
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(540): warning C4100: 'tc_table': 未引用的参数
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(522): warning C4100: 'class_data': 未引用的参数
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(522): note: 模板实例化上下文(最早的实例化上下文)为
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(573): note: 查看对正在编译的函数 模板 实例化“palletizing::v1::GetTaskRequest::GetTaskRequest<void>(google::protobuf::internal::ConstantInitialized,const google::protobuf::internal::ClassData *)”的引用
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(692): warning C4100: 'tc_table': 未引用的参数
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(674): warning C4100: 'class_data': 未引用的参数
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(674): note: 模板实例化上下文(最早的实例化上下文)为
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(725): note: 查看对正在编译的函数 模板 实例化“palletizing::v1::GetRecipeRequest::GetRecipeRequest<void>(google::protobuf::internal::ConstantInitialized,const google::protobuf::internal::ClassData *)”的引用
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(837): warning C4100: 'tc_table': 未引用的参数
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(819): warning C4100: 'class_data': 未引用的参数
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(819): note: 模板实例化上下文(最早的实例化上下文)为
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(870): note: 查看对正在编译的函数 模板 实例化“palletizing::v1::GetCommandResultRequest::GetCommandResultRequest<void>(google::protobuf::internal::ConstantInitialized,const google::protobuf::internal::ClassData *)”的引用
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(995): warning C4100: 'tc_table': 未引用的参数
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(977): warning C4100: 'class_data': 未引用的参数
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(977): note: 模板实例化上下文(最早的实例化上下文)为
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(1028): note: 查看对正在编译的函数 模板 实例化“palletizing::v1::UpdateUserResponse::UpdateUserResponse<void>(google::protobuf::internal::ConstantInitialized,const google::protobuf::internal::ClassData *)”的引用
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(1189): warning C4100: 'tc_table': 未引用的参数
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(1171): warning C4100: 'class_data': 未引用的参数
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(1171): note: 模板实例化上下文(最早的实例化上下文)为
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(1222): note: 查看对正在编译的函数 模板 实例化“palletizing::v1::UpdateUserRequest::UpdateUserRequest<void>(google::protobuf::internal::ConstantInitialized,const google::protobuf::internal::ClassData *)”的引用
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(1369): warning C4100: 'tc_table': 未引用的参数
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(1351): warning C4100: 'class_data': 未引用的参数
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(1351): note: 模板实例化上下文(最早的实例化上下文)为
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(1402): note: 查看对正在编译的函数 模板 实例化“palletizing::v1::SaveRecipeRequest::SaveRecipeRequest<void>(google::protobuf::internal::ConstantInitialized,const google::protobuf::internal::ClassData *)”的引用
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(1531): warning C4100: 'tc_table': 未引用的参数
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(1513): warning C4100: 'class_data': 未引用的参数
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(1513): note: 模板实例化上下文(最早的实例化上下文)为
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(1564): note: 查看对正在编译的函数 模板 实例化“palletizing::v1::QueryProductionResponse::QueryProductionResponse<void>(google::protobuf::internal::ConstantInitialized,const google::protobuf::internal::ClassData *)”的引用
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(1693): warning C4100: 'tc_table': 未引用的参数
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(1675): warning C4100: 'class_data': 未引用的参数
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(1675): note: 模板实例化上下文(最早的实例化上下文)为
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(1726): note: 查看对正在编译的函数 模板 实例化“palletizing::v1::QueryEventsResponse::QueryEventsResponse<void>(google::protobuf::internal::ConstantInitialized,const google::protobuf::internal::ClassData *)”的引用
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(1855): warning C4100: 'tc_table': 未引用的参数
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(1837): warning C4100: 'class_data': 未引用的参数
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(1837): note: 模板实例化上下文(最早的实例化上下文)为
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(1888): note: 查看对正在编译的函数 模板 实例化“palletizing::v1::QueryAuditResponse::QueryAuditResponse<void>(google::protobuf::internal::ConstantInitialized,const google::protobuf::internal::ClassData *)”的引用
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(2001): warning C4100: 'tc_table': 未引用的参数
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(1983): warning C4100: 'class_data': 未引用的参数
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(1983): note: 模板实例化上下文(最早的实例化上下文)为
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(2034): note: 查看对正在编译的函数 模板 实例化“palletizing::v1::LogoutRequest::LogoutRequest<void>(google::protobuf::internal::ConstantInitialized,const google::protobuf::internal::ClassData *)”的引用
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(2167): warning C4100: 'tc_table': 未引用的参数
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(2149): warning C4100: 'class_data': 未引用的参数
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(2149): note: 模板实例化上下文(最早的实例化上下文)为
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(2200): note: 查看对正在编译的函数 模板 实例化“palletizing::v1::LoginResponse::LoginResponse<void>(google::protobuf::internal::ConstantInitialized,const google::protobuf::internal::ClassData *)”的引用
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(2336): warning C4100: 'tc_table': 未引用的参数
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(2318): warning C4100: 'class_data': 未引用的参数
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(2318): note: 模板实例化上下文(最早的实例化上下文)为
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(2369): note: 查看对正在编译的函数 模板 实例化“palletizing::v1::LoadScenarioRequest::LoadScenarioRequest<void>(google::protobuf::internal::ConstantInitialized,const google::protobuf::internal::ClassData *)”的引用
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(2498): warning C4100: 'tc_table': 未引用的参数
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(2480): warning C4100: 'class_data': 未引用的参数
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(2480): note: 模板实例化上下文(最早的实例化上下文)为
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(2531): note: 查看对正在编译的函数 模板 实例化“palletizing::v1::ListUsersResponse::ListUsersResponse<void>(google::protobuf::internal::ConstantInitialized,const google::protobuf::internal::ClassData *)”的引用
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(2644): warning C4100: 'tc_table': 未引用的参数
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(2626): warning C4100: 'class_data': 未引用的参数
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(2626): note: 模板实例化上下文(最早的实例化上下文)为
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(2677): note: 查看对正在编译的函数 模板 实例化“palletizing::v1::ListUsersRequest::ListUsersRequest<void>(google::protobuf::internal::ConstantInitialized,const google::protobuf::internal::ClassData *)”的引用
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(2797): warning C4100: 'tc_table': 未引用的参数
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(2779): warning C4100: 'class_data': 未引用的参数
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(2779): note: 模板实例化上下文(最早的实例化上下文)为
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(2830): note: 查看对正在编译的函数 模板 实例化“palletizing::v1::ListRecipesRequest::ListRecipesRequest<void>(google::protobuf::internal::ConstantInitialized,const google::protobuf::internal::ClassData *)”的引用
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(2959): warning C4100: 'tc_table': 未引用的参数
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(2941): warning C4100: 'class_data': 未引用的参数
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(2941): note: 模板实例化上下文(最早的实例化上下文)为
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(2992): note: 查看对正在编译的函数 模板 实例化“palletizing::v1::ListAlarmsResponse::ListAlarmsResponse<void>(google::protobuf::internal::ConstantInitialized,const google::protobuf::internal::ClassData *)”的引用
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(3134): warning C4100: 'tc_table': 未引用的参数
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(3116): warning C4100: 'class_data': 未引用的参数
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(3116): note: 模板实例化上下文(最早的实例化上下文)为
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(3167): note: 查看对正在编译的函数 模板 实例化“palletizing::v1::InjectFaultRequest::InjectFaultRequest<void>(google::protobuf::internal::ConstantInitialized,const google::protobuf::internal::ClassData *)”的引用
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(3292): warning C4100: 'tc_table': 未引用的参数
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(3274): warning C4100: 'class_data': 未引用的参数
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(3274): note: 模板实例化上下文(最早的实例化上下文)为
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(3325): note: 查看对正在编译的函数 模板 实例化“palletizing::v1::GetProductionStatisticsRequest::GetProductionStatisticsRequest<void>(google::protobuf::internal::ConstantInitialized,const google::protobuf::internal::ClassData *)”的引用
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(3480): warning C4100: 'tc_table': 未引用的参数
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(3462): warning C4100: 'class_data': 未引用的参数
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(3462): note: 模板实例化上下文(最早的实例化上下文)为
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(3513): note: 查看对正在编译的函数 模板 实例化“palletizing::v1::ExecuteTaskCommandRequest::ExecuteTaskCommandRequest<void>(google::protobuf::internal::ConstantInitialized,const google::protobuf::internal::ClassData *)”的引用
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(3638): warning C4100: 'tc_table': 未引用的参数
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(3620): warning C4100: 'class_data': 未引用的参数
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(3620): note: 模板实例化上下文(最早的实例化上下文)为
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(3671): note: 查看对正在编译的函数 模板 实例化“palletizing::v1::CreateUserResponse::CreateUserResponse<void>(google::protobuf::internal::ConstantInitialized,const google::protobuf::internal::ClassData *)”的引用
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(3826): warning C4100: 'tc_table': 未引用的参数
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(3808): warning C4100: 'class_data': 未引用的参数
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(3808): note: 模板实例化上下文(最早的实例化上下文)为
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(3859): note: 查看对正在编译的函数 模板 实例化“palletizing::v1::CreateUserRequest::CreateUserRequest<void>(google::protobuf::internal::ConstantInitialized,const google::protobuf::internal::ClassData *)”的引用
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(4036): warning C4100: 'tc_table': 未引用的参数
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(4018): warning C4100: 'class_data': 未引用的参数
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(4018): note: 模板实例化上下文(最早的实例化上下文)为
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(4069): note: 查看对正在编译的函数 模板 实例化“palletizing::v1::CreateTaskRequest::CreateTaskRequest<void>(google::protobuf::internal::ConstantInitialized,const google::protobuf::internal::ClassData *)”的引用
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(4205): warning C4100: 'tc_table': 未引用的参数
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(4187): warning C4100: 'class_data': 未引用的参数
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(4187): note: 模板实例化上下文(最早的实例化上下文)为
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(4238): note: 查看对正在编译的函数 模板 实例化“palletizing::v1::ClearFaultRequest::ClearFaultRequest<void>(google::protobuf::internal::ConstantInitialized,const google::protobuf::internal::ClassData *)”的引用
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(4363): warning C4100: 'tc_table': 未引用的参数
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(4345): warning C4100: 'class_data': 未引用的参数
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(4345): note: 模板实例化上下文(最早的实例化上下文)为
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(4396): note: 查看对正在编译的函数 模板 实例化“palletizing::v1::ArchiveRecipeRequest::ArchiveRecipeRequest<void>(google::protobuf::internal::ConstantInitialized,const google::protobuf::internal::ClassData *)”的引用
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(4521): warning C4100: 'tc_table': 未引用的参数
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(4503): warning C4100: 'class_data': 未引用的参数
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(4503): note: 模板实例化上下文(最早的实例化上下文)为
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(4554): note: 查看对正在编译的函数 模板 实例化“palletizing::v1::AcknowledgeAlarmResponse::AcknowledgeAlarmResponse<void>(google::protobuf::internal::ConstantInitialized,const google::protobuf::internal::ClassData *)”的引用
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(4690): warning C4100: 'tc_table': 未引用的参数
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(4672): warning C4100: 'class_data': 未引用的参数
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(4672): note: 模板实例化上下文(最早的实例化上下文)为
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(4723): note: 查看对正在编译的函数 模板 实例化“palletizing::v1::AcknowledgeAlarmRequest::AcknowledgeAlarmRequest<void>(google::protobuf::internal::ConstantInitialized,const google::protobuf::internal::ClassData *)”的引用
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(4848): warning C4100: 'tc_table': 未引用的参数
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(4830): warning C4100: 'class_data': 未引用的参数
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(4830): note: 模板实例化上下文(最早的实例化上下文)为
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(4881): note: 查看对正在编译的函数 模板 实例化“palletizing::v1::SaveRecipeResponse::SaveRecipeResponse<void>(google::protobuf::internal::ConstantInitialized,const google::protobuf::internal::ClassData *)”的引用
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(4994): warning C4100: 'tc_table': 未引用的参数
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(4976): warning C4100: 'class_data': 未引用的参数
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(4976): note: 模板实例化上下文(最早的实例化上下文)为
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(5027): note: 查看对正在编译的函数 模板 实例化“palletizing::v1::QueryTelemetryRequest::QueryTelemetryRequest<void>(google::protobuf::internal::ConstantInitialized,const google::protobuf::internal::ClassData *)”的引用
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(5140): warning C4100: 'tc_table': 未引用的参数
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(5122): warning C4100: 'class_data': 未引用的参数
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(5122): note: 模板实例化上下文(最早的实例化上下文)为
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(5173): note: 查看对正在编译的函数 模板 实例化“palletizing::v1::QueryProductionRequest::QueryProductionRequest<void>(google::protobuf::internal::ConstantInitialized,const google::protobuf::internal::ClassData *)”的引用
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(5293): warning C4100: 'tc_table': 未引用的参数
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(5275): warning C4100: 'class_data': 未引用的参数
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(5275): note: 模板实例化上下文(最早的实例化上下文)为
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(5326): note: 查看对正在编译的函数 模板 实例化“palletizing::v1::QueryEventsRequest::QueryEventsRequest<void>(google::protobuf::internal::ConstantInitialized,const google::protobuf::internal::ClassData *)”的引用
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(5462): warning C4100: 'tc_table': 未引用的参数
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(5444): warning C4100: 'class_data': 未引用的参数
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(5444): note: 模板实例化上下文(最早的实例化上下文)为
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(5495): note: 查看对正在编译的函数 模板 实例化“palletizing::v1::QueryAuditRequest::QueryAuditRequest<void>(google::protobuf::internal::ConstantInitialized,const google::protobuf::internal::ClassData *)”的引用
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(5619): warning C4100: 'tc_table': 未引用的参数
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(5601): warning C4100: 'class_data': 未引用的参数
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(5601): note: 模板实例化上下文(最早的实例化上下文)为
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(5652): note: 查看对正在编译的函数 模板 实例化“palletizing::v1::ListTasksRequest::ListTasksRequest<void>(google::protobuf::internal::ConstantInitialized,const google::protobuf::internal::ClassData *)”的引用
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(5781): warning C4100: 'tc_table': 未引用的参数
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(5763): warning C4100: 'class_data': 未引用的参数
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(5763): note: 模板实例化上下文(最早的实例化上下文)为
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(5814): note: 查看对正在编译的函数 模板 实例化“palletizing::v1::ListRecipesResponse::ListRecipesResponse<void>(google::protobuf::internal::ConstantInitialized,const google::protobuf::internal::ClassData *)”的引用
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(5942): warning C4100: 'tc_table': 未引用的参数
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(5924): warning C4100: 'class_data': 未引用的参数
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(5924): note: 模板实例化上下文(最早的实例化上下文)为
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(5975): note: 查看对正在编译的函数 模板 实例化“palletizing::v1::ListAlarmsRequest::ListAlarmsRequest<void>(google::protobuf::internal::ConstantInitialized,const google::protobuf::internal::ClassData *)”的引用
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(6104): warning C4100: 'tc_table': 未引用的参数
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(6086): warning C4100: 'class_data': 未引用的参数
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(6086): note: 模板实例化上下文(最早的实例化上下文)为
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(6137): note: 查看对正在编译的函数 模板 实例化“palletizing::v1::QueryTelemetryResponse::QueryTelemetryResponse<void>(google::protobuf::internal::ConstantInitialized,const google::protobuf::internal::ClassData *)”的引用
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(6266): warning C4100: 'tc_table': 未引用的参数
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(6248): warning C4100: 'class_data': 未引用的参数
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(6248): note: 模板实例化上下文(最早的实例化上下文)为
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(6299): note: 查看对正在编译的函数 模板 实例化“palletizing::v1::ListTasksResponse::ListTasksResponse<void>(google::protobuf::internal::ConstantInitialized,const google::protobuf::internal::ClassData *)”的引用
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(6467): warning C4100: 'tc_table': 未引用的参数
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(6449): warning C4100: 'class_data': 未引用的参数
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(6449): note: 模板实例化上下文(最早的实例化上下文)为
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(6500): note: 查看对正在编译的函数 模板 实例化“palletizing::v1::GetCommandResultResponse::GetCommandResultResponse<void>(google::protobuf::internal::ConstantInitialized,const google::protobuf::internal::ClassData *)”的引用
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(6625): warning C4100: 'tc_table': 未引用的参数
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(6607): warning C4100: 'class_data': 未引用的参数
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(6607): note: 模板实例化上下文(最早的实例化上下文)为
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(6658): note: 查看对正在编译的函数 模板 实例化“palletizing::v1::ExecuteTaskCommandResponse::ExecuteTaskCommandResponse<void>(google::protobuf::internal::ConstantInitialized,const google::protobuf::internal::ClassData *)”的引用
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(6783): warning C4100: 'tc_table': 未引用的参数
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(6765): warning C4100: 'class_data': 未引用的参数
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(6765): note: 模板实例化上下文(最早的实例化上下文)为
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(6816): note: 查看对正在编译的函数 模板 实例化“palletizing::v1::CreateTaskResponse::CreateTaskResponse<void>(google::protobuf::internal::ConstantInitialized,const google::protobuf::internal::ClassData *)”的引用
+D:\graduationProject-deps\build\product-debug\proto\generated\palletizing\v1\management.pb.cc(13208): warning C4267: “参数”: 从“size_t”转换到“int”，可能丢失数据
+[15/82] Building CXX object src\protocol\CMakeFiles\palletizing_protocol_rules.dir\command_fingerprint.cpp.obj
+[16/82] Building CXX object proto\CMakeFiles\palletizing_proto.dir\generated\palletizing\v1\management.grpc.pb.cc.obj
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\xmemory(741): warning C4996: 'grpc::experimental::IdentityKeyCertPair::~IdentityKeyCertPair': Use IdentityKeyOrSignerCertPair instead
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\xmemory(741): note: 模板实例化上下文(最早的实例化上下文)为
+D:\graduationProject-deps\build\product-debug\vcpkg_installed\x64-windows\include\grpcpp/security/tls_certificate_provider.h(75): note: 查看对正在编译的 类 模板 实例化“std::vector<grpc::experimental::IdentityKeyCertPair,std::allocator<grpc::experimental::IdentityKeyCertPair>>”的引用
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\vector(2089): note: 在编译 类 模板 成员函数“void std::vector<grpc::experimental::IdentityKeyCertPair,std::allocator<grpc::experimental::IdentityKeyCertPair>>::_Tidy(void) noexcept”时
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\vector(832): note: 请参阅 "std::vector<grpc::experimental::IdentityKeyCertPair,std::allocator<grpc::experimental::IdentityKeyCertPair>>::~vector" 中对 "std::vector<grpc::experimental::IdentityKeyCertPair,std::allocator<grpc::experimental::IdentityKeyCertPair>>::_Tidy" 的第一个引用
+D:\graduationProject-deps\build\product-debug\vcpkg_installed\x64-windows\include\grpcpp/security/tls_certificate_provider.h(75): note: 请参阅 "grpc::experimental::StaticDataCertificateProvider::StaticDataCertificateProvider" 中对 "std::vector<grpc::experimental::IdentityKeyCertPair,std::allocator<grpc::experimental::IdentityKeyCertPair>>::~vector" 的第一个引用
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\vector(2099): note: 查看对正在编译的函数 模板 实例化“void std::_Destroy_range<std::allocator<grpc::experimental::IdentityKeyCertPair>>(grpc::experimental::IdentityKeyCertPair *,grpc::experimental::IdentityKeyCertPair *const ,_Alloc &) noexcept”的引用
+        with
+        [
+            _Alloc=std::allocator<grpc::experimental::IdentityKeyCertPair>
+        ]
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\xmemory(1107): note: 查看对正在编译的函数 模板 实例化“void std::_Default_allocator_traits<_Alloc>::destroy<_Ty>(_Alloc &,_Uty *const )”的引用
+        with
+        [
+            _Alloc=std::allocator<grpc::experimental::IdentityKeyCertPair>,
+            _Ty=grpc::experimental::IdentityKeyCertPair,
+            _Uty=grpc::experimental::IdentityKeyCertPair
+        ]
+[17/82] Linking CXX static library proto\palletizing_proto.lib
+[18/82] Automatic MOC for target palletizing_auth
+[19/81] Automatic MOC for target palletizing_client_ui
+[20/81] Building CXX object src\server\CMakeFiles\palletizing_auth.dir\auth_manager.cpp.obj
+[21/81] Building CXX object src\server\CMakeFiles\palletizing_auth.dir\auth_services.cpp.obj
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\xmemory(741): warning C4996: 'grpc::experimental::IdentityKeyCertPair::~IdentityKeyCertPair': Use IdentityKeyOrSignerCertPair instead
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\xmemory(741): note: 模板实例化上下文(最早的实例化上下文)为
+D:\graduationProject-deps\build\product-debug\vcpkg_installed\x64-windows\include\grpcpp/security/tls_certificate_provider.h(75): note: 查看对正在编译的 类 模板 实例化“std::vector<grpc::experimental::IdentityKeyCertPair,std::allocator<grpc::experimental::IdentityKeyCertPair>>”的引用
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\vector(2089): note: 在编译 类 模板 成员函数“void std::vector<grpc::experimental::IdentityKeyCertPair,std::allocator<grpc::experimental::IdentityKeyCertPair>>::_Tidy(void) noexcept”时
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\vector(832): note: 请参阅 "std::vector<grpc::experimental::IdentityKeyCertPair,std::allocator<grpc::experimental::IdentityKeyCertPair>>::~vector" 中对 "std::vector<grpc::experimental::IdentityKeyCertPair,std::allocator<grpc::experimental::IdentityKeyCertPair>>::_Tidy" 的第一个引用
+D:\graduationProject-deps\build\product-debug\vcpkg_installed\x64-windows\include\grpcpp/security/tls_certificate_provider.h(75): note: 请参阅 "grpc::experimental::StaticDataCertificateProvider::StaticDataCertificateProvider" 中对 "std::vector<grpc::experimental::IdentityKeyCertPair,std::allocator<grpc::experimental::IdentityKeyCertPair>>::~vector" 的第一个引用
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\vector(2099): note: 查看对正在编译的函数 模板 实例化“void std::_Destroy_range<std::allocator<grpc::experimental::IdentityKeyCertPair>>(grpc::experimental::IdentityKeyCertPair *,grpc::experimental::IdentityKeyCertPair *const ,_Alloc &) noexcept”的引用
+        with
+        [
+            _Alloc=std::allocator<grpc::experimental::IdentityKeyCertPair>
+        ]
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\xmemory(1107): note: 查看对正在编译的函数 模板 实例化“void std::_Default_allocator_traits<_Alloc>::destroy<_Ty>(_Alloc &,_Uty *const )”的引用
+        with
+        [
+            _Alloc=std::allocator<grpc::experimental::IdentityKeyCertPair>,
+            _Ty=grpc::experimental::IdentityKeyCertPair,
+            _Uty=grpc::experimental::IdentityKeyCertPair
+        ]
+[22/81] Linking CXX static library src\server\palletizing_auth.lib
+[23/81] Automatic MOC for target palletizing_service
+[24/80] Building CXX object src\client\CMakeFiles\palletizing_client_ui.dir\palletizing_client_ui_autogen\mocs_compilation.cpp.obj
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\xmemory(741): warning C4996: 'grpc::experimental::IdentityKeyCertPair::~IdentityKeyCertPair': Use IdentityKeyOrSignerCertPair instead
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\xmemory(741): note: 模板实例化上下文(最早的实例化上下文)为
+D:\graduationProject-deps\build\product-debug\vcpkg_installed\x64-windows\include\grpcpp/security/tls_certificate_provider.h(75): note: 查看对正在编译的 类 模板 实例化“std::vector<grpc::experimental::IdentityKeyCertPair,std::allocator<grpc::experimental::IdentityKeyCertPair>>”的引用
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\vector(2089): note: 在编译 类 模板 成员函数“void std::vector<grpc::experimental::IdentityKeyCertPair,std::allocator<grpc::experimental::IdentityKeyCertPair>>::_Tidy(void) noexcept”时
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\vector(832): note: 请参阅 "std::vector<grpc::experimental::IdentityKeyCertPair,std::allocator<grpc::experimental::IdentityKeyCertPair>>::~vector" 中对 "std::vector<grpc::experimental::IdentityKeyCertPair,std::allocator<grpc::experimental::IdentityKeyCertPair>>::_Tidy" 的第一个引用
+D:\graduationProject-deps\build\product-debug\vcpkg_installed\x64-windows\include\grpcpp/security/tls_certificate_provider.h(75): note: 请参阅 "grpc::experimental::StaticDataCertificateProvider::StaticDataCertificateProvider" 中对 "std::vector<grpc::experimental::IdentityKeyCertPair,std::allocator<grpc::experimental::IdentityKeyCertPair>>::~vector" 的第一个引用
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\vector(2099): note: 查看对正在编译的函数 模板 实例化“void std::_Destroy_range<std::allocator<grpc::experimental::IdentityKeyCertPair>>(grpc::experimental::IdentityKeyCertPair *,grpc::experimental::IdentityKeyCertPair *const ,_Alloc &) noexcept”的引用
+        with
+        [
+            _Alloc=std::allocator<grpc::experimental::IdentityKeyCertPair>
+        ]
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\xmemory(1107): note: 查看对正在编译的函数 模板 实例化“void std::_Default_allocator_traits<_Alloc>::destroy<_Ty>(_Alloc &,_Uty *const )”的引用
+        with
+        [
+            _Alloc=std::allocator<grpc::experimental::IdentityKeyCertPair>,
+            _Ty=grpc::experimental::IdentityKeyCertPair,
+            _Uty=grpc::experimental::IdentityKeyCertPair
+        ]
+[25/80] Building CXX object src\server\CMakeFiles\palletizing_service.dir\robot_service.cpp.obj
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\xmemory(741): warning C4996: 'grpc::experimental::IdentityKeyCertPair::~IdentityKeyCertPair': Use IdentityKeyOrSignerCertPair instead
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\xmemory(741): note: 模板实例化上下文(最早的实例化上下文)为
+D:\graduationProject-deps\build\product-debug\vcpkg_installed\x64-windows\include\grpcpp/security/tls_certificate_provider.h(75): note: 查看对正在编译的 类 模板 实例化“std::vector<grpc::experimental::IdentityKeyCertPair,std::allocator<grpc::experimental::IdentityKeyCertPair>>”的引用
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\vector(2089): note: 在编译 类 模板 成员函数“void std::vector<grpc::experimental::IdentityKeyCertPair,std::allocator<grpc::experimental::IdentityKeyCertPair>>::_Tidy(void) noexcept”时
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\vector(832): note: 请参阅 "std::vector<grpc::experimental::IdentityKeyCertPair,std::allocator<grpc::experimental::IdentityKeyCertPair>>::~vector" 中对 "std::vector<grpc::experimental::IdentityKeyCertPair,std::allocator<grpc::experimental::IdentityKeyCertPair>>::_Tidy" 的第一个引用
+D:\graduationProject-deps\build\product-debug\vcpkg_installed\x64-windows\include\grpcpp/security/tls_certificate_provider.h(75): note: 请参阅 "grpc::experimental::StaticDataCertificateProvider::StaticDataCertificateProvider" 中对 "std::vector<grpc::experimental::IdentityKeyCertPair,std::allocator<grpc::experimental::IdentityKeyCertPair>>::~vector" 的第一个引用
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\vector(2099): note: 查看对正在编译的函数 模板 实例化“void std::_Destroy_range<std::allocator<grpc::experimental::IdentityKeyCertPair>>(grpc::experimental::IdentityKeyCertPair *,grpc::experimental::IdentityKeyCertPair *const ,_Alloc &) noexcept”的引用
+        with
+        [
+            _Alloc=std::allocator<grpc::experimental::IdentityKeyCertPair>
+        ]
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\xmemory(1107): note: 查看对正在编译的函数 模板 实例化“void std::_Default_allocator_traits<_Alloc>::destroy<_Ty>(_Alloc &,_Uty *const )”的引用
+        with
+        [
+            _Alloc=std::allocator<grpc::experimental::IdentityKeyCertPair>,
+            _Ty=grpc::experimental::IdentityKeyCertPair,
+            _Uty=grpc::experimental::IdentityKeyCertPair
+        ]
+[26/80] Building CXX object src\server\CMakeFiles\palletizing_service.dir\robot_catalog.cpp.obj
+[27/80] Building CXX object src\server\CMakeFiles\palletizing_service.dir\recipe_catalog.cpp.obj
+[28/80] Building CXX object src\server\CMakeFiles\palletizing_service.dir\recipe_service.cpp.obj
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\xmemory(741): warning C4996: 'grpc::experimental::IdentityKeyCertPair::~IdentityKeyCertPair': Use IdentityKeyOrSignerCertPair instead
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\xmemory(741): note: 模板实例化上下文(最早的实例化上下文)为
+D:\graduationProject-deps\build\product-debug\vcpkg_installed\x64-windows\include\grpcpp/security/tls_certificate_provider.h(75): note: 查看对正在编译的 类 模板 实例化“std::vector<grpc::experimental::IdentityKeyCertPair,std::allocator<grpc::experimental::IdentityKeyCertPair>>”的引用
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\vector(2089): note: 在编译 类 模板 成员函数“void std::vector<grpc::experimental::IdentityKeyCertPair,std::allocator<grpc::experimental::IdentityKeyCertPair>>::_Tidy(void) noexcept”时
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\vector(832): note: 请参阅 "std::vector<grpc::experimental::IdentityKeyCertPair,std::allocator<grpc::experimental::IdentityKeyCertPair>>::~vector" 中对 "std::vector<grpc::experimental::IdentityKeyCertPair,std::allocator<grpc::experimental::IdentityKeyCertPair>>::_Tidy" 的第一个引用
+D:\graduationProject-deps\build\product-debug\vcpkg_installed\x64-windows\include\grpcpp/security/tls_certificate_provider.h(75): note: 请参阅 "grpc::experimental::StaticDataCertificateProvider::StaticDataCertificateProvider" 中对 "std::vector<grpc::experimental::IdentityKeyCertPair,std::allocator<grpc::experimental::IdentityKeyCertPair>>::~vector" 的第一个引用
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\vector(2099): note: 查看对正在编译的函数 模板 实例化“void std::_Destroy_range<std::allocator<grpc::experimental::IdentityKeyCertPair>>(grpc::experimental::IdentityKeyCertPair *,grpc::experimental::IdentityKeyCertPair *const ,_Alloc &) noexcept”的引用
+        with
+        [
+            _Alloc=std::allocator<grpc::experimental::IdentityKeyCertPair>
+        ]
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\xmemory(1107): note: 查看对正在编译的函数 模板 实例化“void std::_Default_allocator_traits<_Alloc>::destroy<_Ty>(_Alloc &,_Uty *const )”的引用
+        with
+        [
+            _Alloc=std::allocator<grpc::experimental::IdentityKeyCertPair>,
+            _Ty=grpc::experimental::IdentityKeyCertPair,
+            _Uty=grpc::experimental::IdentityKeyCertPair
+        ]
+[29/80] Linking CXX static library src\protocol\palletizing_protocol_rules.lib
+[30/80] Linking CXX static library src\server\palletizing_service.lib
+[31/80] Automatic MOC for target palletizing_server
+[32/79] Automatic MOC for target protocol_test
+[33/78] Automatic MOC for target contract_probe
+[34/77] Automatic MOC for target consistency_test
+[35/76] Automatic MOC for target auth_test
+[36/75] Automatic MOC for target auth_rpc_probe
+[37/74] Building CXX object src\client\CMakeFiles\palletizing_client_ui.dir\monitor_window.cpp.obj
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\xmemory(741): warning C4996: 'grpc::experimental::IdentityKeyCertPair::~IdentityKeyCertPair': Use IdentityKeyOrSignerCertPair instead
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\xmemory(741): note: 模板实例化上下文(最早的实例化上下文)为
+D:\graduationProject-deps\build\product-debug\vcpkg_installed\x64-windows\include\grpcpp/security/tls_certificate_provider.h(75): note: 查看对正在编译的 类 模板 实例化“std::vector<grpc::experimental::IdentityKeyCertPair,std::allocator<grpc::experimental::IdentityKeyCertPair>>”的引用
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\vector(2089): note: 在编译 类 模板 成员函数“void std::vector<grpc::experimental::IdentityKeyCertPair,std::allocator<grpc::experimental::IdentityKeyCertPair>>::_Tidy(void) noexcept”时
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\vector(832): note: 请参阅 "std::vector<grpc::experimental::IdentityKeyCertPair,std::allocator<grpc::experimental::IdentityKeyCertPair>>::~vector" 中对 "std::vector<grpc::experimental::IdentityKeyCertPair,std::allocator<grpc::experimental::IdentityKeyCertPair>>::_Tidy" 的第一个引用
+D:\graduationProject-deps\build\product-debug\vcpkg_installed\x64-windows\include\grpcpp/security/tls_certificate_provider.h(75): note: 请参阅 "grpc::experimental::StaticDataCertificateProvider::StaticDataCertificateProvider" 中对 "std::vector<grpc::experimental::IdentityKeyCertPair,std::allocator<grpc::experimental::IdentityKeyCertPair>>::~vector" 的第一个引用
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\vector(2099): note: 查看对正在编译的函数 模板 实例化“void std::_Destroy_range<std::allocator<grpc::experimental::IdentityKeyCertPair>>(grpc::experimental::IdentityKeyCertPair *,grpc::experimental::IdentityKeyCertPair *const ,_Alloc &) noexcept”的引用
+        with
+        [
+            _Alloc=std::allocator<grpc::experimental::IdentityKeyCertPair>
+        ]
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\xmemory(1107): note: 查看对正在编译的函数 模板 实例化“void std::_Default_allocator_traits<_Alloc>::destroy<_Ty>(_Alloc &,_Uty *const )”的引用
+        with
+        [
+            _Alloc=std::allocator<grpc::experimental::IdentityKeyCertPair>,
+            _Ty=grpc::experimental::IdentityKeyCertPair,
+            _Uty=grpc::experimental::IdentityKeyCertPair
+        ]
+[38/74] Automatic MOC for target robot_catalog_test
+[39/73] Automatic MOC for target robot_rpc_probe
+[40/72] Linking CXX static library src\client\palletizing_client_ui.lib
+[41/72] Automatic MOC for target recipe_catalog_test
+[42/72] Automatic MOC for target recipe_rpc_probe
+[43/72] Automatic MOC for target chart_test
+[44/71] Building CXX object src\client\CMakeFiles\palletizing_client.dir\main.cpp.obj
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\xmemory(741): warning C4996: 'grpc::experimental::IdentityKeyCertPair::~IdentityKeyCertPair': Use IdentityKeyOrSignerCertPair instead
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\xmemory(741): note: 模板实例化上下文(最早的实例化上下文)为
+D:\graduationProject-deps\build\product-debug\vcpkg_installed\x64-windows\include\grpcpp/security/tls_certificate_provider.h(75): note: 查看对正在编译的 类 模板 实例化“std::vector<grpc::experimental::IdentityKeyCertPair,std::allocator<grpc::experimental::IdentityKeyCertPair>>”的引用
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\vector(2089): note: 在编译 类 模板 成员函数“void std::vector<grpc::experimental::IdentityKeyCertPair,std::allocator<grpc::experimental::IdentityKeyCertPair>>::_Tidy(void) noexcept”时
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\vector(832): note: 请参阅 "std::vector<grpc::experimental::IdentityKeyCertPair,std::allocator<grpc::experimental::IdentityKeyCertPair>>::~vector" 中对 "std::vector<grpc::experimental::IdentityKeyCertPair,std::allocator<grpc::experimental::IdentityKeyCertPair>>::_Tidy" 的第一个引用
+D:\graduationProject-deps\build\product-debug\vcpkg_installed\x64-windows\include\grpcpp/security/tls_certificate_provider.h(75): note: 请参阅 "grpc::experimental::StaticDataCertificateProvider::StaticDataCertificateProvider" 中对 "std::vector<grpc::experimental::IdentityKeyCertPair,std::allocator<grpc::experimental::IdentityKeyCertPair>>::~vector" 的第一个引用
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\vector(2099): note: 查看对正在编译的函数 模板 实例化“void std::_Destroy_range<std::allocator<grpc::experimental::IdentityKeyCertPair>>(grpc::experimental::IdentityKeyCertPair *,grpc::experimental::IdentityKeyCertPair *const ,_Alloc &) noexcept”的引用
+        with
+        [
+            _Alloc=std::allocator<grpc::experimental::IdentityKeyCertPair>
+        ]
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\xmemory(1107): note: 查看对正在编译的函数 模板 实例化“void std::_Default_allocator_traits<_Alloc>::destroy<_Ty>(_Alloc &,_Uty *const )”的引用
+        with
+        [
+            _Alloc=std::allocator<grpc::experimental::IdentityKeyCertPair>,
+            _Ty=grpc::experimental::IdentityKeyCertPair,
+            _Uty=grpc::experimental::IdentityKeyCertPair
+        ]
+[45/71] Building CXX object src\server\CMakeFiles\palletizing_server.dir\main.cpp.obj
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\xmemory(741): warning C4996: 'grpc::experimental::IdentityKeyCertPair::~IdentityKeyCertPair': Use IdentityKeyOrSignerCertPair instead
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\xmemory(741): note: 模板实例化上下文(最早的实例化上下文)为
+D:\graduationProject-deps\build\product-debug\vcpkg_installed\x64-windows\include\grpcpp/security/tls_certificate_provider.h(75): note: 查看对正在编译的 类 模板 实例化“std::vector<grpc::experimental::IdentityKeyCertPair,std::allocator<grpc::experimental::IdentityKeyCertPair>>”的引用
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\vector(2089): note: 在编译 类 模板 成员函数“void std::vector<grpc::experimental::IdentityKeyCertPair,std::allocator<grpc::experimental::IdentityKeyCertPair>>::_Tidy(void) noexcept”时
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\vector(832): note: 请参阅 "std::vector<grpc::experimental::IdentityKeyCertPair,std::allocator<grpc::experimental::IdentityKeyCertPair>>::~vector" 中对 "std::vector<grpc::experimental::IdentityKeyCertPair,std::allocator<grpc::experimental::IdentityKeyCertPair>>::_Tidy" 的第一个引用
+D:\graduationProject-deps\build\product-debug\vcpkg_installed\x64-windows\include\grpcpp/security/tls_certificate_provider.h(75): note: 请参阅 "grpc::experimental::StaticDataCertificateProvider::StaticDataCertificateProvider" 中对 "std::vector<grpc::experimental::IdentityKeyCertPair,std::allocator<grpc::experimental::IdentityKeyCertPair>>::~vector" 的第一个引用
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\vector(2099): note: 查看对正在编译的函数 模板 实例化“void std::_Destroy_range<std::allocator<grpc::experimental::IdentityKeyCertPair>>(grpc::experimental::IdentityKeyCertPair *,grpc::experimental::IdentityKeyCertPair *const ,_Alloc &) noexcept”的引用
+        with
+        [
+            _Alloc=std::allocator<grpc::experimental::IdentityKeyCertPair>
+        ]
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\xmemory(1107): note: 查看对正在编译的函数 模板 实例化“void std::_Default_allocator_traits<_Alloc>::destroy<_Ty>(_Alloc &,_Uty *const )”的引用
+        with
+        [
+            _Alloc=std::allocator<grpc::experimental::IdentityKeyCertPair>,
+            _Ty=grpc::experimental::IdentityKeyCertPair,
+            _Uty=grpc::experimental::IdentityKeyCertPair
+        ]
+[46/71] Building CXX object tools\scenario_runner\CMakeFiles\capabilities_probe.dir\capabilities_probe.cpp.obj
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\xmemory(741): warning C4996: 'grpc::experimental::IdentityKeyCertPair::~IdentityKeyCertPair': Use IdentityKeyOrSignerCertPair instead
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\xmemory(741): note: 模板实例化上下文(最早的实例化上下文)为
+D:\graduationProject-deps\build\product-debug\vcpkg_installed\x64-windows\include\grpcpp/security/tls_certificate_provider.h(75): note: 查看对正在编译的 类 模板 实例化“std::vector<grpc::experimental::IdentityKeyCertPair,std::allocator<grpc::experimental::IdentityKeyCertPair>>”的引用
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\vector(2089): note: 在编译 类 模板 成员函数“void std::vector<grpc::experimental::IdentityKeyCertPair,std::allocator<grpc::experimental::IdentityKeyCertPair>>::_Tidy(void) noexcept”时
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\vector(832): note: 请参阅 "std::vector<grpc::experimental::IdentityKeyCertPair,std::allocator<grpc::experimental::IdentityKeyCertPair>>::~vector" 中对 "std::vector<grpc::experimental::IdentityKeyCertPair,std::allocator<grpc::experimental::IdentityKeyCertPair>>::_Tidy" 的第一个引用
+D:\graduationProject-deps\build\product-debug\vcpkg_installed\x64-windows\include\grpcpp/security/tls_certificate_provider.h(75): note: 请参阅 "grpc::experimental::StaticDataCertificateProvider::StaticDataCertificateProvider" 中对 "std::vector<grpc::experimental::IdentityKeyCertPair,std::allocator<grpc::experimental::IdentityKeyCertPair>>::~vector" 的第一个引用
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\vector(2099): note: 查看对正在编译的函数 模板 实例化“void std::_Destroy_range<std::allocator<grpc::experimental::IdentityKeyCertPair>>(grpc::experimental::IdentityKeyCertPair *,grpc::experimental::IdentityKeyCertPair *const ,_Alloc &) noexcept”的引用
+        with
+        [
+            _Alloc=std::allocator<grpc::experimental::IdentityKeyCertPair>
+        ]
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\xmemory(1107): note: 查看对正在编译的函数 模板 实例化“void std::_Default_allocator_traits<_Alloc>::destroy<_Ty>(_Alloc &,_Uty *const )”的引用
+        with
+        [
+            _Alloc=std::allocator<grpc::experimental::IdentityKeyCertPair>,
+            _Ty=grpc::experimental::IdentityKeyCertPair,
+            _Uty=grpc::experimental::IdentityKeyCertPair
+        ]
+[47/71] Building CXX object tests\CMakeFiles\chart_test.dir\unit\chart_test.cpp.obj
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\xmemory(741): warning C4996: 'grpc::experimental::IdentityKeyCertPair::~IdentityKeyCertPair': Use IdentityKeyOrSignerCertPair instead
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\xmemory(741): note: 模板实例化上下文(最早的实例化上下文)为
+D:\graduationProject-deps\build\product-debug\vcpkg_installed\x64-windows\include\grpcpp/security/tls_certificate_provider.h(75): note: 查看对正在编译的 类 模板 实例化“std::vector<grpc::experimental::IdentityKeyCertPair,std::allocator<grpc::experimental::IdentityKeyCertPair>>”的引用
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\vector(2089): note: 在编译 类 模板 成员函数“void std::vector<grpc::experimental::IdentityKeyCertPair,std::allocator<grpc::experimental::IdentityKeyCertPair>>::_Tidy(void) noexcept”时
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\vector(832): note: 请参阅 "std::vector<grpc::experimental::IdentityKeyCertPair,std::allocator<grpc::experimental::IdentityKeyCertPair>>::~vector" 中对 "std::vector<grpc::experimental::IdentityKeyCertPair,std::allocator<grpc::experimental::IdentityKeyCertPair>>::_Tidy" 的第一个引用
+D:\graduationProject-deps\build\product-debug\vcpkg_installed\x64-windows\include\grpcpp/security/tls_certificate_provider.h(75): note: 请参阅 "grpc::experimental::StaticDataCertificateProvider::StaticDataCertificateProvider" 中对 "std::vector<grpc::experimental::IdentityKeyCertPair,std::allocator<grpc::experimental::IdentityKeyCertPair>>::~vector" 的第一个引用
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\vector(2099): note: 查看对正在编译的函数 模板 实例化“void std::_Destroy_range<std::allocator<grpc::experimental::IdentityKeyCertPair>>(grpc::experimental::IdentityKeyCertPair *,grpc::experimental::IdentityKeyCertPair *const ,_Alloc &) noexcept”的引用
+        with
+        [
+            _Alloc=std::allocator<grpc::experimental::IdentityKeyCertPair>
+        ]
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\xmemory(1107): note: 查看对正在编译的函数 模板 实例化“void std::_Default_allocator_traits<_Alloc>::destroy<_Ty>(_Alloc &,_Uty *const )”的引用
+        with
+        [
+            _Alloc=std::allocator<grpc::experimental::IdentityKeyCertPair>,
+            _Ty=grpc::experimental::IdentityKeyCertPair,
+            _Uty=grpc::experimental::IdentityKeyCertPair
+        ]
+[48/71] Building CXX object tests\CMakeFiles\protocol_test.dir\unit\protocol_test.cpp.obj
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\xmemory(741): warning C4996: 'grpc::experimental::IdentityKeyCertPair::~IdentityKeyCertPair': Use IdentityKeyOrSignerCertPair instead
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\xmemory(741): note: 模板实例化上下文(最早的实例化上下文)为
+D:\graduationProject-deps\build\product-debug\vcpkg_installed\x64-windows\include\grpcpp/security/tls_certificate_provider.h(75): note: 查看对正在编译的 类 模板 实例化“std::vector<grpc::experimental::IdentityKeyCertPair,std::allocator<grpc::experimental::IdentityKeyCertPair>>”的引用
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\vector(2089): note: 在编译 类 模板 成员函数“void std::vector<grpc::experimental::IdentityKeyCertPair,std::allocator<grpc::experimental::IdentityKeyCertPair>>::_Tidy(void) noexcept”时
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\vector(832): note: 请参阅 "std::vector<grpc::experimental::IdentityKeyCertPair,std::allocator<grpc::experimental::IdentityKeyCertPair>>::~vector" 中对 "std::vector<grpc::experimental::IdentityKeyCertPair,std::allocator<grpc::experimental::IdentityKeyCertPair>>::_Tidy" 的第一个引用
+D:\graduationProject-deps\build\product-debug\vcpkg_installed\x64-windows\include\grpcpp/security/tls_certificate_provider.h(75): note: 请参阅 "grpc::experimental::StaticDataCertificateProvider::StaticDataCertificateProvider" 中对 "std::vector<grpc::experimental::IdentityKeyCertPair,std::allocator<grpc::experimental::IdentityKeyCertPair>>::~vector" 的第一个引用
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\vector(2099): note: 查看对正在编译的函数 模板 实例化“void std::_Destroy_range<std::allocator<grpc::experimental::IdentityKeyCertPair>>(grpc::experimental::IdentityKeyCertPair *,grpc::experimental::IdentityKeyCertPair *const ,_Alloc &) noexcept”的引用
+        with
+        [
+            _Alloc=std::allocator<grpc::experimental::IdentityKeyCertPair>
+        ]
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\xmemory(1107): note: 查看对正在编译的函数 模板 实例化“void std::_Default_allocator_traits<_Alloc>::destroy<_Ty>(_Alloc &,_Uty *const )”的引用
+        with
+        [
+            _Alloc=std::allocator<grpc::experimental::IdentityKeyCertPair>,
+            _Ty=grpc::experimental::IdentityKeyCertPair,
+            _Uty=grpc::experimental::IdentityKeyCertPair
+        ]
+[49/71] Building CXX object tests\CMakeFiles\contract_probe.dir\unit\contract_probe.cpp.obj
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\xmemory(741): warning C4996: 'grpc::experimental::IdentityKeyCertPair::~IdentityKeyCertPair': Use IdentityKeyOrSignerCertPair instead
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\xmemory(741): note: 模板实例化上下文(最早的实例化上下文)为
+D:\graduationProject-deps\build\product-debug\vcpkg_installed\x64-windows\include\grpcpp/security/tls_certificate_provider.h(75): note: 查看对正在编译的 类 模板 实例化“std::vector<grpc::experimental::IdentityKeyCertPair,std::allocator<grpc::experimental::IdentityKeyCertPair>>”的引用
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\vector(2089): note: 在编译 类 模板 成员函数“void std::vector<grpc::experimental::IdentityKeyCertPair,std::allocator<grpc::experimental::IdentityKeyCertPair>>::_Tidy(void) noexcept”时
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\vector(832): note: 请参阅 "std::vector<grpc::experimental::IdentityKeyCertPair,std::allocator<grpc::experimental::IdentityKeyCertPair>>::~vector" 中对 "std::vector<grpc::experimental::IdentityKeyCertPair,std::allocator<grpc::experimental::IdentityKeyCertPair>>::_Tidy" 的第一个引用
+D:\graduationProject-deps\build\product-debug\vcpkg_installed\x64-windows\include\grpcpp/security/tls_certificate_provider.h(75): note: 请参阅 "grpc::experimental::StaticDataCertificateProvider::StaticDataCertificateProvider" 中对 "std::vector<grpc::experimental::IdentityKeyCertPair,std::allocator<grpc::experimental::IdentityKeyCertPair>>::~vector" 的第一个引用
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\vector(2099): note: 查看对正在编译的函数 模板 实例化“void std::_Destroy_range<std::allocator<grpc::experimental::IdentityKeyCertPair>>(grpc::experimental::IdentityKeyCertPair *,grpc::experimental::IdentityKeyCertPair *const ,_Alloc &) noexcept”的引用
+        with
+        [
+            _Alloc=std::allocator<grpc::experimental::IdentityKeyCertPair>
+        ]
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\xmemory(1107): note: 查看对正在编译的函数 模板 实例化“void std::_Default_allocator_traits<_Alloc>::destroy<_Ty>(_Alloc &,_Uty *const )”的引用
+        with
+        [
+            _Alloc=std::allocator<grpc::experimental::IdentityKeyCertPair>,
+            _Ty=grpc::experimental::IdentityKeyCertPair,
+            _Uty=grpc::experimental::IdentityKeyCertPair
+        ]
+[50/71] Building CXX object tests\CMakeFiles\consistency_test.dir\unit\consistency_test.cpp.obj
+[51/71] Building CXX object tests\CMakeFiles\auth_test.dir\unit\auth_test.cpp.obj
+[52/71] Building CXX object tests\CMakeFiles\robot_catalog_test.dir\unit\robot_catalog_test.cpp.obj
+[53/71] Building CXX object tests\CMakeFiles\auth_rpc_probe.dir\integration\auth_rpc_probe.cpp.obj
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\xmemory(741): warning C4996: 'grpc::experimental::IdentityKeyCertPair::~IdentityKeyCertPair': Use IdentityKeyOrSignerCertPair instead
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\xmemory(741): note: 模板实例化上下文(最早的实例化上下文)为
+D:\graduationProject-deps\build\product-debug\vcpkg_installed\x64-windows\include\grpcpp/security/tls_certificate_provider.h(75): note: 查看对正在编译的 类 模板 实例化“std::vector<grpc::experimental::IdentityKeyCertPair,std::allocator<grpc::experimental::IdentityKeyCertPair>>”的引用
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\vector(2089): note: 在编译 类 模板 成员函数“void std::vector<grpc::experimental::IdentityKeyCertPair,std::allocator<grpc::experimental::IdentityKeyCertPair>>::_Tidy(void) noexcept”时
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\vector(832): note: 请参阅 "std::vector<grpc::experimental::IdentityKeyCertPair,std::allocator<grpc::experimental::IdentityKeyCertPair>>::~vector" 中对 "std::vector<grpc::experimental::IdentityKeyCertPair,std::allocator<grpc::experimental::IdentityKeyCertPair>>::_Tidy" 的第一个引用
+D:\graduationProject-deps\build\product-debug\vcpkg_installed\x64-windows\include\grpcpp/security/tls_certificate_provider.h(75): note: 请参阅 "grpc::experimental::StaticDataCertificateProvider::StaticDataCertificateProvider" 中对 "std::vector<grpc::experimental::IdentityKeyCertPair,std::allocator<grpc::experimental::IdentityKeyCertPair>>::~vector" 的第一个引用
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\vector(2099): note: 查看对正在编译的函数 模板 实例化“void std::_Destroy_range<std::allocator<grpc::experimental::IdentityKeyCertPair>>(grpc::experimental::IdentityKeyCertPair *,grpc::experimental::IdentityKeyCertPair *const ,_Alloc &) noexcept”的引用
+        with
+        [
+            _Alloc=std::allocator<grpc::experimental::IdentityKeyCertPair>
+        ]
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\xmemory(1107): note: 查看对正在编译的函数 模板 实例化“void std::_Default_allocator_traits<_Alloc>::destroy<_Ty>(_Alloc &,_Uty *const )”的引用
+        with
+        [
+            _Alloc=std::allocator<grpc::experimental::IdentityKeyCertPair>,
+            _Ty=grpc::experimental::IdentityKeyCertPair,
+            _Uty=grpc::experimental::IdentityKeyCertPair
+        ]
+[54/71] Building CXX object tests\CMakeFiles\recipe_catalog_test.dir\recipe_catalog_test_autogen\mocs_compilation.cpp.obj
+[55/71] Building CXX object tests\CMakeFiles\recipe_catalog_test.dir\unit\recipe_catalog_test.cpp.obj
+[56/71] Building CXX object tests\CMakeFiles\recipe_rpc_probe.dir\recipe_rpc_probe_autogen\mocs_compilation.cpp.obj
+[57/71] Building CXX object tests\CMakeFiles\robot_rpc_probe.dir\integration\robot_rpc_probe.cpp.obj
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\xmemory(741): warning C4996: 'grpc::experimental::IdentityKeyCertPair::~IdentityKeyCertPair': Use IdentityKeyOrSignerCertPair instead
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\xmemory(741): note: 模板实例化上下文(最早的实例化上下文)为
+D:\graduationProject-deps\build\product-debug\vcpkg_installed\x64-windows\include\grpcpp/security/tls_certificate_provider.h(75): note: 查看对正在编译的 类 模板 实例化“std::vector<grpc::experimental::IdentityKeyCertPair,std::allocator<grpc::experimental::IdentityKeyCertPair>>”的引用
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\vector(2089): note: 在编译 类 模板 成员函数“void std::vector<grpc::experimental::IdentityKeyCertPair,std::allocator<grpc::experimental::IdentityKeyCertPair>>::_Tidy(void) noexcept”时
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\vector(832): note: 请参阅 "std::vector<grpc::experimental::IdentityKeyCertPair,std::allocator<grpc::experimental::IdentityKeyCertPair>>::~vector" 中对 "std::vector<grpc::experimental::IdentityKeyCertPair,std::allocator<grpc::experimental::IdentityKeyCertPair>>::_Tidy" 的第一个引用
+D:\graduationProject-deps\build\product-debug\vcpkg_installed\x64-windows\include\grpcpp/security/tls_certificate_provider.h(75): note: 请参阅 "grpc::experimental::StaticDataCertificateProvider::StaticDataCertificateProvider" 中对 "std::vector<grpc::experimental::IdentityKeyCertPair,std::allocator<grpc::experimental::IdentityKeyCertPair>>::~vector" 的第一个引用
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\vector(2099): note: 查看对正在编译的函数 模板 实例化“void std::_Destroy_range<std::allocator<grpc::experimental::IdentityKeyCertPair>>(grpc::experimental::IdentityKeyCertPair *,grpc::experimental::IdentityKeyCertPair *const ,_Alloc &) noexcept”的引用
+        with
+        [
+            _Alloc=std::allocator<grpc::experimental::IdentityKeyCertPair>
+        ]
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\xmemory(1107): note: 查看对正在编译的函数 模板 实例化“void std::_Default_allocator_traits<_Alloc>::destroy<_Ty>(_Alloc &,_Uty *const )”的引用
+        with
+        [
+            _Alloc=std::allocator<grpc::experimental::IdentityKeyCertPair>,
+            _Ty=grpc::experimental::IdentityKeyCertPair,
+            _Uty=grpc::experimental::IdentityKeyCertPair
+        ]
+[58/71] Building CXX object tests\CMakeFiles\recipe_rpc_probe.dir\integration\recipe_rpc_probe.cpp.obj
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\xmemory(741): warning C4996: 'grpc::experimental::IdentityKeyCertPair::~IdentityKeyCertPair': Use IdentityKeyOrSignerCertPair instead
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\xmemory(741): note: 模板实例化上下文(最早的实例化上下文)为
+D:\graduationProject-deps\build\product-debug\vcpkg_installed\x64-windows\include\grpcpp/security/tls_certificate_provider.h(75): note: 查看对正在编译的 类 模板 实例化“std::vector<grpc::experimental::IdentityKeyCertPair,std::allocator<grpc::experimental::IdentityKeyCertPair>>”的引用
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\vector(2089): note: 在编译 类 模板 成员函数“void std::vector<grpc::experimental::IdentityKeyCertPair,std::allocator<grpc::experimental::IdentityKeyCertPair>>::_Tidy(void) noexcept”时
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\vector(832): note: 请参阅 "std::vector<grpc::experimental::IdentityKeyCertPair,std::allocator<grpc::experimental::IdentityKeyCertPair>>::~vector" 中对 "std::vector<grpc::experimental::IdentityKeyCertPair,std::allocator<grpc::experimental::IdentityKeyCertPair>>::_Tidy" 的第一个引用
+D:\graduationProject-deps\build\product-debug\vcpkg_installed\x64-windows\include\grpcpp/security/tls_certificate_provider.h(75): note: 请参阅 "grpc::experimental::StaticDataCertificateProvider::StaticDataCertificateProvider" 中对 "std::vector<grpc::experimental::IdentityKeyCertPair,std::allocator<grpc::experimental::IdentityKeyCertPair>>::~vector" 的第一个引用
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\vector(2099): note: 查看对正在编译的函数 模板 实例化“void std::_Destroy_range<std::allocator<grpc::experimental::IdentityKeyCertPair>>(grpc::experimental::IdentityKeyCertPair *,grpc::experimental::IdentityKeyCertPair *const ,_Alloc &) noexcept”的引用
+        with
+        [
+            _Alloc=std::allocator<grpc::experimental::IdentityKeyCertPair>
+        ]
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\xmemory(1107): note: 查看对正在编译的函数 模板 实例化“void std::_Default_allocator_traits<_Alloc>::destroy<_Ty>(_Alloc &,_Uty *const )”的引用
+        with
+        [
+            _Alloc=std::allocator<grpc::experimental::IdentityKeyCertPair>,
+            _Ty=grpc::experimental::IdentityKeyCertPair,
+            _Uty=grpc::experimental::IdentityKeyCertPair
+        ]
+[59/71] Linking CXX executable bin\palletizing_server.exe
+[60/71] Linking CXX executable bin\palletizing_client.exe
+[61/71] Linking CXX executable bin\chart_test.exe
+[62/71] Linking CXX executable bin\protocol_test.exe
+[63/71] Linking CXX executable bin\capabilities_probe.exe
+[64/71] Linking CXX executable bin\consistency_test.exe
+[65/71] Linking CXX executable bin\contract_probe.exe
+[66/71] Linking CXX executable bin\auth_test.exe
+[67/71] Linking CXX executable bin\auth_rpc_probe.exe
+[68/71] Linking CXX executable bin\robot_catalog_test.exe
+[69/71] Linking CXX executable bin\robot_rpc_probe.exe
+[70/71] Linking CXX executable bin\recipe_catalog_test.exe
+[71/71] Linking CXX executable bin\recipe_rpc_probe.exe
+Test project D:/graduationProject-deps/build/product-debug
+      Start  1: sqlite_process_reopen
+ 1/17 Test  #1: sqlite_process_reopen ............   Passed    8.30 sec
+      Start  2: server_invalid_endpoint
+ 2/17 Test  #2: server_invalid_endpoint ..........   Passed    1.78 sec
+      Start  3: chart_render
+ 3/17 Test  #3: chart_render .....................   Passed    3.04 sec
+      Start  4: rpc_and_client_smoke
+ 4/17 Test  #4: rpc_and_client_smoke .............   Passed   17.31 sec
+      Start  5: domain_rules
+ 5/17 Test  #5: domain_rules .....................   Passed    1.28 sec
+      Start  6: database_migrations
+ 6/17 Test  #6: database_migrations ..............   Passed    1.89 sec
+      Start  7: concurrent_migration_processes
+ 7/17 Test  #7: concurrent_migration_processes ...   Passed    2.94 sec
+      Start  8: protocol_contract
+ 8/17 Test  #8: protocol_contract ................   Passed    1.39 sec
+      Start  9: idempotency_policy_rules
+ 9/17 Test  #9: idempotency_policy_rules .........   Passed    1.36 sec
+      Start 10: server_runtime_unit
+10/17 Test #10: server_runtime_unit ..............   Passed    1.69 sec
+      Start 11: server_runtime_process
+11/17 Test #11: server_runtime_process ...........   Passed    8.83 sec
+      Start 12: authentication_unit
+12/17 Test #12: authentication_unit ..............   Passed   14.89 sec
+      Start 13: authentication_rpc_process
+13/17 Test #13: authentication_rpc_process .......   Passed   12.98 sec
+      Start 14: robot_catalog_unit
+14/17 Test #14: robot_catalog_unit ...............   Passed    4.44 sec
+      Start 15: robot_registry_rpc_process
+15/17 Test #15: robot_registry_rpc_process .......   Passed   16.60 sec
+      Start 16: recipe_catalog_unit
+16/17 Test #16: recipe_catalog_unit ..............   Passed    6.65 sec
+      Start 17: recipe_registry_rpc_process
+17/17 Test #17: recipe_registry_rpc_process ......   Passed    6.71 sec
+
+100% tests passed, 0 tests failed out of 17
+
+Total Test time (real) = 112.36 sec

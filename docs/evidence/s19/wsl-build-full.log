@@ -1,0 +1,72 @@
+[0/1] Re-running CMake...
+-- Found OpenSSL: /home/zx/.local/share/graduationProject/sysroot/usr/lib/x86_64-linux-gnu/libcrypto.a (found version "3.0.13")  
+-- Found OpenSSL: /home/zx/.local/share/graduationProject/sysroot/usr/lib/x86_64-linux-gnu/libcrypto.a (found version "3.0.13") found components: Crypto 
+-- Configuring done (5.7s)
+-- Generating done (0.2s)
+-- Build files have been written to: /home/zx/.cache/graduationProject/build-wsl-debug
+[1/85] Generating generated/palletizing/v1/robot.pb.cc, generated/palletizing/v1/robot.pb.h, generated/palletizing/v1/robot.grpc.pb.cc, generated/palletizing/v1/robot.grpc.pb.h
+[2/85] Generating generated/palletizing/v1/types.pb.cc, generated/palletizing/v1/types.pb.h, generated/palletizing/v1/types.grpc.pb.cc, generated/palletizing/v1/types.grpc.pb.h
+[3/85] Automatic MOC for target sqlite_probe
+[4/83] Generating generated/palletizing/v1/management.pb.cc, generated/palletizing/v1/management.pb.h, generated/palletizing/v1/management.grpc.pb.cc, generated/palletizing/v1/management.grpc.pb.h
+[5/83] Automatic MOC for target domain_test
+[6/81] Building CXX object proto/CMakeFiles/palletizing_proto.dir/generated/palletizing/v1/types.grpc.pb.cc.o
+[7/81] Building CXX object proto/CMakeFiles/palletizing_proto.dir/generated/palletizing/v1/types.pb.cc.o
+[8/81] Building CXX object proto/CMakeFiles/palletizing_proto.dir/generated/palletizing/v1/robot.pb.cc.o
+[9/81] Building CXX object proto/CMakeFiles/palletizing_proto.dir/generated/palletizing/v1/robot.grpc.pb.cc.o
+[10/81] Building CXX object proto/CMakeFiles/palletizing_proto.dir/generated/palletizing/v1/management.pb.cc.o
+[11/81] Building CXX object src/protocol/CMakeFiles/palletizing_protocol_rules.dir/command_fingerprint.cpp.o
+[12/81] Automatic MOC for target migration_test
+[13/79] Automatic MOC for target migration_probe
+[14/77] Automatic MOC for target server_runtime_test
+[15/75] Building CXX object proto/CMakeFiles/palletizing_proto.dir/generated/palletizing/v1/management.grpc.pb.cc.o
+[16/75] Linking CXX static library proto/libpalletizing_proto.a
+[17/75] Linking CXX static library src/protocol/libpalletizing_protocol_rules.a
+[18/75] Building CXX object src/server/CMakeFiles/palletizing_auth.dir/auth_services.cpp.o
+[19/75] Building CXX object src/server/CMakeFiles/palletizing_auth.dir/auth_manager.cpp.o
+[20/75] Linking CXX static library src/server/libpalletizing_auth.a
+[21/75] Automatic MOC for target palletizing_client_ui
+[22/75] Building CXX object src/server/CMakeFiles/palletizing_service.dir/robot_catalog.cpp.o
+[23/75] Building CXX object src/server/CMakeFiles/palletizing_service.dir/robot_service.cpp.o
+[24/75] Building CXX object src/server/CMakeFiles/palletizing_service.dir/recipe_catalog.cpp.o
+[25/75] Building CXX object src/server/CMakeFiles/palletizing_service.dir/recipe_service.cpp.o
+[26/75] Linking CXX static library src/server/libpalletizing_service.a
+[27/75] Building CXX object src/client/CMakeFiles/palletizing_client_ui.dir/palletizing_client_ui_autogen/mocs_compilation.cpp.o
+[28/75] Building CXX object src/server/CMakeFiles/palletizing_server.dir/main.cpp.o
+[29/75] Linking CXX executable bin/palletizing_server
+[30/75] Building CXX object src/client/CMakeFiles/palletizing_client_ui.dir/monitor_window.cpp.o
+[31/75] Linking CXX static library src/client/libpalletizing_client_ui.a
+[32/75] Building CXX object tools/scenario_runner/CMakeFiles/capabilities_probe.dir/capabilities_probe.cpp.o
+[33/75] Linking CXX executable bin/capabilities_probe
+[34/75] Automatic MOC for target chart_test
+[35/74] Building CXX object src/client/CMakeFiles/palletizing_client.dir/main.cpp.o
+[36/74] Linking CXX executable bin/palletizing_client
+[37/74] Automatic MOC for target protocol_test
+[38/73] Building CXX object tests/CMakeFiles/chart_test.dir/unit/chart_test.cpp.o
+[39/73] Linking CXX executable bin/chart_test
+[40/73] Automatic MOC for target contract_probe
+[41/72] Building CXX object tests/CMakeFiles/protocol_test.dir/unit/protocol_test.cpp.o
+[42/72] Linking CXX executable bin/protocol_test
+[43/72] Building CXX object tests/CMakeFiles/contract_probe.dir/unit/contract_probe.cpp.o
+[44/72] Linking CXX executable bin/contract_probe
+[45/72] Automatic MOC for target consistency_test
+[46/71] Automatic MOC for target auth_test
+[47/70] Building CXX object tests/CMakeFiles/consistency_test.dir/unit/consistency_test.cpp.o
+[48/70] Linking CXX executable bin/consistency_test
+[49/70] Automatic MOC for target auth_rpc_probe
+[50/69] Building CXX object tests/CMakeFiles/auth_test.dir/unit/auth_test.cpp.o
+[51/69] Linking CXX executable bin/auth_test
+[52/69] Automatic MOC for target robot_catalog_test
+[53/68] Building CXX object tests/CMakeFiles/auth_rpc_probe.dir/integration/auth_rpc_probe.cpp.o
+[54/68] Linking CXX executable bin/auth_rpc_probe
+[55/68] Automatic MOC for target robot_rpc_probe
+[56/67] Building CXX object tests/CMakeFiles/robot_catalog_test.dir/unit/robot_catalog_test.cpp.o
+[57/67] Linking CXX executable bin/robot_catalog_test
+[58/67] Building CXX object tests/CMakeFiles/robot_rpc_probe.dir/integration/robot_rpc_probe.cpp.o
+[59/67] Automatic MOC for target recipe_catalog_test
+[60/66] Linking CXX executable bin/robot_rpc_probe
+[61/66] Automatic MOC for target recipe_rpc_probe
+[62/66] Building CXX object tests/CMakeFiles/recipe_rpc_probe.dir/recipe_rpc_probe_autogen/mocs_compilation.cpp.o
+[63/66] Building CXX object tests/CMakeFiles/recipe_rpc_probe.dir/integration/recipe_rpc_probe.cpp.o
+[64/66] Linking CXX executable bin/recipe_rpc_probe
+[65/66] Building CXX object tests/CMakeFiles/recipe_catalog_test.dir/unit/recipe_catalog_test.cpp.o
+[66/66] Linking CXX executable bin/recipe_catalog_test

@@ -1,0 +1,29 @@
+[0/1] Re-running CMake...
+-- Found OpenSSL: /home/zx/.local/share/graduationProject/sysroot/usr/lib/x86_64-linux-gnu/libcrypto.a (found version "3.0.13")  
+-- Found OpenSSL: /home/zx/.local/share/graduationProject/sysroot/usr/lib/x86_64-linux-gnu/libcrypto.a (found version "3.0.13") found components: Crypto 
+-- Configuring done (6.3s)
+-- Generating done (0.3s)
+-- Build files have been written to: /home/zx/.cache/graduationProject/build-wsl-debug
+[1/32] Automatic MOC for target auth_rpc_probe
+[2/31] Automatic MOC for target palletizing_server_runtime
+[3/28] Automatic MOC for target palletizing_auth
+[4/27] Building CXX object src/server/CMakeFiles/palletizing_auth.dir/auth_manager.cpp.o
+[5/27] Building CXX object tests/CMakeFiles/auth_rpc_probe.dir/integration/auth_rpc_probe.cpp.o
+[6/27] Linking CXX executable bin/auth_rpc_probe
+[7/27] Building CXX object src/server/CMakeFiles/palletizing_auth.dir/auth_services.cpp.o
+[8/27] Linking CXX static library src/server/libpalletizing_auth.a
+[9/27] Automatic MOC for target palletizing_service
+[10/26] Automatic MOC for target auth_test
+[11/25] Building CXX object src/server/CMakeFiles/palletizing_service.dir/robot_service.cpp.o
+[12/25] Building CXX object src/server/CMakeFiles/palletizing_service.dir/robot_catalog.cpp.o
+[13/25] Building CXX object src/server/CMakeFiles/palletizing_service.dir/recipe_catalog.cpp.o
+[14/25] Building CXX object src/server/CMakeFiles/palletizing_service.dir/recipe_service.cpp.o
+[15/25] Linking CXX static library src/server/libpalletizing_service.a
+[16/25] Automatic MOC for target palletizing_server
+[17/24] Building CXX object src/server/CMakeFiles/palletizing_server.dir/main.cpp.o
+[18/24] Building CXX object tests/CMakeFiles/auth_test.dir/unit/auth_test.cpp.o
+[19/24] Linking CXX executable bin/auth_test
+[20/24] Linking CXX executable bin/palletizing_server
+[21/24] Automatic MOC for target robot_catalog_test
+[22/23] Building CXX object tests/CMakeFiles/robot_catalog_test.dir/unit/robot_catalog_test.cpp.o
+[23/23] Linking CXX executable bin/robot_catalog_test

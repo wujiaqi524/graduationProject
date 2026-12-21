@@ -1,0 +1,32 @@
+[
+  {
+    "name": "标准九箱层",
+    "parameters": {
+      "box_length_mm": 400,
+      "box_width_mm": 300,
+      "box_height_mm": 200,
+      "pallet_length_mm": 1200,
+      "pallet_width_mm": 1000,
+      "boxes_per_layer": 9,
+      "default_layers": 3,
+      "max_height_mm": 2000,
+      "cycle_ms": 1000,
+      "rotate_boxes": false
+    }
+  },
+  {
+    "name": "旋转四箱层",
+    "parameters": {
+      "box_length_mm": 600,
+      "box_width_mm": 400,
+      "box_height_mm": 250,
+      "pallet_length_mm": 1000,
+      "pallet_width_mm": 1200,
+      "boxes_per_layer": 4,
+      "default_layers": 4,
+      "max_height_mm": 1500,
+      "cycle_ms": 1500,
+      "rotate_boxes": true
+    }
+  }
+]

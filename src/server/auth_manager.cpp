@@ -178,12 +178,12 @@ AuthResult AuthManager::queryAuthorized(const RpcIdentity& identity,const std::s
         return response(envelope(result.code,result.business,QString::fromStdString(result.message),result.payload,QString::fromStdString(result.entity),result.version));
     });
 }
-AuthResult AuthManager::mutatePublic(const RpcIdentity& identity,const std::string& method,const v1::MutationContext& context,const QByteArray& canonical,PublicEdit callback,bool validPayload) {
+AuthResult AuthManager::mutatePublic(const RpcIdentity& identity,const std::string& method,const v1::MutationContext& context,const QByteArray& canonical,PublicEdit callback,bool validPayload,bool requireExpectedVersion) {
     const auto allowed=authorize(identity,method);if(!allowed.ok())return allowed;
     const auto policy=domain::rpcPolicy(method);
     // Do not let a future caller accidentally hash an account password without a private key.
     if(!validPayload || !policy || !policy->persistedIdempotency || method.find("/palletizing.v1.UserService/")==0 || canonical.size()>8192 ||
-       !contextValid(context,policy->expectedVersionRequired))return unpack(invalid());
+       !contextValid(context,policy->expectedVersionRequired||requireExpectedVersion))return unpack(invalid());
     const QMap<QString,QByteArray> fingerprints{{QString{},sha256(canonical)}};
     return work([this,identity,method,context,fingerprints,callback=std::move(callback)](QSqlDatabase& db) {
         const auto checked=checkedUser(db,identity,method);if(checked["code"].toInt()!=0)return response(checked);

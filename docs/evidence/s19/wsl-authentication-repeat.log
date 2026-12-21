@@ -1,0 +1,12 @@
+Internal ctest changing into directory: /home/zx/.cache/graduationProject/build-wsl-debug
+Test project /home/zx/.cache/graduationProject/build-wsl-debug
+    Start 13: authentication_rpc_process
+    Test #13: authentication_rpc_process .......   Passed    7.44 sec
+    Start 13: authentication_rpc_process
+    Test #13: authentication_rpc_process .......   Passed    6.74 sec
+    Start 13: authentication_rpc_process
+1/1 Test #13: authentication_rpc_process .......   Passed    6.75 sec
+
+100% tests passed, 0 tests failed out of 1
+
+Total Test time (real) =  20.96 sec

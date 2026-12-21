@@ -1,0 +1,20 @@
+{
+  "checks": [
+    "real operator/admin/viewer permissions, two JSON examples, bounded signed pages, illegal dimensions/grid/height/uint32 bounds, 12 concurrent create replays, version edit race, archive and restart",
+    "immutable parameter versions and SQL task snapshot fixture unchanged after edit/archive; SHA256 golden and single effective creation; credentials absent from audit/results"
+  ],
+  "rpc_assertions": 93,
+  "ready": {
+    "auth_initialized": true,
+    "database": "/tmp/配方版本 snapshot yqz3yi_m/recipes.db",
+    "endpoint": "127.0.0.1:45913",
+    "event": "server_ready",
+    "journal_mode": "wal",
+    "log_file": "/tmp/配方版本 snapshot yqz3yi_m/recipes.jsonl",
+    "robots": 2,
+    "schema_version": 1,
+    "version": "0.1.0"
+  },
+  "snapshot_fixture_recipe_id": "6502eec8-0e25-4741-abaf-c112764cae44",
+  "task_engine_implemented": false
+}
