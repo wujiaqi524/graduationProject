@@ -1,0 +1,12 @@
+Internal ctest changing into directory: /home/zx/.cache/graduationProject/build-wsl-debug
+Test project /home/zx/.cache/graduationProject/build-wsl-debug
+    Start 24: deterministic_simulator_unit
+1/3 Test #24: deterministic_simulator_unit .....   Passed    0.02 sec
+    Start 25: simulation_runtime_unit
+2/3 Test #25: simulation_runtime_unit ..........   Passed    2.41 sec
+    Start 26: simulation_timer_scenario
+3/3 Test #26: simulation_timer_scenario ........   Passed   19.80 sec
+
+100% tests passed, 0 tests failed out of 3
+
+Total Test time (real) =  22.24 sec

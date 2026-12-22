@@ -1,2 +1,3 @@
-add_library(palletizing_simulator robot_registry.cpp)
+add_library(palletizing_simulator robot_registry.cpp robot_adapter.cpp)
 target_link_libraries(palletizing_simulator PUBLIC palletizing_domain)
+set_target_properties(palletizing_simulator PROPERTIES AUTOMOC OFF)

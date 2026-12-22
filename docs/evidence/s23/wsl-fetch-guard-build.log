@@ -1,0 +1,10 @@
+[1/11] Automatic MOC for target palletizing_service
+[2/10] Building CXX object src/server/CMakeFiles/palletizing_service.dir/simulation_runtime.cpp.o
+[3/10] Linking CXX static library src/server/libpalletizing_service.a
+[4/10] Linking CXX executable bin/robot_catalog_test
+[5/10] Linking CXX executable bin/palletizing_server
+[6/10] Linking CXX executable bin/recipe_catalog_test
+[7/10] Linking CXX executable bin/history_catalog_test
+[8/10] Linking CXX executable bin/task_catalog_test
+[9/10] Linking CXX executable bin/task_command_test
+[10/10] Linking CXX executable bin/simulation_runtime_test

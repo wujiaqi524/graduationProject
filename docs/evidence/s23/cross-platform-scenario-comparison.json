@@ -1,0 +1,9 @@
+{
+  "identical": true,
+  "fields_compared": "entire parsed deterministic result, including seed/tick/logical time, placements/order/counts/status/phase/final axis IDs, kinds and positions",
+  "sources": [
+    "wsl-simulation-scenario.json",
+    "windows-simulation-scenario.json"
+  ],
+  "database_writes": false
+}

@@ -1,0 +1,90 @@
+[1/102] Generating generated/palletizing/v1/robot.pb.cc, generated/palletizing/v1/robot.pb.h, generated/palletizing/v1/robot.grpc.pb.cc, generated/palletizing/v1/robot.grpc.pb.h
+[2/102] Generating generated/palletizing/v1/types.pb.cc, generated/palletizing/v1/types.pb.h, generated/palletizing/v1/types.grpc.pb.cc, generated/palletizing/v1/types.grpc.pb.h
+[3/102] Generating generated/palletizing/v1/management.pb.cc, generated/palletizing/v1/management.pb.h, generated/palletizing/v1/management.grpc.pb.cc, generated/palletizing/v1/management.grpc.pb.h
+[4/102] Building CXX object src/simulator/CMakeFiles/palletizing_simulator.dir/robot_adapter.cpp.o
+[5/102] Building CXX object proto/CMakeFiles/palletizing_proto.dir/generated/palletizing/v1/types.pb.cc.o
+[6/102] Building CXX object proto/CMakeFiles/palletizing_proto.dir/generated/palletizing/v1/types.grpc.pb.cc.o
+[7/102] Building CXX object proto/CMakeFiles/palletizing_proto.dir/generated/palletizing/v1/robot.pb.cc.o
+[8/102] Building CXX object proto/CMakeFiles/palletizing_proto.dir/generated/palletizing/v1/robot.grpc.pb.cc.o
+[9/102] Building CXX object proto/CMakeFiles/palletizing_proto.dir/generated/palletizing/v1/management.pb.cc.o
+[10/102] Building CXX object src/protocol/CMakeFiles/palletizing_protocol_rules.dir/command_fingerprint.cpp.o
+[11/102] Linking CXX static library src/simulator/libpalletizing_simulator.a
+[12/102] Linking CXX executable bin/simulation_scenario
+[13/102] Linking CXX executable bin/server_runtime_test
+[14/102] Automatic MOC for target simulator_test
+[15/101] Building CXX object proto/CMakeFiles/palletizing_proto.dir/generated/palletizing/v1/management.grpc.pb.cc.o
+[16/101] Linking CXX static library proto/libpalletizing_proto.a
+[17/101] Linking CXX static library src/protocol/libpalletizing_protocol_rules.a
+[18/101] Building CXX object tests/CMakeFiles/simulator_test.dir/unit/simulator_test.cpp.o
+[19/101] Building CXX object src/server/CMakeFiles/palletizing_auth.dir/auth_manager.cpp.o
+[20/101] Automatic MOC for target palletizing_client_ui
+[21/101] Building CXX object src/server/CMakeFiles/palletizing_auth.dir/auth_services.cpp.o
+[22/101] Linking CXX static library src/server/libpalletizing_auth.a
+[23/101] Automatic MOC for target palletizing_service
+[24/100] Building CXX object src/client/CMakeFiles/palletizing_client_ui.dir/palletizing_client_ui_autogen/mocs_compilation.cpp.o
+[25/100] Building CXX object src/server/CMakeFiles/palletizing_service.dir/robot_service.cpp.o
+[26/100] Building CXX object src/server/CMakeFiles/palletizing_service.dir/robot_catalog.cpp.o
+[27/100] Building CXX object src/server/CMakeFiles/palletizing_service.dir/simulation_runtime.cpp.o
+[28/100] Building CXX object src/server/CMakeFiles/palletizing_service.dir/recipe_service.cpp.o
+[29/100] Building CXX object src/server/CMakeFiles/palletizing_service.dir/recipe_catalog.cpp.o
+[30/100] Building CXX object src/server/CMakeFiles/palletizing_service.dir/history_query.cpp.o
+[31/100] Building CXX object src/server/CMakeFiles/palletizing_service.dir/history_catalog.cpp.o
+[32/100] Building CXX object src/server/CMakeFiles/palletizing_service.dir/history_service.cpp.o
+[33/100] Building CXX object src/server/CMakeFiles/palletizing_service.dir/task_catalog.cpp.o
+[34/100] Building CXX object src/server/CMakeFiles/palletizing_service.dir/task_service.cpp.o
+[35/100] Linking CXX static library src/server/libpalletizing_service.a
+[36/100] Building CXX object src/client/CMakeFiles/palletizing_client_ui.dir/monitor_window.cpp.o
+[37/100] Linking CXX static library src/client/libpalletizing_client_ui.a
+[38/100] Building CXX object src/server/CMakeFiles/palletizing_server.dir/main.cpp.o
+[39/100] Linking CXX executable bin/palletizing_server
+[40/100] Building CXX object src/client/CMakeFiles/palletizing_client.dir/main.cpp.o
+[41/100] Linking CXX executable bin/palletizing_client
+[42/100] Linking CXX executable bin/simulator_test
+[43/100] Automatic MOC for target chart_test
+[44/99] Building CXX object tools/scenario_runner/CMakeFiles/capabilities_probe.dir/capabilities_probe.cpp.o
+[45/99] Linking CXX executable bin/capabilities_probe
+[46/99] Automatic MOC for target protocol_test
+[47/98] Building CXX object tests/CMakeFiles/chart_test.dir/unit/chart_test.cpp.o
+[48/98] Linking CXX executable bin/chart_test
+[49/98] Building CXX object tests/CMakeFiles/protocol_test.dir/unit/protocol_test.cpp.o
+[50/98] Linking CXX executable bin/protocol_test
+[51/98] Building CXX object tests/CMakeFiles/contract_probe.dir/unit/contract_probe.cpp.o
+[52/98] Automatic MOC for target consistency_test
+[53/97] Linking CXX executable bin/contract_probe
+[54/97] Automatic MOC for target auth_test
+[55/96] Building CXX object tests/CMakeFiles/consistency_test.dir/unit/consistency_test.cpp.o
+[56/96] Linking CXX executable bin/consistency_test
+[57/96] Building CXX object tests/CMakeFiles/auth_test.dir/unit/auth_test.cpp.o
+[58/96] Linking CXX executable bin/auth_test
+[59/96] Automatic MOC for target robot_catalog_test
+[60/95] Building CXX object tests/CMakeFiles/auth_rpc_probe.dir/integration/auth_rpc_probe.cpp.o
+[61/95] Linking CXX executable bin/auth_rpc_probe
+[62/95] Building CXX object tests/CMakeFiles/robot_rpc_probe.dir/integration/robot_rpc_probe.cpp.o
+[63/95] Building CXX object tests/CMakeFiles/robot_catalog_test.dir/unit/robot_catalog_test.cpp.o
+[64/95] Linking CXX executable bin/robot_rpc_probe
+[65/95] Linking CXX executable bin/robot_catalog_test
+[66/95] Automatic MOC for target recipe_catalog_test
+[67/94] Building CXX object tests/CMakeFiles/recipe_rpc_probe.dir/integration/recipe_rpc_probe.cpp.o
+[68/94] Linking CXX executable bin/recipe_rpc_probe
+[69/94] Automatic MOC for target history_catalog_test
+[70/93] Building CXX object tests/CMakeFiles/recipe_catalog_test.dir/unit/recipe_catalog_test.cpp.o
+[71/93] Linking CXX executable bin/recipe_catalog_test
+[72/93] Building CXX object tests/CMakeFiles/history_rpc_probe.dir/integration/history_rpc_probe.cpp.o
+[73/93] Building CXX object tests/CMakeFiles/history_catalog_test.dir/unit/history_catalog_test.cpp.o
+[74/93] Linking CXX executable bin/history_rpc_probe
+[75/93] Linking CXX executable bin/history_catalog_test
+[76/93] Automatic MOC for target task_catalog_test
+[77/92] Building CXX object tests/CMakeFiles/task_rpc_probe.dir/integration/task_rpc_probe.cpp.o
+[78/92] Linking CXX executable bin/task_rpc_probe
+[79/92] Building CXX object tests/CMakeFiles/task_catalog_test.dir/unit/task_catalog_test.cpp.o
+[80/92] Automatic MOC for target task_command_test
+[81/91] Linking CXX executable bin/task_catalog_test
+[82/91] Building CXX object tests/CMakeFiles/command_rpc_probe.dir/integration/command_rpc_probe.cpp.o
+[83/91] Linking CXX executable bin/command_rpc_probe
+[84/91] Building CXX object tests/CMakeFiles/task_command_test.dir/unit/task_command_test.cpp.o
+[85/91] Linking CXX executable bin/task_command_test
+[86/91] Automatic MOC for target simulation_runtime_test
+[87/90] Building CXX object tests/CMakeFiles/simulation_rpc_probe.dir/integration/simulation_rpc_probe.cpp.o
+[88/90] Linking CXX executable bin/simulation_rpc_probe
+[89/90] Building CXX object tests/CMakeFiles/simulation_runtime_test.dir/unit/simulation_runtime_test.cpp.o
+[90/90] Linking CXX executable bin/simulation_runtime_test

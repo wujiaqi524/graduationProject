@@ -1,0 +1,59 @@
+Test project D:/graduationProject-deps/build/product-debug
+      Start  1: sqlite_process_reopen
+ 1/27 Test  #1: sqlite_process_reopen ............   Passed    7.50 sec
+      Start  2: server_invalid_endpoint
+ 2/27 Test  #2: server_invalid_endpoint ..........   Passed    1.37 sec
+      Start  3: chart_render
+ 3/27 Test  #3: chart_render .....................   Passed    1.80 sec
+      Start  4: rpc_and_client_smoke
+ 4/27 Test  #4: rpc_and_client_smoke .............   Passed   18.46 sec
+      Start  5: domain_rules
+ 5/27 Test  #5: domain_rules .....................   Passed    1.21 sec
+      Start  6: database_migrations
+ 6/27 Test  #6: database_migrations ..............   Passed    2.19 sec
+      Start  7: concurrent_migration_processes
+ 7/27 Test  #7: concurrent_migration_processes ...   Passed    2.75 sec
+      Start  8: protocol_contract
+ 8/27 Test  #8: protocol_contract ................   Passed    1.28 sec
+      Start  9: idempotency_policy_rules
+ 9/27 Test  #9: idempotency_policy_rules .........   Passed    1.34 sec
+      Start 10: server_runtime_unit
+10/27 Test #10: server_runtime_unit ..............   Passed    1.76 sec
+      Start 11: server_runtime_process
+11/27 Test #11: server_runtime_process ...........   Passed    8.78 sec
+      Start 12: authentication_unit
+12/27 Test #12: authentication_unit ..............   Passed   14.32 sec
+      Start 13: authentication_rpc_process
+13/27 Test #13: authentication_rpc_process .......   Passed   12.82 sec
+      Start 14: robot_catalog_unit
+14/27 Test #14: robot_catalog_unit ...............   Passed    4.03 sec
+      Start 15: robot_registry_rpc_process
+15/27 Test #15: robot_registry_rpc_process .......   Passed   18.46 sec
+      Start 16: recipe_catalog_unit
+16/27 Test #16: recipe_catalog_unit ..............   Passed    6.38 sec
+      Start 17: recipe_registry_rpc_process
+17/27 Test #17: recipe_registry_rpc_process ......   Passed    6.56 sec
+      Start 18: history_catalog_unit
+18/27 Test #18: history_catalog_unit .............   Passed    7.95 sec
+      Start 19: history_rpc_process
+19/27 Test #19: history_rpc_process ..............   Passed    6.76 sec
+      Start 20: task_catalog_unit
+20/27 Test #20: task_catalog_unit ................   Passed    6.69 sec
+      Start 21: task_rpc_process
+21/27 Test #21: task_rpc_process .................   Passed    5.91 sec
+      Start 22: task_command_unit
+22/27 Test #22: task_command_unit ................   Passed    8.54 sec
+      Start 23: task_command_rpc_process
+23/27 Test #23: task_command_rpc_process .........   Passed    6.86 sec
+      Start 24: deterministic_simulator_unit
+24/27 Test #24: deterministic_simulator_unit .....   Passed    1.22 sec
+      Start 25: simulation_runtime_unit
+25/27 Test #25: simulation_runtime_unit ..........   Passed    5.99 sec
+      Start 26: simulation_timer_scenario
+26/27 Test #26: simulation_timer_scenario ........   Passed   24.53 sec
+      Start 27: simulation_rpc_process
+27/27 Test #27: simulation_rpc_process ...........   Passed    8.92 sec
+
+100% tests passed, 0 tests failed out of 27
+
+Total Test time (real) = 194.43 sec

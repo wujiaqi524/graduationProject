@@ -1,0 +1,2 @@
+# Keep native Windows evidence bytes, including original CRLF and mixed compiler encodings.
+windows-* -text -whitespace

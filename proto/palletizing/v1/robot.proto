@@ -1,7 +1,7 @@
 syntax = "proto3";
 package palletizing.v1;
 import "palletizing/v1/types.proto";
-// S18: capabilities, list and metadata edits implemented. Snapshot/subscription require later telemetry support.
+// S23: unary snapshots expose synthetic motion with SQL-authoritative task progress. Subscription follows in S26.
 service RobotService {
   rpc GetCapabilities(GetCapabilitiesRequest) returns (GetCapabilitiesResponse);
   rpc ListRobots(ListRobotsRequest) returns (ListRobotsResponse);

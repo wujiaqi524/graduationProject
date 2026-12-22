@@ -109,7 +109,6 @@ int main(int argc, char** argv) {
     palletizing::RobotCatalog catalog(database,authentication,config.robots);
     const auto registered=catalog.initialize();
     if(!registered.ok())return fail(palletizing::runtimeCodeName(registered.code),registered.message,3);
-    palletizing::RobotService service(authentication,catalog);
     palletizing::AuthService authService(authentication);
     palletizing::UserService userService(authentication);
     palletizing::RecipeCatalog recipeCatalog(authentication);
@@ -117,6 +116,10 @@ int main(int argc, char** argv) {
     palletizing::TaskCatalog taskCatalog(authentication,config.robots);
     const auto recovered=taskCatalog.recover(database);
     if(!recovered.ok())return fail("TASK_RECOVERY_FAILURE",recovered.message,3);
+    palletizing::SimulationRuntime simulation(database,authentication,taskCatalog,config.robots,config.simulationSeed);
+    const auto simulated=simulation.initialize();
+    if(!simulated.ok())return fail("SIMULATION_FAILURE",simulated.message,3);
+    palletizing::RobotService service(authentication,catalog,simulation);
     palletizing::TaskService taskService(taskCatalog,authentication);
     palletizing::ProtectedAlarmService alarmService(authentication);
     palletizing::HistoryCatalog historyCatalog(authentication);
@@ -149,8 +152,20 @@ int main(int argc, char** argv) {
                             {"schema_version",metadata["schema_version"].toInt()},{"journal_mode",metadata["journal_mode"].toString()}};
     std::cout << QJsonDocument(ready).toJson(QJsonDocument::Compact).constData() << std::endl;
     const auto started = std::chrono::steady_clock::now();
-    while (!stopping && (config.runForMs == 0 || std::chrono::steady_clock::now() - started < std::chrono::milliseconds(config.runForMs)))
-        std::this_thread::sleep_for(std::chrono::milliseconds(25));
+    auto nextTick=started;bool simulationFault=false;
+    while (!stopping && (config.runForMs == 0 || std::chrono::steady_clock::now() - started < std::chrono::milliseconds(config.runForMs))) {
+        const auto now=std::chrono::steady_clock::now();
+        if(now>=nextTick) {
+            const auto tick=simulation.poll();
+            if(simulationFault==tick.ok()) {
+                logger.write(tick.ok()?"info":"error",tick.ok()?"simulation_resumed":"simulation_unavailable",{{"error_code",palletizing::runtimeCodeName(tick.code)}});
+                simulationFault=!tick.ok();
+            }
+            // No catch-up loop or wall-clock timer: actor stalls cannot generate bursts of boxes.
+            nextTick=std::chrono::steady_clock::now()+std::chrono::milliseconds(config.simulationTickMs);
+        }
+        std::this_thread::sleep_for(std::chrono::milliseconds(10));
+    }
     server->Shutdown(std::chrono::system_clock::now() + std::chrono::milliseconds(config.shutdownGraceMs));
     server->Wait(); database.shutdown();
     if (!logger.write("info","server_stopped",{{"reason_code",stopping ? "SIGNAL" : "AUTO_SHUTDOWN"}})) return 5;

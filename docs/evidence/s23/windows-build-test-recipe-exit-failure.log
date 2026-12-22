@@ -1,0 +1,158 @@
+**********************************************************************
+** Visual Studio 2026 Developer PowerShell v18.8.2
+** Copyright (c) 2026 Microsoft Corporation
+**********************************************************************
+-- Running vcpkg install
+Detecting compiler hash for triplet x64-windows...
+-- Using %HTTP(S)_PROXY% in environment variables.
+Compiler found: D:/vs/vs2026/VC/Tools/MSVC/14.51.36231/bin/Hostx64/x64/cl.exe
+The following packages are already installed:
+  * abseil:x64-windows@20260107.1#3
+  * c-ares:x64-windows@1.34.9
+    grpc[core,codegen]:x64-windows@1.84.0#1
+    openssl:x64-windows@3.6.5#2
+    protobuf[core,libprotoc]:x64-windows@7.36.2#1
+  * re2:x64-windows@2025-11-05
+  * utf8-range:x64-windows@7.36.2
+  * vcpkg-cmake:x64-windows@2026-11-09
+  * vcpkg-cmake-config:x64-windows@2026-07-21
+  * vcpkg-cmake-get-vars:x64-windows@2025-05-29
+  * zlib:x64-windows@1.4
+protobuf provides CMake targets:
+
+  # this is heuristically generated, and may not be correct
+  find_package(protobuf CONFIG REQUIRED)
+  target_link_libraries(main PRIVATE protobuf::libupb protobuf::libprotoc protobuf::libprotobuf protobuf::libprotobuf-lite)
+
+protobuf provides pkg-config modules:
+
+  # Google's Data Interchange Format
+  protobuf-lite
+
+  # Google's Data Interchange Format
+  protobuf
+
+  # Google's Data Interchange Format
+  upb
+
+openssl is compatible with built-in CMake targets:
+
+  find_package(OpenSSL REQUIRED)
+  target_link_libraries(main PRIVATE OpenSSL::SSL)
+  target_link_libraries(main PRIVATE OpenSSL::Crypto)
+
+grpc provides CMake targets:
+
+  # this is heuristically generated, and may not be correct
+  find_package(gRPC CONFIG REQUIRED)
+  # note: 20 additional targets are not displayed.
+  target_link_libraries(main PRIVATE gRPC::gpr gRPC::grpc gRPC::grpc++ gRPC::grpc++_alts)
+
+All requested installations completed successfully in: 768 us
+-- Running vcpkg install - done
+-- Found OpenSSL: optimized;D:/graduationProject-deps/build/product-debug/vcpkg_installed/x64-windows/lib/libcrypto.lib;debug;D:/graduationProject-deps/build/product-debug/vcpkg_installed/x64-windows/debug/lib/libcrypto.lib (found version "3.6.5")
+-- Found OpenSSL: optimized;D:/graduationProject-deps/build/product-debug/vcpkg_installed/x64-windows/lib/libcrypto.lib;debug;D:/graduationProject-deps/build/product-debug/vcpkg_installed/x64-windows/debug/lib/libcrypto.lib (found version "3.6.5") found components: Crypto
+-- Could NOT find WrapVulkanHeaders (missing: Vulkan_INCLUDE_DIR) 
+-- Could NOT find WrapVulkanHeaders (missing: Vulkan_INCLUDE_DIR) 
+-- Configuring done (32.4s)
+-- Generating done (3.6s)
+-- Build files have been written to: D:/graduationProject-deps/build/product-debug
+[1/21] Automatic MOC for target palletizing_server_runtime
+[2/20] Automatic MOC for target simulator_test
+[3/19] Building CXX object src\server\CMakeFiles\palletizing_server_runtime.dir\runtime_config.cpp.obj
+[4/19] Linking CXX static library src\server\palletizing_server_runtime.lib
+[5/19] Automatic MOC for target palletizing_service
+[6/18] Building CXX object tests\CMakeFiles\simulator_test.dir\unit\simulator_test.cpp.obj
+[7/18] Linking CXX executable bin\server_runtime_test.exe
+[8/18] Linking CXX executable bin\auth_test.exe
+[9/18] Linking CXX executable bin\simulator_test.exe
+[10/18] Building CXX object src\server\CMakeFiles\palletizing_service.dir\simulation_runtime.cpp.obj
+[11/18] Linking CXX static library src\server\palletizing_service.lib
+[12/18] Linking CXX executable bin\robot_catalog_test.exe
+[13/18] Linking CXX executable bin\palletizing_server.exe
+[14/18] Linking CXX executable bin\recipe_catalog_test.exe
+[15/18] Linking CXX executable bin\history_catalog_test.exe
+[16/18] Linking CXX executable bin\task_catalog_test.exe
+[17/18] Linking CXX executable bin\task_command_test.exe
+[18/18] Linking CXX executable bin\simulation_runtime_test.exe
+Test project D:/graduationProject-deps/build/product-debug
+      Start  1: sqlite_process_reopen
+ 1/27 Test  #1: sqlite_process_reopen ............   Passed    7.54 sec
+      Start  2: server_invalid_endpoint
+ 2/27 Test  #2: server_invalid_endpoint ..........   Passed    1.59 sec
+      Start  3: chart_render
+ 3/27 Test  #3: chart_render .....................   Passed    1.84 sec
+      Start  4: rpc_and_client_smoke
+ 4/27 Test  #4: rpc_and_client_smoke .............   Passed   19.55 sec
+      Start  5: domain_rules
+ 5/27 Test  #5: domain_rules .....................   Passed    1.19 sec
+      Start  6: database_migrations
+ 6/27 Test  #6: database_migrations ..............   Passed    2.10 sec
+      Start  7: concurrent_migration_processes
+ 7/27 Test  #7: concurrent_migration_processes ...   Passed    2.76 sec
+      Start  8: protocol_contract
+ 8/27 Test  #8: protocol_contract ................   Passed    1.33 sec
+      Start  9: idempotency_policy_rules
+ 9/27 Test  #9: idempotency_policy_rules .........   Passed    1.26 sec
+      Start 10: server_runtime_unit
+10/27 Test #10: server_runtime_unit ..............   Passed    1.75 sec
+      Start 11: server_runtime_process
+11/27 Test #11: server_runtime_process ...........   Passed    8.87 sec
+      Start 12: authentication_unit
+12/27 Test #12: authentication_unit ..............   Passed   14.82 sec
+      Start 13: authentication_rpc_process
+13/27 Test #13: authentication_rpc_process .......   Passed   12.81 sec
+      Start 14: robot_catalog_unit
+14/27 Test #14: robot_catalog_unit ...............   Passed    4.24 sec
+      Start 15: robot_registry_rpc_process
+15/27 Test #15: robot_registry_rpc_process .......   Passed   18.68 sec
+      Start 16: recipe_catalog_unit
+16/27 Test #16: recipe_catalog_unit ..............   Passed    6.38 sec
+      Start 17: recipe_registry_rpc_process
+17/27 Test #17: recipe_registry_rpc_process ......***Failed   10.55 sec
+Traceback (most recent call last):
+  File "C:\Users\HC2026071403\Desktop\graduationProject\tests\integration\recipe_process.py", line 42, in <module>
+    assert scenario.wait(timeout=5)==0,scenario.stderr.read()
+           ~~~~~~~~~~~~~^^^^^^^^^^^
+  File "D:\Python\Lib\subprocess.py", line 1280, in wait
+    return self._wait(timeout=timeout)
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "D:\Python\Lib\subprocess.py", line 1609, in _wait
+    raise TimeoutExpired(self.args, timeout)
+subprocess.TimeoutExpired: Command '['D:/graduationProject-deps/build/product-debug/bin/recipe_rpc_probe.exe', '127.0.0.1:58541']' timed out after 5 seconds
+
+      Start 18: history_catalog_unit
+18/27 Test #18: history_catalog_unit .............   Passed    7.91 sec
+      Start 19: history_rpc_process
+19/27 Test #19: history_rpc_process ..............   Passed    6.60 sec
+      Start 20: task_catalog_unit
+20/27 Test #20: task_catalog_unit ................   Passed    6.72 sec
+      Start 21: task_rpc_process
+21/27 Test #21: task_rpc_process .................   Passed    7.02 sec
+      Start 22: task_command_unit
+22/27 Test #22: task_command_unit ................   Passed    8.60 sec
+      Start 23: task_command_rpc_process
+23/27 Test #23: task_command_rpc_process .........   Passed    7.94 sec
+      Start 24: deterministic_simulator_unit
+24/27 Test #24: deterministic_simulator_unit .....   Passed    1.26 sec
+      Start 25: simulation_runtime_unit
+25/27 Test #25: simulation_runtime_unit ..........   Passed    6.02 sec
+      Start 26: simulation_timer_scenario
+26/27 Test #26: simulation_timer_scenario ........   Passed   24.58 sec
+      Start 27: simulation_rpc_process
+27/27 Test #27: simulation_rpc_process ...........   Passed    9.10 sec
+
+96% tests passed, 1 tests failed out of 27
+
+Total Test time (real) = 203.11 sec
+
+The following tests FAILED:
+	 17 - recipe_registry_rpc_process (Failed)
+Errors while running CTest
+ctest failed (exit 8)
+ËùÔÚÎ»ÖÃ C:\Users\HC2026071403\Desktop\graduationProject\scripts\dev.ps1:15 ×Ö·û: 32
++ ... STEXITCODE -ne 0) { throw "$Executable failed (exit $LASTEXITCODE)" }
++                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (ctest failed (exit 8):String) [], RuntimeException
+    + FullyQualifiedErrorId : ctest failed (exit 8)
+ 

@@ -140,3 +140,27 @@ if(BUILD_SERVER)
     $<TARGET_FILE:command_rpc_probe> "${CMAKE_BINARY_DIR}/evidence")
   set_tests_properties(task_command_rpc_process PROPERTIES TIMEOUT 150)
 endif()
+
+if(BUILD_SERVER)
+  add_executable(simulator_test unit/simulator_test.cpp)
+  target_link_libraries(simulator_test PRIVATE palletizing_simulator Qt6::Test)
+  add_test(NAME deterministic_simulator_unit COMMAND simulator_test)
+endif()
+if(BUILD_SERVER)
+  add_executable(simulation_runtime_test unit/simulation_runtime_test.cpp)
+  target_link_libraries(simulation_runtime_test PRIVATE palletizing_service Qt6::Test)
+  add_test(NAME simulation_runtime_unit COMMAND simulation_runtime_test)
+  set_tests_properties(simulation_runtime_unit PROPERTIES TIMEOUT 60)
+  add_test(NAME simulation_timer_scenario COMMAND "${Python3_EXECUTABLE}"
+    "${CMAKE_CURRENT_SOURCE_DIR}/integration/simulation_scenario.py" $<TARGET_FILE:simulation_scenario>
+    "${PROJECT_SOURCE_DIR}/config/examples/simulation-dry-run.json" "${CMAKE_BINARY_DIR}/evidence")
+  set_tests_properties(simulation_timer_scenario PROPERTIES TIMEOUT 50)
+endif()
+if(BUILD_SERVER)
+  add_executable(simulation_rpc_probe integration/simulation_rpc_probe.cpp)
+  target_link_libraries(simulation_rpc_probe PRIVATE palletizing_proto Qt6::Core)
+  add_test(NAME simulation_rpc_process COMMAND "${Python3_EXECUTABLE}"
+    "${CMAKE_CURRENT_SOURCE_DIR}/integration/simulation_process.py" $<TARGET_FILE:palletizing_server>
+    $<TARGET_FILE:simulation_rpc_probe> "${CMAKE_BINARY_DIR}/evidence")
+  set_tests_properties(simulation_rpc_process PROPERTIES TIMEOUT 120)
+endif()

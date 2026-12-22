@@ -1,3 +1,8 @@
 add_executable(capabilities_probe capabilities_probe.cpp)
 target_link_libraries(capabilities_probe PRIVATE palletizing_proto Qt6::Core)
 install(TARGETS capabilities_probe RUNTIME DESTINATION bin)
+if(BUILD_SERVER)
+  add_executable(simulation_scenario simulation_scenario.cpp)
+  target_link_libraries(simulation_scenario PRIVATE palletizing_simulator Qt6::Core)
+  install(TARGETS simulation_scenario RUNTIME DESTINATION bin)
+endif()

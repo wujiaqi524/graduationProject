@@ -1,6 +1,6 @@
 # gRPC接口基线 V0.2（S13）
 
-`proto/palletizing/v1/types.proto` 为公共消息，`robot.proto` 保留既有能力查询并扩展设备接口，`management.proto` 定义账号/配方/任务/报警/历史/仿真。共8服务、30方法。S22已实现设备3方法、账号6方法、配方4方法、历史3方法及任务5方法，合计21方法；其余9个业务处理器鉴权后返回UNIMPLEMENTED。features只公布已实现能力。
+`proto/palletizing/v1/types.proto` 为公共消息，`robot.proto` 保留既有能力查询并扩展设备接口，`management.proto` 定义账号/配方/任务/报警/历史/仿真。共8服务、30方法。S23已实现设备4方法、账号6方法、配方4方法、历史3方法及任务5方法，合计22方法；其余8个业务处理器鉴权后返回UNIMPLEMENTED。features只公布已实现能力。
 
 ## 调用、错误与兼容
 
@@ -117,3 +117,10 @@ ExecuteTaskCommand实现START/PAUSE/RESUME/CANCEL，管理员/操作员可执行
 GetCommandResult仅返回当前用户下CreateTask/ExecuteTaskCommand记录，其他用户或方法均NOT_FOUND。查到时外层OK，grpc_code携带原调用状态；原成功有result/task_at_commit，原业务拒绝有error。结果是提交时快照，不以当前状态重算；重启、取消后的旧START回执仍是原RUNNING版本，必须再GetTask核对。NOT_FOUND也不能排除尚在网络/队列中的原请求，重发仍用原ID。
 
 server schema3、client1，wire字段号/major不变。运行段记录进程boot与单调锚点，暂停/取消按单调差关闭；启动前把遗留RUNNING恢复PAUSED并按已提交checkpoint关闭旧段，恢复失败不监听。周期checkpoint、实际运动/计数及客户端自动重连未实现。新增能力task_commands/task_command_results；详见S22文档。
+
+
+## S23仿真与一元快照基础
+
+GetRobotSnapshot已实现三角色授权读取，返回本次配置设备的元数据、合成轴/速度、同事务权威任务与两侧、最多64活动报警、持久server_id/进程boot_id/设备sample_seq和设备事件水位。空/非法ID拒绝，未知配置设备NOT_FOUND，坏存储/超过报警边界UNAVAILABLE，不伪造零进度。运行effective_run_ms包含开放段实时单调差；GetTask/历史回执仍是持久化段口径。
+
+首个放箱候选等待S24确认，真实计数为0；没有生产/遥测采样持久写入。订阅边界/事件补发和客户端推流仍在S26，不能把一元快照当作完整流协议验收。新增features=robot_snapshot/simulation_motion_preview；wire字段号/major与schema不变。详细配置、模拟轴局限和复现见S23文档。

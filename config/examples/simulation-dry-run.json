@@ -1,0 +1,80 @@
+{
+  "schema": 1,
+  "seed": "20261222",
+  "tick_ms": 10,
+  "ticks": 650,
+  "robots": [
+    {
+      "robot_id": "scenario-a",
+      "axes": [
+        {
+          "axis_id": "slide-x",
+          "kind": "LINEAR_MM"
+        },
+        {
+          "axis_id": "joint-z",
+          "kind": "ROTARY_DEG"
+        },
+        {
+          "axis_id": "slide-z",
+          "kind": "LINEAR_MM"
+        }
+      ],
+      "cycle_ms": 100,
+      "boxes_per_layer": 5,
+      "left_layers": 4,
+      "right_layers": 6,
+      "commands": [
+        {
+          "tick": 20,
+          "action": "PAUSE"
+        },
+        {
+          "tick": 40,
+          "action": "RESUME"
+        }
+      ]
+    },
+    {
+      "robot_id": "scenario-b",
+      "axes": [
+        {
+          "axis_id": "slide-x",
+          "kind": "LINEAR_MM"
+        },
+        {
+          "axis_id": "joint-z",
+          "kind": "ROTARY_DEG"
+        }
+      ],
+      "cycle_ms": 100,
+      "boxes_per_layer": 5,
+      "left_layers": 0,
+      "right_layers": 2,
+      "commands": []
+    },
+    {
+      "robot_id": "scenario-c",
+      "axes": [
+        {
+          "axis_id": "joint-z",
+          "kind": "ROTARY_DEG"
+        },
+        {
+          "axis_id": "slide-z",
+          "kind": "LINEAR_MM"
+        }
+      ],
+      "cycle_ms": 100,
+      "boxes_per_layer": 5,
+      "left_layers": 2,
+      "right_layers": 2,
+      "commands": [
+        {
+          "tick": 25,
+          "action": "CANCEL"
+        }
+      ]
+    }
+  ]
+}

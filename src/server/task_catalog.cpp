@@ -66,6 +66,11 @@ TaskCatalog::TaskCatalog(AuthManager& auth,const RobotConfiguration& robots,Task
     if(!utc_)utc_=[] {return QDateTime::currentMSecsSinceEpoch();};
     if(!steady_)steady_=[] {return std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::steady_clock::now().time_since_epoch()).count();};
 }
+v1::TaskSnapshot TaskCatalog::snapshotInTransaction(QSqlDatabase& db,const std::string& id,qint64 now){
+    const auto stored=read(db,id,{},now);v1::TaskSnapshot snapshot;
+    if(!stored.ok()||!snapshot.ParseFromArray(stored.payload.constData(),int(stored.payload.size())))throw DatabaseFailure{};
+    return snapshot;
+}
 AuthResult TaskCatalog::create(const RpcIdentity& identity,const v1::CreateTaskRequest& request){
     const bool valid=validHistoryId(request.robot_id(),false)&&validHistoryId(request.recipe_id(),false)&&validHistoryId(request.source_task_id())&&request.recipe_version()>0&&request.recipe_version()<=quint64(std::numeric_limits<qint64>::max())&&targetShape(request.left())&&targetShape(request.right())&&(request.left().enabled()||request.right().enabled());
     QByteArray canonical;if(valid){frame(canonical,"palletizing.task-create.v1");frame(canonical,createMethod);frame(canonical,request.robot_id());frame(canonical,request.recipe_id());integer(canonical,request.recipe_version());for(const auto* side:{&request.left(),&request.right()}){integer(canonical,side->enabled());integer(canonical,side->target_layers());}frame(canonical,request.source_task_id());}

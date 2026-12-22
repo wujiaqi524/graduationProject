@@ -44,9 +44,10 @@ RuntimeResult loadServerConfig(const QString& filename, const QMap<QString, QStr
         configBase = QFileInfo(filename).absolutePath();
     }
     const QSet<QString> keys{"listen","data_directory","database","log_file","log_max_bytes","log_backups",
-                             "db_queue_capacity","db_busy_timeout_ms","run_for_ms","shutdown_grace_ms","auth_key_file","password_iterations","session_ttl_seconds","robots"};
+                             "db_queue_capacity","db_busy_timeout_ms","run_for_ms","shutdown_grace_ms","auth_key_file","password_iterations","session_ttl_seconds","robots","simulation"};
     for (auto i = object.begin(); i != object.end(); ++i) if (!keys.contains(i.key())) return bad("unknown_field");
     for (auto i = overrides.begin(); i != overrides.end(); ++i) if (!keys.contains(i.key())) return bad("unknown_override");
+    if(overrides.contains("simulation"))return bad("simulation (JSON configuration only)");
     if(overrides.contains("robots"))return bad("robots (JSON configuration only)");
     ServerConfig config;
     auto string = [&](const QString& key, const QString& fallback, QString* value) {
@@ -118,6 +119,21 @@ RuntimeResult loadServerConfig(const QString& filename, const QMap<QString, QStr
     config.passwordIterations=int(n);
     if(!number("session_ttl_seconds",1,86400,config.sessionTtlSeconds,&config.sessionTtlSeconds))return bad("session_ttl_seconds");
     if(object.contains("robots")) {const auto parsed=parseRobotConfiguration(object["robots"],&config.robots);if(!parsed.ok())return parsed;}
+    if(object.contains("simulation")) {
+        if(!object["simulation"].isObject())return bad("simulation");
+        const auto sim=object["simulation"].toObject();
+        for(auto i=sim.begin();i!=sim.end();++i)if(i.key()!="seed"&&i.key()!="tick_ms")return bad("simulation.unknown_field");
+        if(sim.contains("seed")) {
+            const auto text=sim["seed"].toString();bool ok=false;const auto seed=text.toULongLong(&ok);
+            if(!sim["seed"].isString()||!ok||QString::number(seed)!=text)return bad("simulation.seed (canonical uint64 string required)");
+            config.simulationSeed=seed;
+        }
+        if(sim.contains("tick_ms")) {
+            const auto tick=sim["tick_ms"].toDouble(-1);
+            if(!sim["tick_ms"].isDouble()||!std::isfinite(tick)||tick!=std::floor(tick)||tick<10||tick>1000)return bad("simulation.tick_ms");
+            config.simulationTickMs=int(tick);
+        }
+    }
     *out = std::move(config);
     return RuntimeResult::success();
 }

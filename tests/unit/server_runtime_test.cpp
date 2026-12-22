@@ -12,6 +12,7 @@
 #include <QThread>
 #include <QtTest>
 #include <array>
+#include <limits>
 #include <stdexcept>
 #include <thread>
 using namespace palletizing;
@@ -43,6 +44,13 @@ private slots:
         save(file,R"({"database":"same.db","log_file":"same.db"})");
         QVERIFY(!loadServerConfig(file,{},&config).ok());
         QVERIFY(!loadServerConfig(temp.filePath("missing.json"),{},&config).ok());
+    }
+    void simulationConfiguration() {
+        QTemporaryDir temp;const auto file=temp.filePath("simulation.json");ServerConfig config;
+        QVERIFY(loadServerConfig({}, {}, &config).ok());QCOMPARE(config.simulationTickMs,50);QCOMPARE(config.simulationSeed,quint64(20261222));
+        save(file,R"({"simulation":{"seed":"18446744073709551615","tick_ms":10}})");QVERIFY(loadServerConfig(file,{},&config).ok());QCOMPARE(config.simulationSeed,std::numeric_limits<quint64>::max());QCOMPARE(config.simulationTickMs,10);
+        for(const auto& text:{R"({"simulation":false})",R"({"simulation":{"seed":123}})",R"({"simulation":{"seed":"01"}})",R"({"simulation":{"seed":"-1"}})",R"({"simulation":{"seed":"18446744073709551616"}})",R"({"simulation":{"tick_ms":9}})",R"({"simulation":{"tick_ms":1001}})",R"({"simulation":{"tick_ms":10.5}})",R"({"simulation":{"tick_ms":true}})",R"({"simulation":{"typo":1}})"}) {save(file,text);QVERIFY(!loadServerConfig(file,{},&config).ok());}
+        QVERIFY(!loadServerConfig({},{{"simulation","{}"}},&config).ok());
     }
     void structuredLogsRotateAndExcludeSecrets() {
         QTemporaryDir temp; StructuredLogger log;QString error; const auto path=temp.filePath("logs/server.jsonl");

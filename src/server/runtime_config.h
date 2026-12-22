@@ -12,6 +12,8 @@ struct ServerConfig {
     qint64 logMaxBytes = 1024 * 1024;
     int logBackups = 3, queueCapacity = 128, busyTimeoutMs = 2000, shutdownGraceMs = 2000;
     qint64 runForMs = 0;
+    quint64 simulationSeed=20261222;
+    int simulationTickMs=50;
 };
 // JSON paths are relative to its data_directory; CLI paths remain relative to the caller's cwd.
 RuntimeResult loadServerConfig(const QString& filename, const QMap<QString, QString>& overrides,

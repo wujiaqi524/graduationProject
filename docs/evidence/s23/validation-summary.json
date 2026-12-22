@@ -1,0 +1,126 @@
+{
+  "stage": "S23 deterministic multi-robot simulation and unary snapshot foundation",
+  "base_commit": "c0aec71498512df946e3bac2df43e6626a519e4b",
+  "checked_utc": "2026-12-22T12:01:20.260540+00:00",
+  "wsl": {
+    "build": "passed",
+    "ctest_passed": 27,
+    "ctest_total": 27,
+    "ctest_elapsed_seconds": 89.87,
+    "simulation_unit_slots_including_init_cleanup": 8,
+    "simulation_runtime_unit_slots_including_init_cleanup": 7,
+    "server_runtime_unit_slots_including_init_cleanup": 7,
+    "simulation_rpc_assertions": 347,
+    "command_regression_assertions": 343,
+    "command_report_metadata_only_recheck": "passed, original assertions and budgets",
+    "project_source_compiler_warnings": 0
+  },
+  "windows": {
+    "build": "passed",
+    "ctest_passed": 27,
+    "ctest_total": 27,
+    "ctest_elapsed_seconds": 194.43,
+    "first_native_full_suite": "27/27 passed, 201.18s, before final warning/guard changes",
+    "intermediate_final_binary_suite": "26/27, 203.11s, recipe probe process exit exceeded 5s after complete; retained failure",
+    "same_final_binary_recipe_original_budget_repetitions": 3,
+    "simulation_unit_slots_including_init_cleanup": 8,
+    "simulation_runtime_unit_slots_including_init_cleanup": 7,
+    "server_runtime_unit_slots_including_init_cleanup": 7,
+    "simulation_rpc_assertions": 347,
+    "command_regression_assertions": 343,
+    "project_source_compiler_warnings": 0
+  },
+  "headless_server": {
+    "platform": "WSL",
+    "clean_build": "passed",
+    "build_dir": "/home/zx/.cache/graduationProject/build-server-s23",
+    "build_client": false,
+    "build_testing": false,
+    "simulation_rpc_assertions": 347,
+    "links_widgets": false,
+    "links_charts": false,
+    "links_x_sdk": false,
+    "missing_dynamic_libraries": false
+  },
+  "schema": {
+    "server": 3,
+    "client": 1,
+    "frozen_001_002_003_modified": false,
+    "new_tables_or_wire_fields": false,
+    "server_id_in_existing_bootstrap_settings": true
+  },
+  "implemented_rpc_methods": 22,
+  "unimplemented_business_methods_after_auth": 8,
+  "simulation": {
+    "motion_preview_implemented": true,
+    "placement_proposal_requires_authoritative_acknowledgment": true,
+    "server_holds_first_uncommitted_placement": true,
+    "real_rpc_production_rows": 0,
+    "real_rpc_telemetry_rows": 0,
+    "real_rpc_task_events": 9,
+    "deterministic_timer_scenario_mode": "in_memory_dry_run",
+    "database_writes_by_dry_run": false,
+    "scenario_a_left_right_boxes": [
+      20,
+      30
+    ],
+    "scenario_b_left_right_boxes": [
+      0,
+      10
+    ],
+    "scenario_c_canceled_left_right_boxes": [
+      1,
+      1
+    ],
+    "same_scenario_identical_repeat": true,
+    "changed_seed_changes_only_synthetic_axes": true,
+    "full_wsl_and_native_windows_scenario_results_identical": true,
+    "periodic_checkpoints_implemented": false,
+    "production_persistence_implemented": false,
+    "snapshot_rpc_implemented": true,
+    "stream_rpc_implemented": false,
+    "mode_and_alarm_use_sql_fixtures": true
+  },
+  "verification_incidents": [
+    {
+      "event": "WSL suite started before build/link finished; auth_test permission denied / Not Run",
+      "retained": "wsl-premature-ctest-interrupted.log",
+      "counted_as_pass": false
+    },
+    {
+      "event": "Initial AutoMoc/range copy, MSVC local shadow and deprecated Qt exception macro warnings",
+      "corrected": true,
+      "third_party_warnings_suppressed": false
+    }
+  ],
+  "observations": [
+    {
+      "id": "OBS-001",
+      "fixed": false,
+      "root_cause_confirmed": false,
+      "note": "Earlier authentication deadline observation remains open; not reproduced in S23 final full suites"
+    },
+    {
+      "id": "OBS-002",
+      "fixed": false,
+      "root_cause_confirmed": false,
+      "note": "Earlier Windows capabilities probe process exit observation remains open"
+    },
+    {
+      "id": "OBS-003",
+      "fixed": false,
+      "root_cause_confirmed": false,
+      "note": "Recipe RPC probe emitted complete and checks>50 before Python wait(5s) timed out; later SQL validation did not execute in that failed run. Same final binary passed three original-budget repeats and the final 27/27 full suite. Relation to OBS-002 not established."
+    }
+  ],
+  "formal_accounts_or_business_fixtures_created": false,
+  "not_completed": [
+    "S24 atomic production/placement persistence and periodic checkpoints",
+    "S26 stream snapshot/event boundary, replay and telemetry persistence",
+    "alarm APIs/statistics/CSV",
+    "client business UI and automatic reconnect",
+    "TLS/cross-machine/clean Windows deployment",
+    "FT01-FT30 complete acceptance",
+    "8-hour performance"
+  ]
+}

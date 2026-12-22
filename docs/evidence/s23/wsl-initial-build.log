@@ -1,0 +1,71 @@
+[0/1] Re-running CMake...
+-- Found OpenSSL: /home/zx/.local/share/graduationProject/sysroot/usr/lib/x86_64-linux-gnu/libcrypto.a (found version "3.0.13")  
+-- Found OpenSSL: /home/zx/.local/share/graduationProject/sysroot/usr/lib/x86_64-linux-gnu/libcrypto.a (found version "3.0.13") found components: Crypto 
+-- Configuring done (6.3s)
+-- Generating done (0.4s)
+-- Build files have been written to: /home/zx/.cache/graduationProject/build-wsl-debug
+[1/92] Building CXX object src/simulator/CMakeFiles/palletizing_simulator.dir/robot_registry.cpp.o
+[2/92] Automatic MOC for target sqlite_probe
+[3/90] Automatic MOC for target chart_test
+[4/88] Automatic MOC for target domain_test
+[5/86] Automatic MOC for target migration_test
+[6/84] Automatic MOC for target migration_probe
+[7/82] Automatic MOC for target protocol_test
+[8/80] Automatic MOC for target contract_probe
+[9/78] Automatic MOC for target consistency_test
+[10/76] Automatic MOC for target auth_rpc_probe
+[11/74] Automatic MOC for target robot_rpc_probe
+[12/72] Automatic MOC for target recipe_rpc_probe
+[13/70] Automatic MOC for target history_rpc_probe
+[14/68] Building CXX object src/simulator/CMakeFiles/palletizing_simulator.dir/robot_adapter.cpp.o
+[15/68] Linking CXX static library src/simulator/libpalletizing_simulator.a
+[16/68] Automatic MOC for target task_rpc_probe
+[17/66] Automatic MOC for target command_rpc_probe
+[18/64] Automatic MOC for target palletizing_server_runtime
+[19/63] Automatic MOC for target simulator_test
+AutoMoc warning
+---------------
+"SRC:/tests/unit/simulator_test.cpp"
+includes the moc file "simulator_test.moc", but does not contain a Q_OBJECT, Q_GADGET, Q_GADGET_EXPORT, Q_NAMESPACE or Q_NAMESPACE_EXPORT macro.
+
+[20/63] Building CXX object tests/CMakeFiles/simulator_test.dir/simulator_test_autogen/mocs_compilation.cpp.o
+[21/63] Building CXX object src/server/CMakeFiles/palletizing_server_runtime.dir/runtime_config.cpp.o
+[22/63] Linking CXX static library src/server/libpalletizing_server_runtime.a
+[23/63] Automatic MOC for target palletizing_auth
+[24/61] Automatic MOC for target palletizing_service
+[25/60] Building CXX object tests/CMakeFiles/simulator_test.dir/unit/simulator_test.cpp.o
+/mnt/c/Users/HC2026071403/Desktop/graduationProject/tests/unit/simulator_test.cpp: In member function ‘void SimulatorTest::stagesPauseResumeCancelAndIsolation()’:
+/mnt/c/Users/HC2026071403/Desktop/graduationProject/tests/unit/simulator_test.cpp:23:24: warning: loop variable ‘<structured bindings>’ creates a copy from type ‘const std::pair<unsigned int, palletizing::simulation::Phase>’ [-Wrange-loop-construct]
+   23 |         for(const auto [time,phase]:{std::pair<unsigned,simulation::Phase>{10,simulation::Phase::Picking},{20,simulation::Phase::Lifting},{40,simulation::Phase::Transferring},{80,simulation::Phase::Placing}}){x.effectiveMs=time;auto observed=a.observe(x);QVERIFY(observed.ok);QCOMPARE(int(observed.frame.phase),int(phase));QVERIFY(observed.frame.speedMmPerSecond>0);}
+      |                        ^~~~~~~~~~~~
+/mnt/c/Users/HC2026071403/Desktop/graduationProject/tests/unit/simulator_test.cpp:23:24: note: use reference type to prevent copying
+   23 |         for(const auto [time,phase]:{std::pair<unsigned,simulation::Phase>{10,simulation::Phase::Picking},{20,simulation::Phase::Lifting},{40,simulation::Phase::Transferring},{80,simulation::Phase::Placing}}){x.effectiveMs=time;auto observed=a.observe(x);QVERIFY(observed.ok);QCOMPARE(int(observed.frame.phase),int(phase));QVERIFY(observed.frame.speedMmPerSecond>0);}
+      |                        ^~~~~~~~~~~~
+      |                        &
+[26/60] Building CXX object src/server/CMakeFiles/palletizing_service.dir/robot_service.cpp.o
+[27/60] Building CXX object src/server/CMakeFiles/palletizing_service.dir/robot_catalog.cpp.o
+[28/60] Building CXX object src/server/CMakeFiles/palletizing_service.dir/simulation_runtime.cpp.o
+[29/60] Building CXX object src/server/CMakeFiles/palletizing_service.dir/task_catalog.cpp.o
+[30/60] Linking CXX executable bin/simulator_test
+[31/60] Automatic MOC for target auth_test
+[32/59] Automatic MOC for target server_runtime_test
+[33/58] Building CXX object src/server/CMakeFiles/palletizing_service.dir/task_service.cpp.o
+[34/58] Linking CXX static library src/server/libpalletizing_service.a
+[35/58] Automatic MOC for target palletizing_server
+[36/57] Building CXX object tests/CMakeFiles/server_runtime_test.dir/unit/server_runtime_test.cpp.o
+[37/57] Linking CXX executable bin/server_runtime_test
+[38/57] Linking CXX executable bin/auth_test
+[39/57] Automatic MOC for target robot_catalog_test
+[40/56] Linking CXX executable bin/robot_catalog_test
+[41/56] Automatic MOC for target recipe_catalog_test
+[42/55] Linking CXX executable bin/recipe_catalog_test
+[43/55] Automatic MOC for target history_catalog_test
+[44/54] Building CXX object src/server/CMakeFiles/palletizing_server.dir/main.cpp.o
+[45/54] Linking CXX executable bin/history_catalog_test
+[46/54] Linking CXX executable bin/palletizing_server
+[47/54] Automatic MOC for target task_catalog_test
+[48/53] Automatic MOC for target task_command_test
+[49/52] Building CXX object tests/CMakeFiles/task_catalog_test.dir/unit/task_catalog_test.cpp.o
+[50/52] Linking CXX executable bin/task_catalog_test
+[51/52] Building CXX object tests/CMakeFiles/task_command_test.dir/unit/task_command_test.cpp.o
+[52/52] Linking CXX executable bin/task_command_test

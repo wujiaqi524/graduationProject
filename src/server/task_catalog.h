@@ -8,6 +8,11 @@ class TaskCatalog {
 public:
     TaskCatalog(AuthManager&,const RobotConfiguration&,TaskClockOptions={});
     RuntimeResult recover(DatabaseExecutor&);
+    // Internal actor-thread read; callers supply their own authorization/transaction.
+    static v1::TaskSnapshot snapshotInTransaction(QSqlDatabase&,const std::string&,qint64 now);
+    const QString& bootId() const {return bootId_;}
+    qint64 utcNow() const {return utc_();}
+    qint64 steadyNow() const {return steady_();}
     AuthResult execute(const RpcIdentity&,const v1::ExecuteTaskCommandRequest&);
     AuthResult commandResult(const RpcIdentity&,const v1::GetCommandResultRequest&);
     AuthResult create(const RpcIdentity&,const v1::CreateTaskRequest&);

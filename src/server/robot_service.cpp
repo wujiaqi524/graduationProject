@@ -13,7 +13,7 @@ grpc::Status invoke(grpc::ServerContext* context,Reply* reply,Callback callback,
     }catch(...){return finishAuth(context,unexpected());}
 }
 }
-RobotService::RobotService(AuthManager& auth,RobotCatalog& catalog):auth_(auth),catalog_(catalog) {}
+RobotService::RobotService(AuthManager& auth,RobotCatalog& catalog,SimulationRuntime& simulation):auth_(auth),catalog_(catalog),simulation_(simulation) {}
 grpc::Status RobotService::GetCapabilities(grpc::ServerContext* context,const v1::GetCapabilitiesRequest* request,v1::GetCapabilitiesResponse* response) {
     try {
         const auto result=catalog_.capabilities(*request);if(!result.ok())return finishAuth(context,result);
@@ -27,6 +27,6 @@ grpc::Status RobotService::ListRobots(grpc::ServerContext* context,const v1::Lis
 grpc::Status RobotService::UpdateRobotMetadata(grpc::ServerContext* context,const v1::UpdateRobotMetadataRequest* request,v1::UpdateRobotMetadataResponse* response) {
     return invoke(context,response,[&](const RpcIdentity& identity){return catalog_.update(identity,*request);},request->context().request_id());
 }
-grpc::Status RobotService::GetRobotSnapshot(grpc::ServerContext* context,const v1::GetRobotSnapshotRequest*,v1::RobotSnapshot*) {return guardedUnavailable(auth_,context,"/palletizing.v1.RobotService/GetRobotSnapshot");}
+grpc::Status RobotService::GetRobotSnapshot(grpc::ServerContext* context,const v1::GetRobotSnapshotRequest* request,v1::RobotSnapshot* response) {return invoke(context,response,[&](const RpcIdentity& identity){return simulation_.snapshot(identity,*request);});}
 grpc::Status RobotService::SubscribeRobot(grpc::ServerContext* context,const v1::SubscribeRobotRequest*,grpc::ServerWriter<v1::RobotStreamMessage>*) {return guardedUnavailable(auth_,context,"/palletizing.v1.RobotService/SubscribeRobot");}
 }
