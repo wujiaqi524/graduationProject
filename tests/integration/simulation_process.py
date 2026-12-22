@@ -5,7 +5,7 @@ with tempfile.TemporaryDirectory(prefix='仿真 simulation ') as directory:
     root=pathlib.Path(directory);database=root/'simulation.db';key=root/'private/keys.json';config=root/'server.json';password=secrets.token_urlsafe(24);user_password=secrets.token_urlsafe(24)
     axes=[{'axis_id':'slide-x','kind':'LINEAR_MM'},{'axis_id':'joint-y','kind':'ROTARY_DEG'},{'axis_id':'slide-z','kind':'LINEAR_MM'}]
     config.write_text(json.dumps({'listen':'127.0.0.1:0','data_directory':str(root),'database':str(database),'auth_key_file':str(key),'simulation':{'seed':'20261222','tick_ms':10},'robots':[{'robot_id':f'robot-00{i}','name':f'仿真设备{i}','group':'混合轴','mode':'AUTO','axes':axes[:4-i]} for i in (1,2,3)]},ensure_ascii=False),encoding='utf-8')
-    command=[server_bin,'--config',str(config)]
+    command=[server_bin,'--simulation-preview','--config',str(config)]
     setup=subprocess.run(command+['--initialize-admin','simulation-admin'],input=json.dumps({'password':password,'display_name':'仿真管理员'}),capture_output=True,text=True,encoding='utf-8',timeout=15);assert setup.returncode==0,(setup.returncode,setup.stderr)
     def stop(process):
         if process.poll() is None:process.terminate()
@@ -17,7 +17,7 @@ with tempfile.TemporaryDirectory(prefix='仿真 simulation ') as directory:
         except BaseException:stop(p);raise
     server,ready=start();scenario=None
     try:
-        assert ready['schema_version']==3 and ready['robots']==3
+        assert ready['schema_version']==4 and ready['robots']==3 and ready['simulation_commit_placements'] is False
         scenario=subprocess.Popen([probe,ready['endpoint']],stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True,encoding='utf-8');scenario.stdin.write(json.dumps({'password':password,'user_password':user_password})+'\n');scenario.stdin.flush();output=queue.Queue()
         def collect():
             for line in scenario.stdout:output.put(line)
@@ -53,5 +53,5 @@ with tempfile.TemporaryDirectory(prefix='仿真 simulation ') as directory:
                 raw=value if isinstance(value,bytes) else value.encode();assert password.encode() not in raw and user_password.encode() not in raw
     for path in root.glob('*.jsonl*'):
         raw=path.read_text(encoding='utf-8');assert password not in raw and user_password not in raw
-report.update({'timer_motion_observed':True,'pause_resume_cancel_isolation':True,'placement_preview_only':True,'periodic_checkpoints_implemented':False,'production_rows':0,'telemetry_rows':0,'robot_count':3,'ready':ready,'checks_description':['three-role authenticated real RPC snapshots and mixed-axis units','real START, PAUSE, RESUME, CANCEL; phase freeze and multi-robot isolation','one placement preview held pending; repeated reads never create production or business events','SQL fixtures for mode/acknowledged blocking alarm/recovery reflected in snapshot','force kill/restart preserves server identity, replaces boot identity, recovers RUNNING task to PAUSED without uncommitted duration or boxes','SQLite integrity/FKs, 9 real task events, zero SQL production/telemetry']})
+report.update({'timer_motion_observed':True,'pause_resume_cancel_isolation':True,'placement_preview_only':True,'scenario_mode':'simulation_preview','periodic_checkpoints_enabled_in_this_scenario':False,'production_rows':0,'telemetry_rows':0,'robot_count':3,'ready':ready,'checks_description':['three-role authenticated real RPC snapshots and mixed-axis units','real START, PAUSE, RESUME, CANCEL; phase freeze and multi-robot isolation','one placement preview held pending; repeated reads never create production or business events','SQL fixtures for mode/acknowledged blocking alarm/recovery reflected in snapshot','force kill/restart preserves server identity, replaces boot identity, recovers RUNNING task to PAUSED without uncommitted duration or boxes','SQLite integrity/FKs, 9 real task events, zero SQL production/telemetry']})
 (evidence/'simulation-rpc.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8');print(json.dumps(report,ensure_ascii=False))

@@ -1,0 +1,26 @@
+[1/37] Automatic MOC for target server_runtime_test
+[2/36] Automatic MOC for target auth_test
+[3/35] Automatic MOC for target robot_catalog_test
+[4/34] Automatic MOC for target recipe_catalog_test
+[5/33] Automatic MOC for target history_catalog_test
+[6/32] Automatic MOC for target task_catalog_test
+[7/31] Automatic MOC for target task_command_test
+[8/30] Automatic MOC for target simulation_runtime_test
+[9/29] Linking CXX executable bin/palletizing_server
+[10/29] Automatic MOC for target production_test
+[11/28] Automatic MOC for target production_rpc_probe
+[12/27] Linking CXX executable bin/server_runtime_test
+[13/27] Automatic MOC for target production_atomic_test
+[14/26] Linking CXX executable bin/auth_test
+[15/26] Linking CXX executable bin/robot_catalog_test
+[16/26] Linking CXX executable bin/recipe_catalog_test
+[17/26] Linking CXX executable bin/history_catalog_test
+[18/26] Linking CXX executable bin/task_catalog_test
+[19/26] Linking CXX executable bin/task_command_test
+[20/26] Linking CXX executable bin/simulation_runtime_test
+[21/26] Building CXX object tests/CMakeFiles/production_test.dir/unit/production_test.cpp.o
+[22/26] Building CXX object tests/CMakeFiles/production_atomic_test.dir/unit/production_atomic_test.cpp.o
+[23/26] Linking CXX executable bin/production_test
+[24/26] Linking CXX executable bin/production_atomic_test
+[25/26] Building CXX object tests/CMakeFiles/production_rpc_probe.dir/integration/production_rpc_probe.cpp.o
+[26/26] Linking CXX executable bin/production_rpc_probe

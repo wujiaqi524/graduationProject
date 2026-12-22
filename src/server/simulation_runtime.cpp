@@ -4,6 +4,7 @@
 #include <QUuid>
 #include <QSqlError>
 #include <limits>
+#include <memory>
 #include <stdexcept>
 namespace palletizing {
 namespace {
@@ -22,7 +23,7 @@ v1::RobotMode mode(const QString& text){if(text=="AUTO")return v1::ROBOT_MODE_AU
 v1::AlarmSeverity severity(const QString& text){if(text=="INFO")return v1::ALARM_SEVERITY_INFO;if(text=="WARNING")return v1::ALARM_SEVERITY_WARNING;if(text=="ERROR")return v1::ALARM_SEVERITY_ERROR;if(text=="CRITICAL")return v1::ALARM_SEVERITY_CRITICAL;throw DatabaseFailure{};}
 RuntimeResult unavailable(){return RuntimeResult::failure(RuntimeCode::StorageFailure,"Simulation snapshot unavailable");}
 }
-SimulationRuntime::SimulationRuntime(DatabaseExecutor& db,AuthManager& auth,TaskCatalog& tasks,const RobotConfiguration& config,quint64 seed):database_(db),auth_(auth),tasks_(tasks){
+SimulationRuntime::SimulationRuntime(DatabaseExecutor& db,AuthManager& auth,TaskCatalog& tasks,const RobotConfiguration& config,quint64 seed,bool commitPlacements):database_(db),auth_(auth),tasks_(tasks),commitPlacements_(commitPlacements){
     for(const auto& robot:config){simulation::Configuration c{robot.id.toStdString(),{},seed};for(const auto& axis:robot.axes)c.axes.push_back({axis.id.toStdString(),axis.kind=="ROTARY_DEG"?domain::AxisKind::RotaryDegrees:domain::AxisKind::LinearMillimeters});robots_.emplace(robot.id,RobotModel{robot,simulation::DeterministicAdapter(std::move(c)),0});}
 }
 RuntimeResult SimulationRuntime::initialize(){
@@ -68,9 +69,24 @@ v1::RobotSnapshot SimulationRuntime::observe(QSqlDatabase& db,RobotModel& model,
     snapshot.set_event_seq(events.value(0).toULongLong());snapshot.set_sample_seq(++model.sequence);snapshot.set_sampled_at_utc_ms(utc);snapshot.set_boot_id(tasks_.bootId().toStdString());snapshot.set_server_id(serverId_.toStdString());if(snapshot.ByteSizeLong()>512*1024)throw DatabaseFailure{};return snapshot;
 }
 RuntimeResult SimulationRuntime::poll(){
-    return database_.submit([this](QSqlDatabase& db){try{
-        auto candidate=robots_;const auto utc=tasks_.utcNow(),steady=tasks_.steadyNow();for(auto& pair:candidate)observe(db,pair.second,utc,steady);robots_.swap(candidate);return RuntimeResult::success();
-    }catch(const DatabaseFailure&){return unavailable();}}).get();
+    // Candidate models live outside Work so publication can occur on the actor after COMMIT.
+    auto candidate=std::make_shared<decltype(robots_)>();
+    return database_.submit([this,candidate](QSqlDatabase& db){try{
+        *candidate=robots_;const auto utc=tasks_.utcNow(),steady=tasks_.steadyNow();
+        for(auto& pair:*candidate) {
+            auto snapshot=observe(db,pair.second,utc,steady);
+            const auto pending=pair.second.adapter.frame().pending;
+            if(commitPlacements_&&snapshot.has_active_task()&&snapshot.active_task().status()==v1::TASK_STATUS_RUNNING) {
+                if(pending&&snapshot.state()==v1::ROBOT_STATE_RUNNING) {
+                    const auto placed=tasks_.placeInTransaction(db,*pending,tasks_.bootId(),utc,steady);
+                    if(!placed.ok())return RuntimeResult::failure(RuntimeCode::StorageFailure,"Placement transaction rejected");
+                    // Re-read SQL authority within this transaction; publish this acknowledgment only after COMMIT.
+                    observe(db,pair.second,utc,steady);
+                } else tasks_.checkpointInTransaction(db,snapshot.active_task().task_id(),utc,steady);
+            }
+        }
+        return RuntimeResult::success();
+    }catch(const DatabaseFailure&){return unavailable();}},DatabaseWorkMode::WriteTransaction,[this,candidate]() noexcept {robots_.swap(*candidate);}).get();
 }
 AuthResult SimulationRuntime::snapshot(const RpcIdentity& identity,const v1::GetRobotSnapshotRequest& request){
     return auth_.queryAuthorized(identity,"/palletizing.v1.RobotService/GetRobotSnapshot",[this,request](QSqlDatabase& db,const v1::UserInfo&,qint64){

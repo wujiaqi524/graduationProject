@@ -1,0 +1,525 @@
+{
+  "same_scenario_identical": true,
+  "different_seed_changes_synthetic_axes_only": true,
+  "pause_cancel_isolation": true,
+  "dry_run_only": true,
+  "runs": 3,
+  "result": {
+    "clock": "QTimer fixed logical steps; scheduling jitter does not change logical time",
+    "database_writes": false,
+    "mode": "in_memory_dry_run",
+    "robots": [
+      {
+        "axes": [
+          {
+            "axis_id": "slide-x",
+            "kind": "LINEAR_MM",
+            "position": 2300
+          },
+          {
+            "axis_id": "joint-z",
+            "kind": "ROTARY_DEG",
+            "position": 17
+          },
+          {
+            "axis_id": "slide-z",
+            "kind": "LINEAR_MM",
+            "position": 1100
+          }
+        ],
+        "effective_ms": "5000",
+        "left_boxes": "20",
+        "order": "LRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRRRRRRRRRRR",
+        "phase": "COMPLETED",
+        "placements": [
+          {
+            "index_in_layer": 0,
+            "layer": 1,
+            "pallet_complete": false,
+            "sequence": "1",
+            "side": "LEFT"
+          },
+          {
+            "index_in_layer": 0,
+            "layer": 1,
+            "pallet_complete": false,
+            "sequence": "2",
+            "side": "RIGHT"
+          },
+          {
+            "index_in_layer": 1,
+            "layer": 1,
+            "pallet_complete": false,
+            "sequence": "3",
+            "side": "LEFT"
+          },
+          {
+            "index_in_layer": 1,
+            "layer": 1,
+            "pallet_complete": false,
+            "sequence": "4",
+            "side": "RIGHT"
+          },
+          {
+            "index_in_layer": 2,
+            "layer": 1,
+            "pallet_complete": false,
+            "sequence": "5",
+            "side": "LEFT"
+          },
+          {
+            "index_in_layer": 2,
+            "layer": 1,
+            "pallet_complete": false,
+            "sequence": "6",
+            "side": "RIGHT"
+          },
+          {
+            "index_in_layer": 3,
+            "layer": 1,
+            "pallet_complete": false,
+            "sequence": "7",
+            "side": "LEFT"
+          },
+          {
+            "index_in_layer": 3,
+            "layer": 1,
+            "pallet_complete": false,
+            "sequence": "8",
+            "side": "RIGHT"
+          },
+          {
+            "index_in_layer": 4,
+            "layer": 1,
+            "pallet_complete": false,
+            "sequence": "9",
+            "side": "LEFT"
+          },
+          {
+            "index_in_layer": 4,
+            "layer": 1,
+            "pallet_complete": false,
+            "sequence": "10",
+            "side": "RIGHT"
+          },
+          {
+            "index_in_layer": 0,
+            "layer": 2,
+            "pallet_complete": false,
+            "sequence": "11",
+            "side": "LEFT"
+          },
+          {
+            "index_in_layer": 0,
+            "layer": 2,
+            "pallet_complete": false,
+            "sequence": "12",
+            "side": "RIGHT"
+          },
+          {
+            "index_in_layer": 1,
+            "layer": 2,
+            "pallet_complete": false,
+            "sequence": "13",
+            "side": "LEFT"
+          },
+          {
+            "index_in_layer": 1,
+            "layer": 2,
+            "pallet_complete": false,
+            "sequence": "14",
+            "side": "RIGHT"
+          },
+          {
+            "index_in_layer": 2,
+            "layer": 2,
+            "pallet_complete": false,
+            "sequence": "15",
+            "side": "LEFT"
+          },
+          {
+            "index_in_layer": 2,
+            "layer": 2,
+            "pallet_complete": false,
+            "sequence": "16",
+            "side": "RIGHT"
+          },
+          {
+            "index_in_layer": 3,
+            "layer": 2,
+            "pallet_complete": false,
+            "sequence": "17",
+            "side": "LEFT"
+          },
+          {
+            "index_in_layer": 3,
+            "layer": 2,
+            "pallet_complete": false,
+            "sequence": "18",
+            "side": "RIGHT"
+          },
+          {
+            "index_in_layer": 4,
+            "layer": 2,
+            "pallet_complete": false,
+            "sequence": "19",
+            "side": "LEFT"
+          },
+          {
+            "index_in_layer": 4,
+            "layer": 2,
+            "pallet_complete": false,
+            "sequence": "20",
+            "side": "RIGHT"
+          },
+          {
+            "index_in_layer": 0,
+            "layer": 3,
+            "pallet_complete": false,
+            "sequence": "21",
+            "side": "LEFT"
+          },
+          {
+            "index_in_layer": 0,
+            "layer": 3,
+            "pallet_complete": false,
+            "sequence": "22",
+            "side": "RIGHT"
+          },
+          {
+            "index_in_layer": 1,
+            "layer": 3,
+            "pallet_complete": false,
+            "sequence": "23",
+            "side": "LEFT"
+          },
+          {
+            "index_in_layer": 1,
+            "layer": 3,
+            "pallet_complete": false,
+            "sequence": "24",
+            "side": "RIGHT"
+          },
+          {
+            "index_in_layer": 2,
+            "layer": 3,
+            "pallet_complete": false,
+            "sequence": "25",
+            "side": "LEFT"
+          },
+          {
+            "index_in_layer": 2,
+            "layer": 3,
+            "pallet_complete": false,
+            "sequence": "26",
+            "side": "RIGHT"
+          },
+          {
+            "index_in_layer": 3,
+            "layer": 3,
+            "pallet_complete": false,
+            "sequence": "27",
+            "side": "LEFT"
+          },
+          {
+            "index_in_layer": 3,
+            "layer": 3,
+            "pallet_complete": false,
+            "sequence": "28",
+            "side": "RIGHT"
+          },
+          {
+            "index_in_layer": 4,
+            "layer": 3,
+            "pallet_complete": false,
+            "sequence": "29",
+            "side": "LEFT"
+          },
+          {
+            "index_in_layer": 4,
+            "layer": 3,
+            "pallet_complete": false,
+            "sequence": "30",
+            "side": "RIGHT"
+          },
+          {
+            "index_in_layer": 0,
+            "layer": 4,
+            "pallet_complete": false,
+            "sequence": "31",
+            "side": "LEFT"
+          },
+          {
+            "index_in_layer": 0,
+            "layer": 4,
+            "pallet_complete": false,
+            "sequence": "32",
+            "side": "RIGHT"
+          },
+          {
+            "index_in_layer": 1,
+            "layer": 4,
+            "pallet_complete": false,
+            "sequence": "33",
+            "side": "LEFT"
+          },
+          {
+            "index_in_layer": 1,
+            "layer": 4,
+            "pallet_complete": false,
+            "sequence": "34",
+            "side": "RIGHT"
+          },
+          {
+            "index_in_layer": 2,
+            "layer": 4,
+            "pallet_complete": false,
+            "sequence": "35",
+            "side": "LEFT"
+          },
+          {
+            "index_in_layer": 2,
+            "layer": 4,
+            "pallet_complete": false,
+            "sequence": "36",
+            "side": "RIGHT"
+          },
+          {
+            "index_in_layer": 3,
+            "layer": 4,
+            "pallet_complete": false,
+            "sequence": "37",
+            "side": "LEFT"
+          },
+          {
+            "index_in_layer": 3,
+            "layer": 4,
+            "pallet_complete": false,
+            "sequence": "38",
+            "side": "RIGHT"
+          },
+          {
+            "index_in_layer": 4,
+            "layer": 4,
+            "pallet_complete": true,
+            "sequence": "39",
+            "side": "LEFT"
+          },
+          {
+            "index_in_layer": 4,
+            "layer": 4,
+            "pallet_complete": false,
+            "sequence": "40",
+            "side": "RIGHT"
+          },
+          {
+            "index_in_layer": 0,
+            "layer": 5,
+            "pallet_complete": false,
+            "sequence": "41",
+            "side": "RIGHT"
+          },
+          {
+            "index_in_layer": 1,
+            "layer": 5,
+            "pallet_complete": false,
+            "sequence": "42",
+            "side": "RIGHT"
+          },
+          {
+            "index_in_layer": 2,
+            "layer": 5,
+            "pallet_complete": false,
+            "sequence": "43",
+            "side": "RIGHT"
+          },
+          {
+            "index_in_layer": 3,
+            "layer": 5,
+            "pallet_complete": false,
+            "sequence": "44",
+            "side": "RIGHT"
+          },
+          {
+            "index_in_layer": 4,
+            "layer": 5,
+            "pallet_complete": false,
+            "sequence": "45",
+            "side": "RIGHT"
+          },
+          {
+            "index_in_layer": 0,
+            "layer": 6,
+            "pallet_complete": false,
+            "sequence": "46",
+            "side": "RIGHT"
+          },
+          {
+            "index_in_layer": 1,
+            "layer": 6,
+            "pallet_complete": false,
+            "sequence": "47",
+            "side": "RIGHT"
+          },
+          {
+            "index_in_layer": 2,
+            "layer": 6,
+            "pallet_complete": false,
+            "sequence": "48",
+            "side": "RIGHT"
+          },
+          {
+            "index_in_layer": 3,
+            "layer": 6,
+            "pallet_complete": false,
+            "sequence": "49",
+            "side": "RIGHT"
+          },
+          {
+            "index_in_layer": 4,
+            "layer": 6,
+            "pallet_complete": true,
+            "sequence": "50",
+            "side": "RIGHT"
+          }
+        ],
+        "right_boxes": "30",
+        "robot_id": "scenario-a",
+        "status": "COMPLETED"
+      },
+      {
+        "axes": [
+          {
+            "axis_id": "slide-x",
+            "kind": "LINEAR_MM",
+            "position": 2300
+          },
+          {
+            "axis_id": "joint-z",
+            "kind": "ROTARY_DEG",
+            "position": 15
+          }
+        ],
+        "effective_ms": "1000",
+        "left_boxes": "0",
+        "order": "RRRRRRRRRR",
+        "phase": "COMPLETED",
+        "placements": [
+          {
+            "index_in_layer": 0,
+            "layer": 1,
+            "pallet_complete": false,
+            "sequence": "1",
+            "side": "RIGHT"
+          },
+          {
+            "index_in_layer": 1,
+            "layer": 1,
+            "pallet_complete": false,
+            "sequence": "2",
+            "side": "RIGHT"
+          },
+          {
+            "index_in_layer": 2,
+            "layer": 1,
+            "pallet_complete": false,
+            "sequence": "3",
+            "side": "RIGHT"
+          },
+          {
+            "index_in_layer": 3,
+            "layer": 1,
+            "pallet_complete": false,
+            "sequence": "4",
+            "side": "RIGHT"
+          },
+          {
+            "index_in_layer": 4,
+            "layer": 1,
+            "pallet_complete": false,
+            "sequence": "5",
+            "side": "RIGHT"
+          },
+          {
+            "index_in_layer": 0,
+            "layer": 2,
+            "pallet_complete": false,
+            "sequence": "6",
+            "side": "RIGHT"
+          },
+          {
+            "index_in_layer": 1,
+            "layer": 2,
+            "pallet_complete": false,
+            "sequence": "7",
+            "side": "RIGHT"
+          },
+          {
+            "index_in_layer": 2,
+            "layer": 2,
+            "pallet_complete": false,
+            "sequence": "8",
+            "side": "RIGHT"
+          },
+          {
+            "index_in_layer": 3,
+            "layer": 2,
+            "pallet_complete": false,
+            "sequence": "9",
+            "side": "RIGHT"
+          },
+          {
+            "index_in_layer": 4,
+            "layer": 2,
+            "pallet_complete": true,
+            "sequence": "10",
+            "side": "RIGHT"
+          }
+        ],
+        "right_boxes": "10",
+        "robot_id": "scenario-b",
+        "status": "COMPLETED"
+      },
+      {
+        "axes": [
+          {
+            "axis_id": "joint-z",
+            "kind": "ROTARY_DEG",
+            "position": -12
+          },
+          {
+            "axis_id": "slide-z",
+            "kind": "LINEAR_MM",
+            "position": -700
+          }
+        ],
+        "effective_ms": "240",
+        "left_boxes": "1",
+        "order": "LR",
+        "phase": "CANCELED",
+        "placements": [
+          {
+            "index_in_layer": 0,
+            "layer": 1,
+            "pallet_complete": false,
+            "sequence": "1",
+            "side": "LEFT"
+          },
+          {
+            "index_in_layer": 0,
+            "layer": 1,
+            "pallet_complete": false,
+            "sequence": "2",
+            "side": "RIGHT"
+          }
+        ],
+        "right_boxes": "1",
+        "robot_id": "scenario-c",
+        "status": "CANCELED"
+      }
+    ],
+    "seed": "20261222",
+    "tick_ms": 10,
+    "ticks": 650
+  }
+}

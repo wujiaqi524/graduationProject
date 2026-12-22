@@ -122,7 +122,11 @@ RuntimeResult loadServerConfig(const QString& filename, const QMap<QString, QStr
     if(object.contains("simulation")) {
         if(!object["simulation"].isObject())return bad("simulation");
         const auto sim=object["simulation"].toObject();
-        for(auto i=sim.begin();i!=sim.end();++i)if(i.key()!="seed"&&i.key()!="tick_ms")return bad("simulation.unknown_field");
+        for(auto i=sim.begin();i!=sim.end();++i)if(i.key()!="seed"&&i.key()!="tick_ms"&&i.key()!="commit_placements")return bad("simulation.unknown_field");
+        if(sim.contains("commit_placements")) {
+            if(!sim["commit_placements"].isBool())return bad("simulation.commit_placements");
+            config.simulationCommitPlacements=sim["commit_placements"].toBool();
+        }
         if(sim.contains("seed")) {
             const auto text=sim["seed"].toString();bool ok=false;const auto seed=text.toULongLong(&ok);
             if(!sim["seed"].isString()||!ok||QString::number(seed)!=text)return bad("simulation.seed (canonical uint64 string required)");

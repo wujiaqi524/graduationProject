@@ -14,6 +14,7 @@ struct ServerConfig {
     qint64 runForMs = 0;
     quint64 simulationSeed=20261222;
     int simulationTickMs=50;
+    bool simulationCommitPlacements=true;
 };
 // JSON paths are relative to its data_directory; CLI paths remain relative to the caller's cwd.
 RuntimeResult loadServerConfig(const QString& filename, const QMap<QString, QString>& overrides,

@@ -1,0 +1,10 @@
+Internal ctest changing into directory: /home/zx/.cache/graduationProject/build-wsl-debug
+Test project /home/zx/.cache/graduationProject/build-wsl-debug
+    Start 23: task_command_rpc_process
+1/2 Test #23: task_command_rpc_process .........   Passed    2.49 sec
+    Start 27: simulation_rpc_process
+2/2 Test #27: simulation_rpc_process ...........   Passed    3.77 sec
+
+100% tests passed, 0 tests failed out of 2
+
+Total Test time (real) =   6.27 sec

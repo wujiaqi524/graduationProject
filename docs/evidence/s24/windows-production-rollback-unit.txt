@@ -1,0 +1,18 @@
+********* Start testing of ProductionAtomicTest *********
+Config: Using QtTest library 6.8.3, Qt 6.8.3 (x86_64-little_endian-llp64 shared (dynamic) debug build; by MSVC 2022), windows 11
+PASS   : ProductionAtomicTest::initTestCase()
+PASS   : ProductionAtomicTest::rollbackAtEveryWrite(segment)
+PASS   : ProductionAtomicTest::rollbackAtEveryWrite(pallet)
+PASS   : ProductionAtomicTest::rollbackAtEveryWrite(box-event)
+PASS   : ProductionAtomicTest::rollbackAtEveryWrite(production)
+PASS   : ProductionAtomicTest::rollbackAtEveryWrite(task-complete)
+PASS   : ProductionAtomicTest::rollbackAtEveryWrite(summary)
+PASS   : ProductionAtomicTest::rollbackAtEveryWrite(complete-event)
+PASS   : ProductionAtomicTest::rollbackAtEveryWrite(complete-audit)
+PASS   : ProductionAtomicTest::actualCommitFailureNeverPublishesAck()
+PASS   : ProductionAtomicTest::multiRobotBatchIsAtomic()
+PASS   : ProductionAtomicTest::lastPlacementRacesCancellation()
+PASS   : ProductionAtomicTest::publicationHookRunsOnlyAfterCommit()
+PASS   : ProductionAtomicTest::cleanupTestCase()
+Totals: 14 passed, 0 failed, 0 skipped, 0 blacklisted, 14583ms
+********* Finished testing of ProductionAtomicTest *********

@@ -1,0 +1,72 @@
+{
+  "listen": "127.0.0.1:50051",
+  "data_directory": "../../runtime/production-demo",
+  "database": "server.db",
+  "simulation": {
+    "seed": "20261222",
+    "tick_ms": 10,
+    "commit_placements": true
+  },
+  "robots": [
+    {
+      "robot_id": "robot-001",
+      "name": "生产仿真站1",
+      "group": "生产演示",
+      "mode": "AUTO",
+      "axes": [
+        {
+          "axis_id": "slide-x",
+          "kind": "LINEAR_MM"
+        },
+        {
+          "axis_id": "joint-y",
+          "kind": "ROTARY_DEG"
+        },
+        {
+          "axis_id": "slide-z",
+          "kind": "LINEAR_MM"
+        }
+      ]
+    },
+    {
+      "robot_id": "robot-002",
+      "name": "生产仿真站2",
+      "group": "生产演示",
+      "mode": "AUTO",
+      "axes": [
+        {
+          "axis_id": "slide-x",
+          "kind": "LINEAR_MM"
+        },
+        {
+          "axis_id": "joint-y",
+          "kind": "ROTARY_DEG"
+        },
+        {
+          "axis_id": "slide-z",
+          "kind": "LINEAR_MM"
+        }
+      ]
+    },
+    {
+      "robot_id": "robot-003",
+      "name": "生产仿真站3",
+      "group": "生产演示",
+      "mode": "AUTO",
+      "axes": [
+        {
+          "axis_id": "slide-x",
+          "kind": "LINEAR_MM"
+        },
+        {
+          "axis_id": "joint-y",
+          "kind": "ROTARY_DEG"
+        },
+        {
+          "axis_id": "slide-z",
+          "kind": "LINEAR_MM"
+        }
+      ]
+    }
+  ]
+}

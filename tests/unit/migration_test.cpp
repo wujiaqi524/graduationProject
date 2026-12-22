@@ -37,7 +37,7 @@ private slots:
         QVERIFY2(initializeDatabase(path,DatabaseKind::Server,&error),qPrintable(error));
         QString value; QVERIFY(readSetting(path,"last_endpoint",&value,&error)); QCOMPARE(value,QString("127.0.0.1:50051"));
         QVERIFY(withSqliteDatabase(path,&error,[&](QSqlDatabase& db,QString*) {
-            return scalar(db,"PRAGMA user_version").toInt()==3 && scalar(db,"SELECT count(*) FROM schema_migrations").toInt()==3
+            return scalar(db,"PRAGMA user_version").toInt()==4 && scalar(db,"SELECT count(*) FROM schema_migrations").toInt()==4
                 && scalar(db,"PRAGMA integrity_check").toString()=="ok" && scalar(db,"PRAGMA foreign_keys").toInt()==1;
         }));
         QVERIFY(!initializeDatabase(path,DatabaseKind::Client,&error)); QVERIFY(error.contains("mismatch"));
@@ -53,13 +53,13 @@ private slots:
         QVERIFY(initializeDatabase(path,DatabaseKind::Server,&error));
         QVERIFY(withSqliteDatabase(path,&error,[&](QSqlDatabase& db,QString* e) {
             auto migrations=bundledMigrations(DatabaseKind::Server);
-            migrations.append({4,"deliberate_failure",{"CREATE TABLE temporary_upgrade (id INTEGER)","INSERT INTO no_such_table VALUES(1)"}});
+            migrations.append({5,"deliberate_failure",{"CREATE TABLE temporary_upgrade (id INTEGER)","INSERT INTO no_such_table VALUES(1)"}});
             const bool rejected=!migrateDatabase(db,DatabaseKind::Server,migrations,e);
-            return rejected && scalar(db,"PRAGMA user_version").toInt()==3
+            return rejected && scalar(db,"PRAGMA user_version").toInt()==4
                 && scalar(db,"SELECT count(*) FROM sqlite_master WHERE name='temporary_upgrade'").toInt()==0
-                && scalar(db,"SELECT count(*) FROM schema_migrations").toInt()==3;
+                && scalar(db,"SELECT count(*) FROM schema_migrations").toInt()==4;
         }));
-        QVERIFY(error.contains("Migration 4"));
+        QVERIFY(error.contains("Migration 5"));
         QVERIFY(initializeDatabase(path,DatabaseKind::Server,&error));
     }
     void v1UpgradePreservesRowsAndRepairsTriggerAtomically(){
@@ -82,7 +82,7 @@ private slots:
             if(!exec(db,"BEGIN")||!exec(db,"UPDATE bootstrap_settings SET value='9223372036854775807' WHERE key='tasks_revision'"))return false;
             if(exec(db,"UPDATE task_pallets SET completed_boxes=2 WHERE task_id='t1' AND side='LEFT'")||!exec(db,"ROLLBACK"))return false;
             return scalar(db,"SELECT completed_boxes FROM task_pallets WHERE task_id='t1' AND side='LEFT'").toInt()==1
-                &&scalar(db,"PRAGMA user_version").toInt()==3&&scalar(db,"PRAGMA integrity_check").toString()=="ok";
+                &&scalar(db,"PRAGMA user_version").toInt()==4&&scalar(db,"PRAGMA integrity_check").toString()=="ok";
         }),qPrintable(error));
     }
     void v2RunSegmentsSurviveClockMigration(){
@@ -100,9 +100,26 @@ private slots:
             if(exec(db,"INSERT INTO task_run_segments(segment_id,task_id,started_at_ms,checkpoint_at_ms,duration_ms) VALUES('bad','t1',20,20,0)"))return false;
             if(!exec(db,"INSERT INTO task_run_segments(segment_id,task_id,started_at_ms,checkpoint_at_ms,duration_ms,boot_id,started_steady_ms) VALUES('new','t1',20,20,0,'boot',5)"))return false;
             if(exec(db,"UPDATE task_run_segments SET started_steady_ms=6 WHERE segment_id='new'"))return false;
-            return scalar(db,"PRAGMA user_version").toInt()==3&&scalar(db,"PRAGMA integrity_check").toString()=="ok";
+            return scalar(db,"PRAGMA user_version").toInt()==4&&scalar(db,"PRAGMA integrity_check").toString()=="ok";
         }),qPrintable(error));
     }
+    void v3ProductionUpgradeBackfillsSummariesAtomically(){
+        QTemporaryDir temp;QString error;QVERIFY2(withSqliteDatabase(temp.filePath("v3.db"),&error,[&](QSqlDatabase& db,QString* e){
+            const auto all=bundledMigrations(DatabaseKind::Server);const QList<Migration> old{all[0],all[1],all[2]};
+            if(!migrateDatabase(db,DatabaseKind::Server,old,e)||!seed(db))return false;
+            if(!exec(db,"UPDATE tasks SET status='RUNNING',version=2,started_at_ms=0 WHERE task_id='t1'")||!exec(db,"INSERT INTO task_run_segments(segment_id,task_id,started_at_ms,ended_at_ms,checkpoint_at_ms,duration_ms) VALUES('old','t1',0,100,100,70)")||!exec(db,"UPDATE task_pallets SET completed_boxes=CASE side WHEN 'LEFT' THEN 3 ELSE 2 END WHERE task_id='t1'")||!exec(db,"UPDATE tasks SET status='CANCELED',version=3,ended_at_ms=100,reason='legacy-cancel' WHERE task_id='t1'"))return false;
+            for(int n=1;n<=5;++n){if(!exec(db,QString("INSERT INTO business_events(event_id,robot_id,task_id,kind,payload_json,occurred_at_ms) VALUES('event-%1','r1','t1','BOX_PLACED','{}',100)").arg(n))||!exec(db,QString("INSERT INTO production_records(record_id,task_id,robot_id,side,placement_seq,box_delta,pallet_delta,completed_at_ms,event_id) VALUES('record-%1','t1','r1','%2',%1,1,0,100,'event-%1')").arg(n).arg(n%2?"LEFT":"RIGHT")))return false;}
+            const auto checksum=scalar(db,"SELECT group_concat(checksum,'|') FROM (SELECT checksum FROM schema_migrations ORDER BY version)").toString();auto broken=all;broken[3].statements.append("INSERT INTO absent_table VALUES(1)");
+            if(migrateDatabase(db,DatabaseKind::Server,broken,e)||scalar(db,"PRAGMA user_version").toInt()!=3||scalar(db,"SELECT count(*) FROM pragma_table_info('production_records') WHERE name='source_boot_id'").toInt()!=0||scalar(db,"SELECT count(*) FROM sqlite_master WHERE name='task_summaries'").toInt()!=0)return false;
+            if(!migrateDatabase(db,DatabaseKind::Server,all,e))return false;
+            if(scalar(db,"SELECT group_concat(checksum,'|') FROM (SELECT checksum FROM schema_migrations WHERE version<=3 ORDER BY version)").toString()!=checksum)return false;
+            if(!scalar(db,"SELECT completed_boxes=5 AND target_boxes=50 AND completed_pallets=0 AND effective_run_ms=70 AND natural_elapsed_ms=100 AND status='CANCELED' FROM task_summaries WHERE task_id='t1'").toBool())return false;
+            if(scalar(db,"SELECT count(*) FROM production_records WHERE source_boot_id IS NULL AND expected_task_version IS NULL").toInt()!=5)return false;
+            if(exec(db,"UPDATE task_summaries SET reason='changed'")||exec(db,"DELETE FROM task_summaries")||exec(db,"UPDATE production_records SET placement_seq=10"))return false;
+            return scalar(db,"PRAGMA user_version").toInt()==4&&scalar(db,"PRAGMA integrity_check").toString()=="ok";
+        }),qPrintable(error));
+    }
+    void v3MissingTerminalPalletRejectsUpgrade(){QTemporaryDir temp;QString error;QVERIFY(withSqliteDatabase(temp.filePath("invalid-v3.db"),&error,[&](QSqlDatabase& db,QString* e){const auto all=bundledMigrations(DatabaseKind::Server);const QList<Migration> old{all[0],all[1],all[2]};if(!migrateDatabase(db,DatabaseKind::Server,old,e)||!seed(db)||!exec(db,"UPDATE tasks SET status='CANCELED',version=2,ended_at_ms=0 WHERE task_id='t2'"))return false;return !migrateDatabase(db,DatabaseKind::Server,all,e)&&scalar(db,"PRAGMA user_version").toInt()==3&&scalar(db,"SELECT count(*) FROM schema_migrations").toInt()==3;}));}
     void failedFirstInstallIsEmptyAndRecoverable() {
         QTemporaryDir temp; QString error; const auto path=temp.filePath("new.db");
         QVERIFY(withSqliteDatabase(path,&error,[&](QSqlDatabase& db,QString* e) {
@@ -177,11 +194,11 @@ private slots:
             if (exec(db,"UPDATE task_pallets SET target_layers=4 WHERE task_id='t1' AND side='LEFT'")) return false;
             if (!exec(db,"BEGIN") || !exec(db,"UPDATE task_pallets SET completed_boxes=1 WHERE task_id='t1' AND side='LEFT'")) return false;
             if (!exec(db,"INSERT INTO business_events(event_id,robot_id,task_id,kind,payload_json,occurred_at_ms) VALUES('event-1','r1','t1','BOX_PLACED','{}',2)")) return false;
-            if (!exec(db,"INSERT INTO production_records VALUES('p1','t1','r1','LEFT',1,1,0,2,'event-1')")) return false;
+            if (!exec(db,"INSERT INTO production_records(record_id,task_id,robot_id,side,placement_seq,box_delta,pallet_delta,completed_at_ms,event_id) VALUES('p1','t1','r1','LEFT',1,1,0,2,'event-1')")) return false;
             if (!exec(db,"INSERT INTO business_events(event_id,robot_id,kind,payload_json,occurred_at_ms) VALUES('wrong-event','r2','BOX_PLACED','{}',2)")) return false;
-            if (exec(db,"INSERT INTO production_records VALUES('wrong-p','t1','r1','LEFT',2,1,0,2,'wrong-event')")) return false;
+            if (exec(db,"INSERT INTO production_records(record_id,task_id,robot_id,side,placement_seq,box_delta,pallet_delta,completed_at_ms,event_id) VALUES('wrong-p','t1','r1','LEFT',2,1,0,2,'wrong-event')")) return false;
             // A duplicate placement must fail; the caller then rolls back the whole unit of work.
-            if (exec(db,"INSERT INTO production_records VALUES('p2','t1','r1','LEFT',1,1,0,2,'event-1')")) return false;
+            if (exec(db,"INSERT INTO production_records(record_id,task_id,robot_id,side,placement_seq,box_delta,pallet_delta,completed_at_ms,event_id) VALUES('p2','t1','r1','LEFT',1,1,0,2,'event-1')")) return false;
             if (!exec(db,"ROLLBACK")) return false;
             if (scalar(db,"SELECT completed_boxes FROM task_pallets WHERE task_id='t1' AND side='LEFT'").toInt()!=0) return false;
             if (scalar(db,"SELECT count(*) FROM business_events").toInt()!=0 || scalar(db,"SELECT count(*) FROM production_records").toInt()!=0) return false;

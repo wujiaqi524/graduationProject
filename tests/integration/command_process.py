@@ -3,7 +3,7 @@ import hashlib,json,pathlib,queue,secrets,sqlite3,struct,subprocess,sys,tempfile
 server_bin,probe,evidence=sys.argv[1:];evidence=pathlib.Path(evidence);evidence.mkdir(parents=True,exist_ok=True)
 with tempfile.TemporaryDirectory(prefix='任务命令 command ') as directory:
     root=pathlib.Path(directory);database=root/'commands.db';key=root/'private/keys.json';password=secrets.token_urlsafe(24);user_password=secrets.token_urlsafe(24)
-    command=[server_bin,'--database',str(database),'--auth-key-file',str(key)]
+    command=[server_bin,'--simulation-preview','--database',str(database),'--auth-key-file',str(key)]
     setup=subprocess.run(command+['--initialize-admin','commands-admin'],input=json.dumps({'password':password,'display_name':'命令验证管理员'}),capture_output=True,text=True,encoding='utf-8',timeout=15);assert setup.returncode==0,(setup.returncode,setup.stderr)
     def stop(process):
         if process.poll() is None:process.terminate()
@@ -15,7 +15,7 @@ with tempfile.TemporaryDirectory(prefix='任务命令 command ') as directory:
         except BaseException:stop(p);raise
     server,ready=start();scenario=None
     try:
-        assert ready['schema_version']==3
+        assert ready['schema_version']==4
         scenario=subprocess.Popen([probe,ready['endpoint']],stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True,encoding='utf-8');scenario.stdin.write(json.dumps({'password':password,'user_password':user_password})+'\n');scenario.stdin.flush();output=queue.Queue()
         def collect():
             for line in scenario.stdout:output.put(line)
@@ -69,5 +69,5 @@ with tempfile.TemporaryDirectory(prefix='任务命令 command ') as directory:
                 raw=value if isinstance(value,bytes) else value.encode();assert password.encode() not in raw and user_password.encode() not in raw
     for path in root.glob('*.jsonl*'):
         raw=path.read_text(encoding='utf-8');assert password not in raw and user_password not in raw
-report.update({'checks_description':['real RPC START/PAUSE/RESUME/CANCEL; two-client start race, 100 sequential plus 12 concurrent replays, version and ID conflicts','mode/alarm/acknowledgment gates read SQL fixtures; pause/cancel remain allowed, robots are independent','GetCommandResult task-only, current authenticated user scope; original commit snapshot/error preserved after state changes and restart; revocation rejects replay','two running tasks force-killed; startup atomically restores PAUSED and closes old segments only at committed checkpoints','independent SHA256 normative bytes, SQLite integrity/FKs, 17 events and one transition per command; zero actual production'],'mode_alarm_and_checkpoint_use_sql_fixtures':True,'periodic_checkpoints_implemented':False,'motion_asserted_in_this_scenario':False,'production_persistence_implemented':False,'ready':ready})
+report.update({'checks_description':['real RPC START/PAUSE/RESUME/CANCEL; two-client start race, 100 sequential plus 12 concurrent replays, version and ID conflicts','mode/alarm/acknowledgment gates read SQL fixtures; pause/cancel remain allowed, robots are independent','GetCommandResult task-only, current authenticated user scope; original commit snapshot/error preserved after state changes and restart; revocation rejects replay','two running tasks force-killed; startup atomically restores PAUSED and closes old segments only at committed checkpoints','independent SHA256 normative bytes, SQLite integrity/FKs, 17 events and one transition per command; zero actual production'],'mode_alarm_and_checkpoint_use_sql_fixtures':True,'scenario_mode':'simulation_preview','periodic_checkpoints_enabled_in_this_scenario':False,'motion_asserted_in_this_scenario':False,'production_persistence_enabled_in_this_scenario':False,'ready':ready})
 (evidence/'commands.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8');print(json.dumps(report,ensure_ascii=False))

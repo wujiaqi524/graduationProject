@@ -1,0 +1,2 @@
+# Preserve original native Windows evidence bytes and compiler encodings.
+windows-* -text -whitespace

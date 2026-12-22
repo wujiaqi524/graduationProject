@@ -164,13 +164,12 @@ AuthResult TaskCatalog::execute(const RpcIdentity& identity,const v1::ExecuteTas
         const auto decision=domain::decideTransition(static_cast<domain::TaskStatus>(int(before.status())-1),static_cast<domain::TaskAction>(command-1),conditions);
         if(!decision.accepted())return reject(domainFailure(decision.error,before));
         const auto taskId=QString::fromStdString(before.task_id());qint64 timestamp=std::max<qint64>(now,before.created_at_utc_ms());if(before.has_started_at_utc_ms())timestamp=std::max<qint64>(timestamp,before.started_at_utc_ms());
+        auto checkpoint=checkedQuery(db,"SELECT coalesce(max(checkpoint_at_ms),0) FROM task_run_segments WHERE task_id=?",{taskId});if(!checkpoint.next())throw DatabaseFailure{};timestamp=std::max(timestamp,checkpoint.value(0).toLongLong());
         const bool opening=command==int(v1::TASK_COMMAND_START)||command==int(v1::TASK_COMMAND_RESUME);
         auto segment=checkedQuery(db,"SELECT segment_id,started_at_ms,checkpoint_at_ms,boot_id,started_steady_ms,duration_ms FROM task_run_segments WHERE task_id=? AND ended_at_ms IS NULL",{taskId});const bool open=segment.next();
         if(before.status()==v1::TASK_STATUS_RUNNING){
-            if(!open||segment.value(3).toString()!=bootId_||segment.value(4).isNull())throw DatabaseFailure{};
-            const qint64 steady=steady_(),anchor=segment.value(4).toLongLong();if(steady<anchor||anchor<0||steady-anchor<segment.value(5).toLongLong())throw DatabaseFailure{};
-            timestamp=std::max(timestamp,segment.value(2).toLongLong());
-            checkedQuery(db,"UPDATE task_run_segments SET ended_at_ms=?,checkpoint_at_ms=?,duration_ms=? WHERE segment_id=?",{timestamp,timestamp,steady-anchor,segment.value(0)});
+            if(!open)throw DatabaseFailure{};
+            timestamp=checkpointInTransaction(db,before.task_id(),timestamp,steady_(),true,true);
         }else if(open)throw DatabaseFailure{};
         QString reason=QString::fromStdString(request.reason());if(command==int(v1::TASK_COMMAND_CANCEL)&&reason.isEmpty())reason="Canceled by user";
         QVariant started=before.has_started_at_utc_ms()?QVariant(qint64(before.started_at_utc_ms())):QVariant{};if(command==int(v1::TASK_COMMAND_START))started=timestamp;
@@ -178,6 +177,7 @@ AuthResult TaskCatalog::execute(const RpcIdentity& identity,const v1::ExecuteTas
         checkedQuery(db,"UPDATE tasks SET status=?,version=?,started_at_ms=?,ended_at_ms=?,reason=? WHERE task_id=? AND version=?",{next,qint64(decision.nextVersion),started,command==int(v1::TASK_COMMAND_CANCEL)?QVariant(timestamp):QVariant{},reason,taskId,qint64(before.version())});
         if(opening){const qint64 steady=steady_();if(steady<0)throw DatabaseFailure{};checkedQuery(db,"INSERT INTO task_run_segments(segment_id,task_id,started_at_ms,checkpoint_at_ms,duration_ms,boot_id,started_steady_ms) VALUES(?,?,?,?,0,?,?)",{QUuid::createUuid().toString(QUuid::WithoutBraces),taskId,timestamp,timestamp,bootId_,steady});}
         v1::ExecuteTaskCommandResponse reply;*reply.mutable_task()=storedTask(db,before.task_id(),timestamp);auto* receipt=reply.mutable_result();receipt->set_entity_id(before.task_id());receipt->set_latest_version(decision.nextVersion);receipt->set_server_time_utc_ms(timestamp);receipt->set_request_id(request.context().request_id());receipt->set_code(v1::BUSINESS_CODE_OK);
+        if(command==int(v1::TASK_COMMAND_CANCEL))summarizeInTransaction(db,reply.task());
         static const QStringList kinds{"","TASK_STARTED","TASK_PAUSED","TASK_RESUMED","TASK_CANCELED"};event(db,reply.task(),kinds[command],timestamp);
         auto value=result(reply);value.entity=before.task_id();value.version=decision.nextVersion;return PublicMutation{value,{{"before",taskJson(before)},{"after",taskJson(reply.task())},{"command",command}},requestedRobot,taskId};
     },valid&&!canonical.isEmpty());

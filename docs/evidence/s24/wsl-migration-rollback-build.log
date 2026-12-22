@@ -1,0 +1,37 @@
+[0/1] Re-running CMake...
+-- Found OpenSSL: /home/zx/.local/share/graduationProject/sysroot/usr/lib/x86_64-linux-gnu/libcrypto.a (found version "3.0.13")  
+-- Found OpenSSL: /home/zx/.local/share/graduationProject/sysroot/usr/lib/x86_64-linux-gnu/libcrypto.a (found version "3.0.13") found components: Crypto 
+-- Configuring done (5.9s)
+-- Generating done (0.3s)
+-- Build files have been written to: /home/zx/.cache/graduationProject/build-wsl-debug
+[1/80] Automatic MOC for target sqlite_probe
+[2/78] Automatic MOC for target chart_test
+[3/76] Automatic MOC for target domain_test
+[4/74] Automatic MOC for target migration_probe
+[5/72] Automatic MOC for target protocol_test
+[6/70] Automatic MOC for target contract_probe
+[7/68] Automatic MOC for target consistency_test
+[8/66] Automatic MOC for target server_runtime_test
+[9/64] Automatic MOC for target auth_test
+[10/62] Automatic MOC for target auth_rpc_probe
+[11/60] Automatic MOC for target robot_catalog_test
+[12/58] Automatic MOC for target robot_rpc_probe
+[13/56] Automatic MOC for target recipe_catalog_test
+[14/54] Automatic MOC for target recipe_rpc_probe
+[15/52] Automatic MOC for target history_catalog_test
+[16/50] Automatic MOC for target history_rpc_probe
+[17/48] Automatic MOC for target task_catalog_test
+[18/46] Automatic MOC for target task_rpc_probe
+[19/44] Automatic MOC for target migration_test
+[20/43] Automatic MOC for target command_rpc_probe
+[21/41] Automatic MOC for target task_command_test
+[22/39] Automatic MOC for target simulator_test
+[23/37] Automatic MOC for target simulation_rpc_probe
+[24/35] Automatic MOC for target simulation_runtime_test
+[25/33] Automatic MOC for target production_test
+[26/31] Automatic MOC for target production_atomic_test
+[27/31] Building CXX object tests/CMakeFiles/production_atomic_test.dir/production_atomic_test_autogen/mocs_compilation.cpp.o
+[28/31] Building CXX object tests/CMakeFiles/migration_test.dir/unit/migration_test.cpp.o
+[29/31] Linking CXX executable bin/migration_test
+[30/31] Building CXX object tests/CMakeFiles/production_atomic_test.dir/unit/production_atomic_test.cpp.o
+[31/31] Linking CXX executable bin/production_atomic_test

@@ -1,0 +1,142 @@
+{
+  "stage": "S24 atomic placements, checkpoints and terminal summaries",
+  "base_commit": "a2fbe4fa843e427b632dfd8f6e37227214314bd9",
+  "checked_utc": "2026-12-22T12:50:54.433617+00:00",
+  "wsl": {
+    "build": "passed",
+    "ctest_passed": 30,
+    "ctest_total": 30,
+    "ctest_elapsed_seconds": 107.22,
+    "production_unit_slots_including_init_cleanup": 8,
+    "rollback_unit_slots_including_init_cleanup": 14,
+    "migration_unit_slots_including_init_cleanup": 12,
+    "server_runtime_unit_slots_including_init_cleanup": 7,
+    "production_rpc_semantic_assertions": 92,
+    "production_rpc_calls": 121,
+    "production_rows": 66,
+    "summary_rows": 3,
+    "a_effective_ms": "2258",
+    "a_natural_ms": "2543",
+    "project_source_compiler_warnings": 0
+  },
+  "windows": {
+    "build": "passed",
+    "ctest_passed": 30,
+    "ctest_total": 30,
+    "ctest_elapsed_seconds": 228.33,
+    "production_unit_slots_including_init_cleanup": 8,
+    "rollback_unit_slots_including_init_cleanup": 14,
+    "migration_unit_slots_including_init_cleanup": 12,
+    "server_runtime_unit_slots_including_init_cleanup": 7,
+    "production_rpc_semantic_assertions": 92,
+    "production_rpc_calls": 90,
+    "production_rows": 66,
+    "summary_rows": 3,
+    "a_effective_ms": "2552",
+    "a_natural_ms": "2914",
+    "project_source_compiler_warnings": 0
+  },
+  "headless_server": {
+    "platform": "WSL",
+    "clean_build": "passed",
+    "build_dir": "/home/zx/.cache/graduationProject/build-server-s24",
+    "build_client": false,
+    "build_testing": false,
+    "production_rpc_semantic_assertions": 92,
+    "production_rows": 66,
+    "summary_rows": 3,
+    "links_widgets": false,
+    "links_charts": false,
+    "links_x_sdk": false,
+    "missing_dynamic_libraries": false
+  },
+  "schema": {
+    "server": 4,
+    "client": 1,
+    "frozen_001_002_003_modified": false,
+    "appended_migration": "004_task_production",
+    "old_v3_summary_backfill_tested": true,
+    "failed_upgrade_columns_tables_rows_and_ledger_rolled_back": true,
+    "missing_legacy_terminal_pallets_rejected": true,
+    "old_production_callback_metadata_not_fabricated": true
+  },
+  "implemented_rpc_methods": 22,
+  "unimplemented_business_methods_after_auth": 8,
+  "tests": {
+    "a_actual_left_right_boxes": [
+      20,
+      30
+    ],
+    "a_actual_completed_pallets": 2,
+    "a_actual_order": "LRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRRRRRRRRRRR",
+    "same_callback_sequential_repeats": 100,
+    "same_callback_concurrent_repeats": 12,
+    "different_sequence_payload_rejected": true,
+    "old_boot_new_placement_rejected": true,
+    "old_committed_placement_receipt_accepted_after_restart": true,
+    "nonterminal_boxes_keep_state_version": true,
+    "completed_and_canceled_race_has_one_terminal_summary": true,
+    "periodic_checkpoint_ms_threshold": 1000,
+    "pause_excluded_from_effective_time": true,
+    "cancel_retains_actual_partial_boxes": true,
+    "failed_summary_internal_api_unit_tested_no_new_failure_rpc": true,
+    "eight_write_failure_injection_cases_rollback": true,
+    "actual_deferred_fk_commit_failure_does_not_publish_model_ack": true,
+    "multi_robot_batch_rollback": true,
+    "after_commit_hook_success_failure_and_read_only_rejection_tested": true,
+    "force_kill_restores_committed_boxes_and_duration_paused": true,
+    "resumed_task_has_two_producer_boots_and_unique_contiguous_sequence": true,
+    "sql_injected_business_rows_in_new_production_rpc": false,
+    "preview_regressions_explicitly_select_no_production_mode": true,
+    "existing_rpc_deadlines_and_process_budgets_unchanged": true,
+    "telemetry_persistence_implemented": false
+  },
+  "verification_incidents": [
+    {
+      "event": "New RPC probe mixed Qt quint64 and Protobuf uint64 in one auto declaration; Linux template deduction compile error",
+      "fixed": true,
+      "retained": "wsl-rpc-probe-integer-build-failure.log",
+      "change": "Separate auto declarations, no assertion or timeout changes"
+    }
+  ],
+  "observations": [
+    {
+      "id": "OBS-001",
+      "fixed": false,
+      "root_cause_confirmed": false,
+      "note": "Earlier authentication deadline observation remains open",
+      "not_reproduced_by_s24_full_suites": true
+    },
+    {
+      "id": "OBS-002",
+      "fixed": false,
+      "root_cause_confirmed": false,
+      "note": "Earlier Windows capabilities probe process exit observation remains open",
+      "not_reproduced_by_s24_full_suites": true
+    },
+    {
+      "id": "OBS-003",
+      "fixed": false,
+      "root_cause_confirmed": false,
+      "note": "Earlier Windows recipe probe exit after complete remains open; no attribution to gRPC shutdown or OBS-002 established",
+      "not_reproduced_by_s24_full_suites": true
+    }
+  ],
+  "formal_accounts_or_business_fixtures_created": false,
+  "not_completed": [
+    "S25 reusable no-GUI end-to-end scenario CLI and demonstration",
+    "S26 stream snapshot/event boundary, replay and telemetry persistence",
+    "alarm and Simulator APIs",
+    "production statistics API and CSV export",
+    "client business UI and automatic reconnect",
+    "TLS/cross-machine/clean Windows deployment",
+    "FT01-FT30 complete acceptance",
+    "8-hour performance"
+  ],
+  "post_full_suite_metadata_only_correction": {
+    "description": "Preview reports say not enabled in this scenario rather than not implemented globally; no code flow/assertion/budget changes",
+    "wsl_preview_regressions": "2/2 passed, 6.27 seconds",
+    "windows_preview_regressions": "2/2 passed, 16.69 seconds",
+    "full_LastTest_saved_before_targeted_recheck": true
+  }
+}

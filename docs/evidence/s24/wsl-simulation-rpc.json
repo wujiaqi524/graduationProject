@@ -1,0 +1,37 @@
+{
+  "boot_changed": true,
+  "checks": 347,
+  "mode_alarm_use_sql_fixtures": true,
+  "phase": "complete",
+  "server_id_persisted": true,
+  "snapshot_rpc_implemented": true,
+  "uncommitted_production_zero": true,
+  "timer_motion_observed": true,
+  "pause_resume_cancel_isolation": true,
+  "placement_preview_only": true,
+  "scenario_mode": "simulation_preview",
+  "periodic_checkpoints_enabled_in_this_scenario": false,
+  "production_rows": 0,
+  "telemetry_rows": 0,
+  "robot_count": 3,
+  "ready": {
+    "auth_initialized": true,
+    "database": "/tmp/仿真 simulation wzv70whl/simulation.db",
+    "endpoint": "127.0.0.1:45207",
+    "event": "server_ready",
+    "journal_mode": "wal",
+    "log_file": "/tmp/仿真 simulation wzv70whl/simulation.jsonl",
+    "robots": 3,
+    "schema_version": 4,
+    "simulation_commit_placements": false,
+    "version": "0.1.0"
+  },
+  "checks_description": [
+    "three-role authenticated real RPC snapshots and mixed-axis units",
+    "real START, PAUSE, RESUME, CANCEL; phase freeze and multi-robot isolation",
+    "one placement preview held pending; repeated reads never create production or business events",
+    "SQL fixtures for mode/acknowledged blocking alarm/recovery reflected in snapshot",
+    "force kill/restart preserves server identity, replaces boot identity, recovers RUNNING task to PAUSED without uncommitted duration or boxes",
+    "SQLite integrity/FKs, 9 real task events, zero SQL production/telemetry"
+  ]
+}

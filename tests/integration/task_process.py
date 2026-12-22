@@ -24,7 +24,7 @@ with tempfile.TemporaryDirectory(prefix='任务快照 task ') as directory:
         except BaseException:stop(process);raise
     server,ready=start();scenario=None
     try:
-        assert ready['schema_version']==3
+        assert ready['schema_version']==4
         scenario=subprocess.Popen([probe,ready['endpoint']],stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True,encoding='utf-8');scenario.stdin.write(json.dumps({'password':password,'user_password':user_password})+'\n');scenario.stdin.flush();output=queue.Queue()
         def collect():
             for line in scenario.stdout:output.put(line)
@@ -43,7 +43,7 @@ with tempfile.TemporaryDirectory(prefix='任务快照 task ') as directory:
         stop(server)
     with closing(sqlite3.connect(database)) as db:
         assert db.execute('PRAGMA integrity_check').fetchone()[0]=='ok' and not db.execute('PRAGMA foreign_key_check').fetchall()
-        assert db.execute('PRAGMA user_version').fetchone()[0]==3 and db.execute('SELECT count(*) FROM schema_migrations').fetchone()[0]==3
+        assert db.execute('PRAGMA user_version').fetchone()[0]==4 and db.execute('SELECT count(*) FROM schema_migrations').fetchone()[0]==4
         assert db.execute('SELECT checksum FROM schema_migrations WHERE version=1').fetchone()[0]==old_checksum
         assert db.execute("SELECT value FROM bootstrap_settings WHERE key='v1-marker'").fetchone()[0]=='preserved'
         assert db.execute('SELECT count(*) FROM tasks').fetchone()[0]==5 and db.execute('SELECT count(*) FROM task_pallets').fetchone()[0]==10

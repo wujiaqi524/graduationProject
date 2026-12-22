@@ -47,9 +47,9 @@ private slots:
     }
     void simulationConfiguration() {
         QTemporaryDir temp;const auto file=temp.filePath("simulation.json");ServerConfig config;
-        QVERIFY(loadServerConfig({}, {}, &config).ok());QCOMPARE(config.simulationTickMs,50);QCOMPARE(config.simulationSeed,quint64(20261222));
-        save(file,R"({"simulation":{"seed":"18446744073709551615","tick_ms":10}})");QVERIFY(loadServerConfig(file,{},&config).ok());QCOMPARE(config.simulationSeed,std::numeric_limits<quint64>::max());QCOMPARE(config.simulationTickMs,10);
-        for(const auto& text:{R"({"simulation":false})",R"({"simulation":{"seed":123}})",R"({"simulation":{"seed":"01"}})",R"({"simulation":{"seed":"-1"}})",R"({"simulation":{"seed":"18446744073709551616"}})",R"({"simulation":{"tick_ms":9}})",R"({"simulation":{"tick_ms":1001}})",R"({"simulation":{"tick_ms":10.5}})",R"({"simulation":{"tick_ms":true}})",R"({"simulation":{"typo":1}})"}) {save(file,text);QVERIFY(!loadServerConfig(file,{},&config).ok());}
+        QVERIFY(loadServerConfig({}, {}, &config).ok());QCOMPARE(config.simulationTickMs,50);QVERIFY(config.simulationCommitPlacements);QCOMPARE(config.simulationSeed,quint64(20261222));
+        save(file,R"({"simulation":{"seed":"18446744073709551615","tick_ms":10,"commit_placements":false}})");QVERIFY(loadServerConfig(file,{},&config).ok());QCOMPARE(config.simulationSeed,std::numeric_limits<quint64>::max());QCOMPARE(config.simulationTickMs,10);QVERIFY(!config.simulationCommitPlacements);
+        for(const auto& text:{R"({"simulation":false})",R"({"simulation":{"commit_placements":1}})",R"({"simulation":{"seed":123}})",R"({"simulation":{"seed":"01"}})",R"({"simulation":{"seed":"-1"}})",R"({"simulation":{"seed":"18446744073709551616"}})",R"({"simulation":{"tick_ms":9}})",R"({"simulation":{"tick_ms":1001}})",R"({"simulation":{"tick_ms":10.5}})",R"({"simulation":{"tick_ms":true}})",R"({"simulation":{"typo":1}})"}) {save(file,text);QVERIFY(!loadServerConfig(file,{},&config).ok());}
         QVERIFY(!loadServerConfig({},{{"simulation","{}"}},&config).ok());
     }
     void structuredLogsRotateAndExcludeSecrets() {

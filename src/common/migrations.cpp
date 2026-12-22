@@ -23,7 +23,7 @@ QList<Migration> bundledMigrations(DatabaseKind kind) {
     const auto directory = kind == DatabaseKind::Server ? QStringLiteral("server") : QStringLiteral("client");
     struct Bundle { int version; QString name, file; };
     QList<Bundle> bundles{{1,directory+"_initial", "001_initial.sql"}};
-    if(kind==DatabaseKind::Server){bundles.append({2,"server_task_guards","002_task_guards.sql"});bundles.append({3,"server_task_command_clock","003_task_command_clock.sql"});}
+    if(kind==DatabaseKind::Server){bundles.append({2,"server_task_guards","002_task_guards.sql"});bundles.append({3,"server_task_command_clock","003_task_command_clock.sql"});bundles.append({4,"server_task_production","004_task_production.sql"});}
     QList<Migration> result;
     for(const auto& bundle:bundles){
         QFile file(QStringLiteral(":/migrations/%1/%2").arg(directory,bundle.file));

@@ -4,10 +4,10 @@
 #include "palletizing/v1/robot.pb.h"
 #include <map>
 namespace palletizing {
-// All model access is serialized by DatabaseExecutor. No SQL writes represent placements yet.
+// All model access is serialized by DatabaseExecutor. Model publication follows durable placement/checkpoint commits.
 class SimulationRuntime {
 public:
-    SimulationRuntime(DatabaseExecutor&,AuthManager&,TaskCatalog&,const RobotConfiguration&,quint64 seed);
+    SimulationRuntime(DatabaseExecutor&,AuthManager&,TaskCatalog&,const RobotConfiguration&,quint64 seed,bool commitPlacements=true);
     RuntimeResult initialize();
     RuntimeResult poll();
     AuthResult snapshot(const RpcIdentity&,const v1::GetRobotSnapshotRequest&);
@@ -23,5 +23,6 @@ private:
     TaskCatalog& tasks_;
     std::map<QString,RobotModel> robots_;
     QString serverId_;
+    bool commitPlacements_;
 };
 }

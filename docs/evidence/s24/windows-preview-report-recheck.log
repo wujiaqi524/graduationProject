@@ -1,0 +1,9 @@
+Test project D:/graduationProject-deps/build/product-debug
+    Start 23: task_command_rpc_process
+1/2 Test #23: task_command_rpc_process .........   Passed    7.91 sec
+    Start 27: simulation_rpc_process
+2/2 Test #27: simulation_rpc_process ...........   Passed    8.77 sec
+
+100% tests passed, 0 tests failed out of 2
+
+Total Test time (real) =  16.69 sec

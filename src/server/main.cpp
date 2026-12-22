@@ -44,6 +44,7 @@ int main(int argc, char** argv) {
     parser.addOption({"log-file", "Structured JSONL log path (relative to cwd)", "path"});
     parser.addOption({"run-for-ms", "Automatic shutdown duration in milliseconds (0=unlimited)", "ms"});
     parser.addOption({"auth-key-file","Private authentication keyring path (relative to cwd)","path"});
+    parser.addOption({"simulation-preview","Synthetic motion preview without placement/checkpoint writes"});
     parser.addOption({"initialize-admin","One-time local initialization; reads password/display_name JSON from stdin, then exits","username"});
     parser.process(app);
     QMap<QString,QString> overrides;
@@ -53,6 +54,7 @@ int main(int argc, char** argv) {
     palletizing::ServerConfig config;
     const auto configured = palletizing::loadServerConfig(parser.value("config"), overrides, &config);
     if (!configured.ok()) return fail(palletizing::runtimeCodeName(configured.code), configured.message, 2);
+    if(parser.isSet("simulation-preview"))config.simulationCommitPlacements=false;
     if (!QDir().mkpath(config.dataDirectory) || !QDir().mkpath(QFileInfo(config.databasePath).absolutePath()))
         return fail("DATA_DIRECTORY_UNWRITABLE", "Cannot create runtime/database directory", 3);
     palletizing::StructuredLogger logger;
@@ -116,7 +118,7 @@ int main(int argc, char** argv) {
     palletizing::TaskCatalog taskCatalog(authentication,config.robots);
     const auto recovered=taskCatalog.recover(database);
     if(!recovered.ok())return fail("TASK_RECOVERY_FAILURE",recovered.message,3);
-    palletizing::SimulationRuntime simulation(database,authentication,taskCatalog,config.robots,config.simulationSeed);
+    palletizing::SimulationRuntime simulation(database,authentication,taskCatalog,config.robots,config.simulationSeed,config.simulationCommitPlacements);
     const auto simulated=simulation.initialize();
     if(!simulated.ok())return fail("SIMULATION_FAILURE",simulated.message,3);
     palletizing::RobotService service(authentication,catalog,simulation);
@@ -148,7 +150,7 @@ int main(int argc, char** argv) {
         server->Shutdown(); return fail("LOG_FAILURE", "Cannot write readiness record", 3);
     }
     const QJsonObject ready{{"event","server_ready"},{"endpoint",endpoint},{"version",palletizing::kServerVersion},
-                            {"robots",catalog.size()},{"auth_initialized",initialized},{"database",config.databasePath},{"log_file",config.logPath},
+                            {"robots",catalog.size()},{"simulation_commit_placements",config.simulationCommitPlacements},{"auth_initialized",initialized},{"database",config.databasePath},{"log_file",config.logPath},
                             {"schema_version",metadata["schema_version"].toInt()},{"journal_mode",metadata["journal_mode"].toString()}};
     std::cout << QJsonDocument(ready).toJson(QJsonDocument::Compact).constData() << std::endl;
     const auto started = std::chrono::steady_clock::now();

@@ -124,3 +124,10 @@ server schema3、client1，wire字段号/major不变。运行段记录进程boot
 GetRobotSnapshot已实现三角色授权读取，返回本次配置设备的元数据、合成轴/速度、同事务权威任务与两侧、最多64活动报警、持久server_id/进程boot_id/设备sample_seq和设备事件水位。空/非法ID拒绝，未知配置设备NOT_FOUND，坏存储/超过报警边界UNAVAILABLE，不伪造零进度。运行effective_run_ms包含开放段实时单调差；GetTask/历史回执仍是持久化段口径。
 
 首个放箱候选等待S24确认，真实计数为0；没有生产/遥测采样持久写入。订阅边界/事件补发和客户端推流仍在S26，不能把一元快照当作完整流协议验收。新增features=robot_snapshot/simulation_motion_preview；wire字段号/major与schema不变。详细配置、模拟轴局限和复现见S23文档。
+
+
+## S24生产提交与耗时口径
+
+未新增RPC/wire字段，仍22/30实现。服务端默认在仿真周期完成后原子提交侧进度、BOX_PLACED/满托盘事件与production_records，COMMIT后发布计数确认；最后一箱自动COMPLETED。QueryProduction现可读取真实产量，SQL测试夹具的历史场景仍明确区分。Task.version仍为状态版本，普通放箱不加版本；状态变化增加，placement_seq/event_seq/sample_seq区分持久进度/事件/采样。
+
+GetTask返回持久化段时长，已加入约1000ms周期检查点及放箱/停机命令强制检查点；GetRobotSnapshot可含开放段实时差。完成/取消/失败汇总入库，但没有新增汇总读取、FAIL、报警或Simulator RPC，统计接口仍UNIMPLEMENTED。--simulation-preview或commit_placements=false可复现S23，默认true的启用状态出现在server_ready中。新增实现能力simulation_production/task_terminal_summaries/run_checkpoints。细节见S24说明。

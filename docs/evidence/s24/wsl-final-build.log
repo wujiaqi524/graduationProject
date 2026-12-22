@@ -1,0 +1,3 @@
+[1/4] Automatic MOC for target production_atomic_test
+[2/3] Building CXX object tests/CMakeFiles/production_atomic_test.dir/unit/production_atomic_test.cpp.o
+[3/3] Linking CXX executable bin/production_atomic_test

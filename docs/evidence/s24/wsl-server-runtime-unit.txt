@@ -1,0 +1,11 @@
+********* Start testing of ServerRuntimeTest *********
+Config: Using QtTest library 6.4.2, Qt 6.4.2 (x86_64-little_endian-lp64 shared (dynamic) release build; by GCC 13.2.0), ubuntu 24.04
+PASS   : ServerRuntimeTest::initTestCase()
+PASS   : ServerRuntimeTest::configurationPathsAndValidation()
+PASS   : ServerRuntimeTest::simulationConfiguration()
+PASS   : ServerRuntimeTest::structuredLogsRotateAndExcludeSecrets()
+PASS   : ServerRuntimeTest::workerAffinityRollbackAndReopen()
+PASS   : ServerRuntimeTest::concurrentProducersQueueLimitAndShutdown()
+PASS   : ServerRuntimeTest::cleanupTestCase()
+Totals: 7 passed, 0 failed, 0 skipped, 0 blacklisted, 151ms
+********* Finished testing of ServerRuntimeTest *********

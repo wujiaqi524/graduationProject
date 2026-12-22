@@ -1,0 +1,28 @@
+{
+  "phase": "complete",
+  "checks": 343,
+  "checks_description": [
+    "real RPC START/PAUSE/RESUME/CANCEL; two-client start race, 100 sequential plus 12 concurrent replays, version and ID conflicts",
+    "mode/alarm/acknowledgment gates read SQL fixtures; pause/cancel remain allowed, robots are independent",
+    "GetCommandResult task-only, current authenticated user scope; original commit snapshot/error preserved after state changes and restart; revocation rejects replay",
+    "two running tasks force-killed; startup atomically restores PAUSED and closes old segments only at committed checkpoints",
+    "independent SHA256 normative bytes, SQLite integrity/FKs, 17 events and one transition per command; zero actual production"
+  ],
+  "mode_alarm_and_checkpoint_use_sql_fixtures": true,
+  "scenario_mode": "simulation_preview",
+  "periodic_checkpoints_enabled_in_this_scenario": false,
+  "motion_asserted_in_this_scenario": false,
+  "production_persistence_enabled_in_this_scenario": false,
+  "ready": {
+    "auth_initialized": true,
+    "database": "/tmp/任务命令 command srgmmvu4/commands.db",
+    "endpoint": "127.0.0.1:46521",
+    "event": "server_ready",
+    "journal_mode": "wal",
+    "log_file": "/tmp/任务命令 command srgmmvu4/commands.jsonl",
+    "robots": 2,
+    "schema_version": 4,
+    "simulation_commit_placements": false,
+    "version": "0.1.0"
+  }
+}

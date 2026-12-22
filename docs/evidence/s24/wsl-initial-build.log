@@ -1,0 +1,64 @@
+[0/1] Re-running CMake...
+-- Found OpenSSL: /home/zx/.local/share/graduationProject/sysroot/usr/lib/x86_64-linux-gnu/libcrypto.a (found version "3.0.13")  
+-- Found OpenSSL: /home/zx/.local/share/graduationProject/sysroot/usr/lib/x86_64-linux-gnu/libcrypto.a (found version "3.0.13") found components: Crypto 
+-- Configuring done (6.0s)
+-- Generating done (0.3s)
+-- Build files have been written to: /home/zx/.cache/graduationProject/build-wsl-debug
+[1/71] Automatic MOC for target palletizing_common
+[2/70] Automatic RCC for ../../migrations/migrations.qrc
+[3/70] Building CXX object src/common/CMakeFiles/palletizing_common.dir/palletizing_common_autogen/M6ZXBVXEHM/qrc_migrations.cpp.o
+[4/70] Building CXX object src/common/CMakeFiles/palletizing_common.dir/migrations.cpp.o
+[5/70] Linking CXX static library src/common/libpalletizing_common.a
+[6/70] Automatic MOC for target palletizing_server_runtime
+[7/69] Linking CXX executable bin/palletizing_client
+[8/69] Building CXX object src/server/CMakeFiles/palletizing_server_runtime.dir/runtime_config.cpp.o
+[9/69] Linking CXX executable bin/chart_test
+[10/69] Building CXX object src/server/CMakeFiles/palletizing_server_runtime.dir/database_executor.cpp.o
+[11/69] Linking CXX static library src/server/libpalletizing_server_runtime.a
+[12/69] Automatic MOC for target palletizing_auth
+[13/68] Linking CXX executable bin/sqlite_probe
+[14/68] Building CXX object src/server/CMakeFiles/palletizing_auth.dir/auth_manager.cpp.o
+[15/68] Building CXX object src/server/CMakeFiles/palletizing_auth.dir/auth_services.cpp.o
+[16/68] Linking CXX static library src/server/libpalletizing_auth.a
+[17/68] Automatic MOC for target palletizing_service
+[18/67] Linking CXX executable bin/migration_test
+[19/67] Building CXX object src/server/CMakeFiles/palletizing_service.dir/robot_catalog.cpp.o
+[20/67] Building CXX object src/server/CMakeFiles/palletizing_service.dir/robot_service.cpp.o
+[21/67] Building CXX object src/server/CMakeFiles/palletizing_service.dir/simulation_runtime.cpp.o
+[22/67] Building CXX object src/server/CMakeFiles/palletizing_service.dir/recipe_service.cpp.o
+[23/67] Building CXX object src/server/CMakeFiles/palletizing_service.dir/recipe_catalog.cpp.o
+[24/67] Building CXX object src/server/CMakeFiles/palletizing_service.dir/history_query.cpp.o
+[25/67] Building CXX object src/server/CMakeFiles/palletizing_service.dir/history_catalog.cpp.o
+[26/67] Building CXX object src/server/CMakeFiles/palletizing_service.dir/history_service.cpp.o
+[27/67] Building CXX object src/server/CMakeFiles/palletizing_service.dir/task_catalog.cpp.o
+[28/67] Building CXX object src/server/CMakeFiles/palletizing_service.dir/task_production.cpp.o
+[29/67] Linking CXX executable bin/migration_probe
+[30/67] Automatic MOC for target server_runtime_test
+[31/66] Building CXX object src/server/CMakeFiles/palletizing_service.dir/task_service.cpp.o
+[32/66] Linking CXX static library src/server/libpalletizing_service.a
+[33/66] Automatic MOC for target palletizing_server
+[34/65] Building CXX object tests/CMakeFiles/server_runtime_test.dir/unit/server_runtime_test.cpp.o
+[35/65] Linking CXX executable bin/server_runtime_test
+[36/65] Automatic MOC for target auth_test
+[37/64] Building CXX object src/server/CMakeFiles/palletizing_server.dir/main.cpp.o
+[38/64] Linking CXX executable bin/palletizing_server
+[39/64] Automatic MOC for target robot_catalog_test
+[40/63] Building CXX object tests/CMakeFiles/auth_test.dir/unit/auth_test.cpp.o
+[41/63] Linking CXX executable bin/auth_test
+[42/63] Automatic MOC for target recipe_catalog_test
+[43/62] Building CXX object tests/CMakeFiles/robot_catalog_test.dir/unit/robot_catalog_test.cpp.o
+[44/62] Linking CXX executable bin/robot_catalog_test
+[45/62] Automatic MOC for target history_catalog_test
+[46/61] Building CXX object tests/CMakeFiles/recipe_catalog_test.dir/unit/recipe_catalog_test.cpp.o
+[47/61] Linking CXX executable bin/recipe_catalog_test
+[48/61] Automatic MOC for target task_catalog_test
+[49/60] Building CXX object tests/CMakeFiles/history_catalog_test.dir/unit/history_catalog_test.cpp.o
+[50/60] Linking CXX executable bin/history_catalog_test
+[51/60] Automatic MOC for target task_command_test
+[52/59] Building CXX object tests/CMakeFiles/task_catalog_test.dir/unit/task_catalog_test.cpp.o
+[53/59] Linking CXX executable bin/task_catalog_test
+[54/59] Automatic MOC for target simulation_runtime_test
+[55/58] Building CXX object tests/CMakeFiles/task_command_test.dir/unit/task_command_test.cpp.o
+[56/58] Linking CXX executable bin/task_command_test
+[57/58] Building CXX object tests/CMakeFiles/simulation_runtime_test.dir/unit/simulation_runtime_test.cpp.o
+[58/58] Linking CXX executable bin/simulation_runtime_test

@@ -79,6 +79,7 @@
   ],
   "simulation": {
     "seed": "20261222",
-    "tick_ms": 50
+    "tick_ms": 50,
+    "commit_placements": true
   }
 }

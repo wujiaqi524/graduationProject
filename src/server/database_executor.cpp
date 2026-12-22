@@ -18,14 +18,14 @@ DatabaseExecutor::DatabaseExecutor(QString path, DatabaseKind kind, std::size_t 
     startup_ = future.get();
 }
 DatabaseExecutor::~DatabaseExecutor() { shutdown(); }
-std::future<RuntimeResult> DatabaseExecutor::submit(Work work, DatabaseWorkMode mode) {
-    Job job{std::move(work), mode, {}}; auto future = job.result.get_future();
+std::future<RuntimeResult> DatabaseExecutor::submit(Work work, DatabaseWorkMode mode, AfterCommit afterCommit) {
+    Job job{std::move(work), mode, std::move(afterCommit), {}}; auto future = job.result.get_future();
     {
         std::lock_guard<std::mutex> lock(mutex_);
         if (!startup_.ok()) job.result.set_value(storage("Database executor did not start"));
         else if (!accepting_ || stopping_) job.result.set_value(stopped());
-        else if (!job.work || workerId_ == std::this_thread::get_id())
-            job.result.set_value(RuntimeResult::failure(RuntimeCode::ExecutionFailure, "Empty or recursive database job"));
+        else if ((!job.work || (job.afterCommit && mode!=DatabaseWorkMode::WriteTransaction)) || workerId_ == std::this_thread::get_id())
+            job.result.set_value(RuntimeResult::failure(RuntimeCode::ExecutionFailure, "Invalid or recursive database job"));
         else if (queue_.size() >= capacity_)
             job.result.set_value(RuntimeResult::failure(RuntimeCode::QueueFull, "Database queue is full"));
         else { queue_.push_back(std::move(job)); changed_.notify_one(); }
@@ -55,7 +55,12 @@ RuntimeResult DatabaseExecutor::execute(QSqlDatabase& db, Job& job) {
             result = job.work(db);
             if (transaction && result.ok()) {
                 if (!control.exec("COMMIT")) result = storage("Database commit failed");
-                else transaction = false;
+                else {
+                    transaction = false;
+                    if(job.afterCommit) {
+                        try{job.afterCommit();}catch(...){result=RuntimeResult::failure(RuntimeCode::ExecutionFailure,"Database committed but publication failed");}
+                    }
+                }
             }
         }
     } catch (...) {

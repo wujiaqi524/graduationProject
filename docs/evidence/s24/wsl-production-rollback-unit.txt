@@ -1,0 +1,18 @@
+********* Start testing of ProductionAtomicTest *********
+Config: Using QtTest library 6.4.2, Qt 6.4.2 (x86_64-little_endian-lp64 shared (dynamic) release build; by GCC 13.2.0), ubuntu 24.04
+PASS   : ProductionAtomicTest::initTestCase()
+PASS   : ProductionAtomicTest::rollbackAtEveryWrite(segment)
+PASS   : ProductionAtomicTest::rollbackAtEveryWrite(pallet)
+PASS   : ProductionAtomicTest::rollbackAtEveryWrite(box-event)
+PASS   : ProductionAtomicTest::rollbackAtEveryWrite(production)
+PASS   : ProductionAtomicTest::rollbackAtEveryWrite(task-complete)
+PASS   : ProductionAtomicTest::rollbackAtEveryWrite(summary)
+PASS   : ProductionAtomicTest::rollbackAtEveryWrite(complete-event)
+PASS   : ProductionAtomicTest::rollbackAtEveryWrite(complete-audit)
+PASS   : ProductionAtomicTest::actualCommitFailureNeverPublishesAck()
+PASS   : ProductionAtomicTest::multiRobotBatchIsAtomic()
+PASS   : ProductionAtomicTest::lastPlacementRacesCancellation()
+PASS   : ProductionAtomicTest::publicationHookRunsOnlyAfterCommit()
+PASS   : ProductionAtomicTest::cleanupTestCase()
+Totals: 14 passed, 0 failed, 0 skipped, 0 blacklisted, 8242ms
+********* Finished testing of ProductionAtomicTest *********
