@@ -76,10 +76,10 @@ int main(int argc,char** argv) {
             {v1::SaveRecipeRequest request;v1::SaveRecipeResponse reply;RPC(recipes,SaveRecipe,request,reply,token,role==3?Code::UNAUTHENTICATED:role==2?Code::PERMISSION_DENIED:Code::INVALID_ARGUMENT);}
             {v1::ArchiveRecipeRequest request;v1::MutationResult reply;RPC(recipes,ArchiveRecipe,request,reply,token,role==3?Code::UNAUTHENTICATED:role==2?Code::PERMISSION_DENIED:Code::INVALID_ARGUMENT);}
             {v1::CreateTaskRequest request;v1::CreateTaskResponse reply;RPC(tasks,CreateTask,request,reply,token,role==3?Code::UNAUTHENTICATED:role==2?Code::PERMISSION_DENIED:Code::INVALID_ARGUMENT);}
-            {v1::ExecuteTaskCommandRequest request;v1::ExecuteTaskCommandResponse reply;RPC(tasks,ExecuteTaskCommand,request,reply,token,operateCode);}
+            {v1::ExecuteTaskCommandRequest request;v1::ExecuteTaskCommandResponse reply;RPC(tasks,ExecuteTaskCommand,request,reply,token,role==3?Code::UNAUTHENTICATED:role==2?Code::PERMISSION_DENIED:Code::INVALID_ARGUMENT);}
             {v1::GetTaskRequest request;v1::TaskSnapshot reply;RPC(tasks,GetTask,request,reply,token,role==3?Code::UNAUTHENTICATED:Code::INVALID_ARGUMENT);}
             {v1::ListTasksRequest request;v1::ListTasksResponse reply;RPC(tasks,ListTasks,request,reply,token,role==3?Code::UNAUTHENTICATED:Code::OK);}
-            {v1::GetCommandResultRequest request;v1::GetCommandResultResponse reply;RPC(tasks,GetCommandResult,request,reply,token,readCode);}
+            {v1::GetCommandResultRequest request;v1::GetCommandResultResponse reply;RPC(tasks,GetCommandResult,request,reply,token,role==3?Code::UNAUTHENTICATED:Code::INVALID_ARGUMENT);}
             {v1::ListAlarmsRequest request;v1::ListAlarmsResponse reply;RPC(alarms,ListAlarms,request,reply,token,readCode);}
             {v1::AcknowledgeAlarmRequest request;v1::AcknowledgeAlarmResponse reply;RPC(alarms,AcknowledgeAlarm,request,reply,token,operateCode);}
             {v1::QueryEventsRequest request;v1::QueryEventsResponse reply;RPC(history,QueryEvents,request,reply,token,role==3?Code::UNAUTHENTICATED:Code::OK);}

@@ -1,0 +1,14 @@
+Internal ctest changing into directory: /home/zx/.cache/graduationProject/build-wsl-debug
+Test project /home/zx/.cache/graduationProject/build-wsl-debug
+    Start  6: database_migrations
+1/4 Test  #6: database_migrations ..............   Passed    0.37 sec
+    Start  7: concurrent_migration_processes
+2/4 Test  #7: concurrent_migration_processes ...   Passed    0.32 sec
+    Start  9: idempotency_policy_rules
+3/4 Test  #9: idempotency_policy_rules .........   Passed    0.02 sec
+    Start 22: task_command_unit
+4/4 Test #22: task_command_unit ................   Passed    4.59 sec
+
+100% tests passed, 0 tests failed out of 4
+
+Total Test time (real) =   5.31 sec

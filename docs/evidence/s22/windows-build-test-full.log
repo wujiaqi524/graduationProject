@@ -1,0 +1,334 @@
+**********************************************************************
+** Visual Studio 2026 Developer PowerShell v18.8.2
+** Copyright (c) 2026 Microsoft Corporation
+**********************************************************************
+-- Running vcpkg install
+Detecting compiler hash for triplet x64-windows...
+-- Using %HTTP(S)_PROXY% in environment variables.
+Compiler found: D:/vs/vs2026/VC/Tools/MSVC/14.51.36231/bin/Hostx64/x64/cl.exe
+The following packages are already installed:
+  * abseil:x64-windows@20260107.1#3
+  * c-ares:x64-windows@1.34.9
+    grpc[core,codegen]:x64-windows@1.84.0#1
+    openssl:x64-windows@3.6.5#2
+    protobuf[core,libprotoc]:x64-windows@7.36.2#1
+  * re2:x64-windows@2025-11-05
+  * utf8-range:x64-windows@7.36.2
+  * vcpkg-cmake:x64-windows@2026-11-09
+  * vcpkg-cmake-config:x64-windows@2026-07-21
+  * vcpkg-cmake-get-vars:x64-windows@2025-05-29
+  * zlib:x64-windows@1.4
+protobuf provides CMake targets:
+
+  # this is heuristically generated, and may not be correct
+  find_package(protobuf CONFIG REQUIRED)
+  target_link_libraries(main PRIVATE protobuf::libupb protobuf::libprotoc protobuf::libprotobuf protobuf::libprotobuf-lite)
+
+protobuf provides pkg-config modules:
+
+  # Google's Data Interchange Format
+  protobuf-lite
+
+  # Google's Data Interchange Format
+  protobuf
+
+  # Google's Data Interchange Format
+  upb
+
+openssl is compatible with built-in CMake targets:
+
+  find_package(OpenSSL REQUIRED)
+  target_link_libraries(main PRIVATE OpenSSL::SSL)
+  target_link_libraries(main PRIVATE OpenSSL::Crypto)
+
+grpc provides CMake targets:
+
+  # this is heuristically generated, and may not be correct
+  find_package(gRPC CONFIG REQUIRED)
+  # note: 20 additional targets are not displayed.
+  target_link_libraries(main PRIVATE gRPC::gpr gRPC::grpc gRPC::grpc++ gRPC::grpc++_alts)
+
+All requested installations completed successfully in: 774 us
+-- Running vcpkg install - done
+-- Found OpenSSL: optimized;D:/graduationProject-deps/build/product-debug/vcpkg_installed/x64-windows/lib/libcrypto.lib;debug;D:/graduationProject-deps/build/product-debug/vcpkg_installed/x64-windows/debug/lib/libcrypto.lib (found version "3.6.5")
+-- Found OpenSSL: optimized;D:/graduationProject-deps/build/product-debug/vcpkg_installed/x64-windows/lib/libcrypto.lib;debug;D:/graduationProject-deps/build/product-debug/vcpkg_installed/x64-windows/debug/lib/libcrypto.lib (found version "3.6.5") found components: Crypto
+-- Could NOT find WrapVulkanHeaders (missing: Vulkan_INCLUDE_DIR) 
+-- Could NOT find WrapVulkanHeaders (missing: Vulkan_INCLUDE_DIR) 
+-- Configuring done (34.0s)
+-- Generating done (3.4s)
+-- Build files have been written to: D:/graduationProject-deps/build/product-debug
+[1/105] Automatic MOC for target palletizing_common
+[2/104] Automatic RCC for ../../migrations/migrations.qrc
+[3/104] Building CXX object src\common\CMakeFiles\palletizing_common.dir\migrations.cpp.obj
+[4/104] Building CXX object src\common\CMakeFiles\palletizing_common.dir\palletizing_common_autogen\M6ZXBVXEHM\qrc_migrations.cpp.obj
+[5/104] Building CXX object src\protocol\CMakeFiles\palletizing_protocol_rules.dir\command_fingerprint.cpp.obj
+[6/104] Linking CXX static library src\common\palletizing_common.lib
+[7/104] Automatic MOC for target palletizing_server_runtime
+[8/103] Linking CXX static library src\protocol\palletizing_protocol_rules.lib
+[9/103] Automatic MOC for target sqlite_probe
+[10/102] Automatic MOC for target chart_test
+[11/101] Automatic MOC for target domain_test
+[12/99] Automatic MOC for target migration_test
+[13/98] Automatic MOC for target migration_probe
+[14/97] Automatic MOC for target protocol_test
+[15/95] Automatic MOC for target contract_probe
+[16/93] Building CXX object src\server\CMakeFiles\palletizing_server_runtime.dir\robot_configuration.cpp.obj
+[17/93] Automatic MOC for target consistency_test
+[18/92] Automatic MOC for target auth_rpc_probe
+[19/91] Linking CXX static library src\server\palletizing_server_runtime.lib
+[20/91] Automatic MOC for target robot_rpc_probe
+[21/89] Automatic MOC for target palletizing_auth
+[22/87] Automatic MOC for target server_runtime_test
+[23/86] Automatic MOC for target palletizing_service
+[24/86] Automatic MOC for target auth_test
+[25/85] Building CXX object src\server\CMakeFiles\palletizing_service.dir\palletizing_service_autogen\mocs_compilation.cpp.obj
+[26/85] Building CXX object src\server\CMakeFiles\palletizing_service.dir\robot_catalog.cpp.obj
+[27/85] Building CXX object src\server\CMakeFiles\palletizing_service.dir\robot_service.cpp.obj
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\xmemory(741): warning C4996: 'grpc::experimental::IdentityKeyCertPair::~IdentityKeyCertPair': Use IdentityKeyOrSignerCertPair instead
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\xmemory(741): note: 模板实例化上下文(最早的实例化上下文)为
+D:\graduationProject-deps\build\product-debug\vcpkg_installed\x64-windows\include\grpcpp/security/tls_certificate_provider.h(75): note: 查看对正在编译的 类 模板 实例化“std::vector<grpc::experimental::IdentityKeyCertPair,std::allocator<grpc::experimental::IdentityKeyCertPair>>”的引用
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\vector(2089): note: 在编译 类 模板 成员函数“void std::vector<grpc::experimental::IdentityKeyCertPair,std::allocator<grpc::experimental::IdentityKeyCertPair>>::_Tidy(void) noexcept”时
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\vector(832): note: 请参阅 "std::vector<grpc::experimental::IdentityKeyCertPair,std::allocator<grpc::experimental::IdentityKeyCertPair>>::~vector" 中对 "std::vector<grpc::experimental::IdentityKeyCertPair,std::allocator<grpc::experimental::IdentityKeyCertPair>>::_Tidy" 的第一个引用
+D:\graduationProject-deps\build\product-debug\vcpkg_installed\x64-windows\include\grpcpp/security/tls_certificate_provider.h(75): note: 请参阅 "grpc::experimental::StaticDataCertificateProvider::StaticDataCertificateProvider" 中对 "std::vector<grpc::experimental::IdentityKeyCertPair,std::allocator<grpc::experimental::IdentityKeyCertPair>>::~vector" 的第一个引用
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\vector(2099): note: 查看对正在编译的函数 模板 实例化“void std::_Destroy_range<std::allocator<grpc::experimental::IdentityKeyCertPair>>(grpc::experimental::IdentityKeyCertPair *,grpc::experimental::IdentityKeyCertPair *const ,_Alloc &) noexcept”的引用
+        with
+        [
+            _Alloc=std::allocator<grpc::experimental::IdentityKeyCertPair>
+        ]
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\xmemory(1107): note: 查看对正在编译的函数 模板 实例化“void std::_Default_allocator_traits<_Alloc>::destroy<_Ty>(_Alloc &,_Uty *const )”的引用
+        with
+        [
+            _Alloc=std::allocator<grpc::experimental::IdentityKeyCertPair>,
+            _Ty=grpc::experimental::IdentityKeyCertPair,
+            _Uty=grpc::experimental::IdentityKeyCertPair
+        ]
+[28/85] Building CXX object src\server\CMakeFiles\palletizing_service.dir\recipe_catalog.cpp.obj
+[29/85] Building CXX object src\server\CMakeFiles\palletizing_service.dir\recipe_service.cpp.obj
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\xmemory(741): warning C4996: 'grpc::experimental::IdentityKeyCertPair::~IdentityKeyCertPair': Use IdentityKeyOrSignerCertPair instead
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\xmemory(741): note: 模板实例化上下文(最早的实例化上下文)为
+D:\graduationProject-deps\build\product-debug\vcpkg_installed\x64-windows\include\grpcpp/security/tls_certificate_provider.h(75): note: 查看对正在编译的 类 模板 实例化“std::vector<grpc::experimental::IdentityKeyCertPair,std::allocator<grpc::experimental::IdentityKeyCertPair>>”的引用
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\vector(2089): note: 在编译 类 模板 成员函数“void std::vector<grpc::experimental::IdentityKeyCertPair,std::allocator<grpc::experimental::IdentityKeyCertPair>>::_Tidy(void) noexcept”时
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\vector(832): note: 请参阅 "std::vector<grpc::experimental::IdentityKeyCertPair,std::allocator<grpc::experimental::IdentityKeyCertPair>>::~vector" 中对 "std::vector<grpc::experimental::IdentityKeyCertPair,std::allocator<grpc::experimental::IdentityKeyCertPair>>::_Tidy" 的第一个引用
+D:\graduationProject-deps\build\product-debug\vcpkg_installed\x64-windows\include\grpcpp/security/tls_certificate_provider.h(75): note: 请参阅 "grpc::experimental::StaticDataCertificateProvider::StaticDataCertificateProvider" 中对 "std::vector<grpc::experimental::IdentityKeyCertPair,std::allocator<grpc::experimental::IdentityKeyCertPair>>::~vector" 的第一个引用
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\vector(2099): note: 查看对正在编译的函数 模板 实例化“void std::_Destroy_range<std::allocator<grpc::experimental::IdentityKeyCertPair>>(grpc::experimental::IdentityKeyCertPair *,grpc::experimental::IdentityKeyCertPair *const ,_Alloc &) noexcept”的引用
+        with
+        [
+            _Alloc=std::allocator<grpc::experimental::IdentityKeyCertPair>
+        ]
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\xmemory(1107): note: 查看对正在编译的函数 模板 实例化“void std::_Default_allocator_traits<_Alloc>::destroy<_Ty>(_Alloc &,_Uty *const )”的引用
+        with
+        [
+            _Alloc=std::allocator<grpc::experimental::IdentityKeyCertPair>,
+            _Ty=grpc::experimental::IdentityKeyCertPair,
+            _Uty=grpc::experimental::IdentityKeyCertPair
+        ]
+[30/85] Building CXX object src\server\CMakeFiles\palletizing_service.dir\history_query.cpp.obj
+[31/85] Building CXX object src\server\CMakeFiles\palletizing_service.dir\history_catalog.cpp.obj
+[32/85] Building CXX object src\server\CMakeFiles\palletizing_service.dir\task_catalog.cpp.obj
+[33/85] Building CXX object src\server\CMakeFiles\palletizing_service.dir\history_service.cpp.obj
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\xmemory(741): warning C4996: 'grpc::experimental::IdentityKeyCertPair::~IdentityKeyCertPair': Use IdentityKeyOrSignerCertPair instead
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\xmemory(741): note: 模板实例化上下文(最早的实例化上下文)为
+D:\graduationProject-deps\build\product-debug\vcpkg_installed\x64-windows\include\grpcpp/security/tls_certificate_provider.h(75): note: 查看对正在编译的 类 模板 实例化“std::vector<grpc::experimental::IdentityKeyCertPair,std::allocator<grpc::experimental::IdentityKeyCertPair>>”的引用
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\vector(2089): note: 在编译 类 模板 成员函数“void std::vector<grpc::experimental::IdentityKeyCertPair,std::allocator<grpc::experimental::IdentityKeyCertPair>>::_Tidy(void) noexcept”时
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\vector(832): note: 请参阅 "std::vector<grpc::experimental::IdentityKeyCertPair,std::allocator<grpc::experimental::IdentityKeyCertPair>>::~vector" 中对 "std::vector<grpc::experimental::IdentityKeyCertPair,std::allocator<grpc::experimental::IdentityKeyCertPair>>::_Tidy" 的第一个引用
+D:\graduationProject-deps\build\product-debug\vcpkg_installed\x64-windows\include\grpcpp/security/tls_certificate_provider.h(75): note: 请参阅 "grpc::experimental::StaticDataCertificateProvider::StaticDataCertificateProvider" 中对 "std::vector<grpc::experimental::IdentityKeyCertPair,std::allocator<grpc::experimental::IdentityKeyCertPair>>::~vector" 的第一个引用
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\vector(2099): note: 查看对正在编译的函数 模板 实例化“void std::_Destroy_range<std::allocator<grpc::experimental::IdentityKeyCertPair>>(grpc::experimental::IdentityKeyCertPair *,grpc::experimental::IdentityKeyCertPair *const ,_Alloc &) noexcept”的引用
+        with
+        [
+            _Alloc=std::allocator<grpc::experimental::IdentityKeyCertPair>
+        ]
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\xmemory(1107): note: 查看对正在编译的函数 模板 实例化“void std::_Default_allocator_traits<_Alloc>::destroy<_Ty>(_Alloc &,_Uty *const )”的引用
+        with
+        [
+            _Alloc=std::allocator<grpc::experimental::IdentityKeyCertPair>,
+            _Ty=grpc::experimental::IdentityKeyCertPair,
+            _Uty=grpc::experimental::IdentityKeyCertPair
+        ]
+[34/85] Automatic MOC for target recipe_rpc_probe
+[35/83] Automatic MOC for target history_rpc_probe
+[36/81] Automatic MOC for target task_rpc_probe
+[37/80] Automatic MOC for target command_rpc_probe
+[38/80] Building CXX object tests\CMakeFiles\migration_test.dir\unit\migration_test.cpp.obj
+[39/80] Building CXX object src\server\CMakeFiles\palletizing_service.dir\task_service.cpp.obj
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\xmemory(741): warning C4996: 'grpc::experimental::IdentityKeyCertPair::~IdentityKeyCertPair': Use IdentityKeyOrSignerCertPair instead
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\xmemory(741): note: 模板实例化上下文(最早的实例化上下文)为
+D:\graduationProject-deps\build\product-debug\vcpkg_installed\x64-windows\include\grpcpp/security/tls_certificate_provider.h(75): note: 查看对正在编译的 类 模板 实例化“std::vector<grpc::experimental::IdentityKeyCertPair,std::allocator<grpc::experimental::IdentityKeyCertPair>>”的引用
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\vector(2089): note: 在编译 类 模板 成员函数“void std::vector<grpc::experimental::IdentityKeyCertPair,std::allocator<grpc::experimental::IdentityKeyCertPair>>::_Tidy(void) noexcept”时
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\vector(832): note: 请参阅 "std::vector<grpc::experimental::IdentityKeyCertPair,std::allocator<grpc::experimental::IdentityKeyCertPair>>::~vector" 中对 "std::vector<grpc::experimental::IdentityKeyCertPair,std::allocator<grpc::experimental::IdentityKeyCertPair>>::_Tidy" 的第一个引用
+D:\graduationProject-deps\build\product-debug\vcpkg_installed\x64-windows\include\grpcpp/security/tls_certificate_provider.h(75): note: 请参阅 "grpc::experimental::StaticDataCertificateProvider::StaticDataCertificateProvider" 中对 "std::vector<grpc::experimental::IdentityKeyCertPair,std::allocator<grpc::experimental::IdentityKeyCertPair>>::~vector" 的第一个引用
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\vector(2099): note: 查看对正在编译的函数 模板 实例化“void std::_Destroy_range<std::allocator<grpc::experimental::IdentityKeyCertPair>>(grpc::experimental::IdentityKeyCertPair *,grpc::experimental::IdentityKeyCertPair *const ,_Alloc &) noexcept”的引用
+        with
+        [
+            _Alloc=std::allocator<grpc::experimental::IdentityKeyCertPair>
+        ]
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\xmemory(1107): note: 查看对正在编译的函数 模板 实例化“void std::_Default_allocator_traits<_Alloc>::destroy<_Ty>(_Alloc &,_Uty *const )”的引用
+        with
+        [
+            _Alloc=std::allocator<grpc::experimental::IdentityKeyCertPair>,
+            _Ty=grpc::experimental::IdentityKeyCertPair,
+            _Uty=grpc::experimental::IdentityKeyCertPair
+        ]
+[40/80] Linking CXX static library src\server\palletizing_service.lib
+[41/80] Automatic MOC for target palletizing_server
+[42/80] Automatic MOC for target robot_catalog_test
+[43/80] Automatic MOC for target recipe_catalog_test
+[44/80] Building CXX object tests\CMakeFiles\consistency_test.dir\unit\consistency_test.cpp.obj
+[45/80] Automatic MOC for target history_catalog_test
+[46/80] Automatic MOC for target task_catalog_test
+[47/80] Automatic MOC for target task_command_test
+[48/80] Building CXX object src\server\CMakeFiles\palletizing_server.dir\palletizing_server_autogen\mocs_compilation.cpp.obj
+[49/80] Building CXX object tests\CMakeFiles\auth_rpc_probe.dir\integration\auth_rpc_probe.cpp.obj
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\xmemory(741): warning C4996: 'grpc::experimental::IdentityKeyCertPair::~IdentityKeyCertPair': Use IdentityKeyOrSignerCertPair instead
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\xmemory(741): note: 模板实例化上下文(最早的实例化上下文)为
+D:\graduationProject-deps\build\product-debug\vcpkg_installed\x64-windows\include\grpcpp/security/tls_certificate_provider.h(75): note: 查看对正在编译的 类 模板 实例化“std::vector<grpc::experimental::IdentityKeyCertPair,std::allocator<grpc::experimental::IdentityKeyCertPair>>”的引用
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\vector(2089): note: 在编译 类 模板 成员函数“void std::vector<grpc::experimental::IdentityKeyCertPair,std::allocator<grpc::experimental::IdentityKeyCertPair>>::_Tidy(void) noexcept”时
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\vector(832): note: 请参阅 "std::vector<grpc::experimental::IdentityKeyCertPair,std::allocator<grpc::experimental::IdentityKeyCertPair>>::~vector" 中对 "std::vector<grpc::experimental::IdentityKeyCertPair,std::allocator<grpc::experimental::IdentityKeyCertPair>>::_Tidy" 的第一个引用
+D:\graduationProject-deps\build\product-debug\vcpkg_installed\x64-windows\include\grpcpp/security/tls_certificate_provider.h(75): note: 请参阅 "grpc::experimental::StaticDataCertificateProvider::StaticDataCertificateProvider" 中对 "std::vector<grpc::experimental::IdentityKeyCertPair,std::allocator<grpc::experimental::IdentityKeyCertPair>>::~vector" 的第一个引用
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\vector(2099): note: 查看对正在编译的函数 模板 实例化“void std::_Destroy_range<std::allocator<grpc::experimental::IdentityKeyCertPair>>(grpc::experimental::IdentityKeyCertPair *,grpc::experimental::IdentityKeyCertPair *const ,_Alloc &) noexcept”的引用
+        with
+        [
+            _Alloc=std::allocator<grpc::experimental::IdentityKeyCertPair>
+        ]
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\xmemory(1107): note: 查看对正在编译的函数 模板 实例化“void std::_Default_allocator_traits<_Alloc>::destroy<_Ty>(_Alloc &,_Uty *const )”的引用
+        with
+        [
+            _Alloc=std::allocator<grpc::experimental::IdentityKeyCertPair>,
+            _Ty=grpc::experimental::IdentityKeyCertPair,
+            _Uty=grpc::experimental::IdentityKeyCertPair
+        ]
+[50/80] Building CXX object tests\CMakeFiles\robot_catalog_test.dir\robot_catalog_test_autogen\mocs_compilation.cpp.obj
+[51/80] Building CXX object src\server\CMakeFiles\palletizing_server.dir\main.cpp.obj
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\xmemory(741): warning C4996: 'grpc::experimental::IdentityKeyCertPair::~IdentityKeyCertPair': Use IdentityKeyOrSignerCertPair instead
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\xmemory(741): note: 模板实例化上下文(最早的实例化上下文)为
+D:\graduationProject-deps\build\product-debug\vcpkg_installed\x64-windows\include\grpcpp/security/tls_certificate_provider.h(75): note: 查看对正在编译的 类 模板 实例化“std::vector<grpc::experimental::IdentityKeyCertPair,std::allocator<grpc::experimental::IdentityKeyCertPair>>”的引用
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\vector(2089): note: 在编译 类 模板 成员函数“void std::vector<grpc::experimental::IdentityKeyCertPair,std::allocator<grpc::experimental::IdentityKeyCertPair>>::_Tidy(void) noexcept”时
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\vector(832): note: 请参阅 "std::vector<grpc::experimental::IdentityKeyCertPair,std::allocator<grpc::experimental::IdentityKeyCertPair>>::~vector" 中对 "std::vector<grpc::experimental::IdentityKeyCertPair,std::allocator<grpc::experimental::IdentityKeyCertPair>>::_Tidy" 的第一个引用
+D:\graduationProject-deps\build\product-debug\vcpkg_installed\x64-windows\include\grpcpp/security/tls_certificate_provider.h(75): note: 请参阅 "grpc::experimental::StaticDataCertificateProvider::StaticDataCertificateProvider" 中对 "std::vector<grpc::experimental::IdentityKeyCertPair,std::allocator<grpc::experimental::IdentityKeyCertPair>>::~vector" 的第一个引用
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\vector(2099): note: 查看对正在编译的函数 模板 实例化“void std::_Destroy_range<std::allocator<grpc::experimental::IdentityKeyCertPair>>(grpc::experimental::IdentityKeyCertPair *,grpc::experimental::IdentityKeyCertPair *const ,_Alloc &) noexcept”的引用
+        with
+        [
+            _Alloc=std::allocator<grpc::experimental::IdentityKeyCertPair>
+        ]
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\xmemory(1107): note: 查看对正在编译的函数 模板 实例化“void std::_Default_allocator_traits<_Alloc>::destroy<_Ty>(_Alloc &,_Uty *const )”的引用
+        with
+        [
+            _Alloc=std::allocator<grpc::experimental::IdentityKeyCertPair>,
+            _Ty=grpc::experimental::IdentityKeyCertPair,
+            _Uty=grpc::experimental::IdentityKeyCertPair
+        ]
+[52/80] Building CXX object tests\CMakeFiles\recipe_catalog_test.dir\recipe_catalog_test_autogen\mocs_compilation.cpp.obj
+[53/80] Building CXX object tests\CMakeFiles\robot_catalog_test.dir\unit\robot_catalog_test.cpp.obj
+[54/80] Building CXX object tests\CMakeFiles\recipe_catalog_test.dir\unit\recipe_catalog_test.cpp.obj
+[55/80] Building CXX object tests\CMakeFiles\history_catalog_test.dir\history_catalog_test_autogen\mocs_compilation.cpp.obj
+[56/80] Building CXX object tests\CMakeFiles\task_catalog_test.dir\task_catalog_test_autogen\mocs_compilation.cpp.obj
+[57/80] Building CXX object tests\CMakeFiles\history_catalog_test.dir\unit\history_catalog_test.cpp.obj
+[58/80] Building CXX object tests\CMakeFiles\task_catalog_test.dir\unit\task_catalog_test.cpp.obj
+[59/80] Building CXX object tests\CMakeFiles\task_command_test.dir\task_command_test_autogen\mocs_compilation.cpp.obj
+[60/80] Building CXX object tests\CMakeFiles\task_command_test.dir\unit\task_command_test.cpp.obj
+[61/80] Building CXX object tests\CMakeFiles\command_rpc_probe.dir\command_rpc_probe_autogen\mocs_compilation.cpp.obj
+[62/80] Building CXX object tests\CMakeFiles\task_rpc_probe.dir\integration\task_rpc_probe.cpp.obj
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\xmemory(741): warning C4996: 'grpc::experimental::IdentityKeyCertPair::~IdentityKeyCertPair': Use IdentityKeyOrSignerCertPair instead
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\xmemory(741): note: 模板实例化上下文(最早的实例化上下文)为
+D:\graduationProject-deps\build\product-debug\vcpkg_installed\x64-windows\include\grpcpp/security/tls_certificate_provider.h(75): note: 查看对正在编译的 类 模板 实例化“std::vector<grpc::experimental::IdentityKeyCertPair,std::allocator<grpc::experimental::IdentityKeyCertPair>>”的引用
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\vector(2089): note: 在编译 类 模板 成员函数“void std::vector<grpc::experimental::IdentityKeyCertPair,std::allocator<grpc::experimental::IdentityKeyCertPair>>::_Tidy(void) noexcept”时
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\vector(832): note: 请参阅 "std::vector<grpc::experimental::IdentityKeyCertPair,std::allocator<grpc::experimental::IdentityKeyCertPair>>::~vector" 中对 "std::vector<grpc::experimental::IdentityKeyCertPair,std::allocator<grpc::experimental::IdentityKeyCertPair>>::_Tidy" 的第一个引用
+D:\graduationProject-deps\build\product-debug\vcpkg_installed\x64-windows\include\grpcpp/security/tls_certificate_provider.h(75): note: 请参阅 "grpc::experimental::StaticDataCertificateProvider::StaticDataCertificateProvider" 中对 "std::vector<grpc::experimental::IdentityKeyCertPair,std::allocator<grpc::experimental::IdentityKeyCertPair>>::~vector" 的第一个引用
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\vector(2099): note: 查看对正在编译的函数 模板 实例化“void std::_Destroy_range<std::allocator<grpc::experimental::IdentityKeyCertPair>>(grpc::experimental::IdentityKeyCertPair *,grpc::experimental::IdentityKeyCertPair *const ,_Alloc &) noexcept”的引用
+        with
+        [
+            _Alloc=std::allocator<grpc::experimental::IdentityKeyCertPair>
+        ]
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\xmemory(1107): note: 查看对正在编译的函数 模板 实例化“void std::_Default_allocator_traits<_Alloc>::destroy<_Ty>(_Alloc &,_Uty *const )”的引用
+        with
+        [
+            _Alloc=std::allocator<grpc::experimental::IdentityKeyCertPair>,
+            _Ty=grpc::experimental::IdentityKeyCertPair,
+            _Uty=grpc::experimental::IdentityKeyCertPair
+        ]
+[63/80] Building CXX object tests\CMakeFiles\command_rpc_probe.dir\integration\command_rpc_probe.cpp.obj
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\xmemory(741): warning C4996: 'grpc::experimental::IdentityKeyCertPair::~IdentityKeyCertPair': Use IdentityKeyOrSignerCertPair instead
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\xmemory(741): note: 模板实例化上下文(最早的实例化上下文)为
+D:\graduationProject-deps\build\product-debug\vcpkg_installed\x64-windows\include\grpcpp/security/tls_certificate_provider.h(75): note: 查看对正在编译的 类 模板 实例化“std::vector<grpc::experimental::IdentityKeyCertPair,std::allocator<grpc::experimental::IdentityKeyCertPair>>”的引用
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\vector(2089): note: 在编译 类 模板 成员函数“void std::vector<grpc::experimental::IdentityKeyCertPair,std::allocator<grpc::experimental::IdentityKeyCertPair>>::_Tidy(void) noexcept”时
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\vector(832): note: 请参阅 "std::vector<grpc::experimental::IdentityKeyCertPair,std::allocator<grpc::experimental::IdentityKeyCertPair>>::~vector" 中对 "std::vector<grpc::experimental::IdentityKeyCertPair,std::allocator<grpc::experimental::IdentityKeyCertPair>>::_Tidy" 的第一个引用
+D:\graduationProject-deps\build\product-debug\vcpkg_installed\x64-windows\include\grpcpp/security/tls_certificate_provider.h(75): note: 请参阅 "grpc::experimental::StaticDataCertificateProvider::StaticDataCertificateProvider" 中对 "std::vector<grpc::experimental::IdentityKeyCertPair,std::allocator<grpc::experimental::IdentityKeyCertPair>>::~vector" 的第一个引用
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\vector(2099): note: 查看对正在编译的函数 模板 实例化“void std::_Destroy_range<std::allocator<grpc::experimental::IdentityKeyCertPair>>(grpc::experimental::IdentityKeyCertPair *,grpc::experimental::IdentityKeyCertPair *const ,_Alloc &) noexcept”的引用
+        with
+        [
+            _Alloc=std::allocator<grpc::experimental::IdentityKeyCertPair>
+        ]
+D:\vs\vs2026\VC\Tools\MSVC\14.51.36231\include\xmemory(1107): note: 查看对正在编译的函数 模板 实例化“void std::_Default_allocator_traits<_Alloc>::destroy<_Ty>(_Alloc &,_Uty *const )”的引用
+        with
+        [
+            _Alloc=std::allocator<grpc::experimental::IdentityKeyCertPair>,
+            _Ty=grpc::experimental::IdentityKeyCertPair,
+            _Uty=grpc::experimental::IdentityKeyCertPair
+        ]
+[64/80] Linking CXX executable bin\palletizing_server.exe
+[65/80] Linking CXX executable bin\sqlite_probe.exe
+[66/80] Linking CXX executable bin\palletizing_client.exe
+[67/80] Linking CXX executable bin\chart_test.exe
+[68/80] Linking CXX executable bin\migration_test.exe
+[69/80] Linking CXX executable bin\migration_probe.exe
+[70/80] Linking CXX executable bin\consistency_test.exe
+[71/80] Linking CXX executable bin\server_runtime_test.exe
+[72/80] Linking CXX executable bin\auth_test.exe
+[73/80] Linking CXX executable bin\auth_rpc_probe.exe
+[74/80] Linking CXX executable bin\robot_catalog_test.exe
+[75/80] Linking CXX executable bin\recipe_catalog_test.exe
+[76/80] Linking CXX executable bin\history_catalog_test.exe
+[77/80] Linking CXX executable bin\task_rpc_probe.exe
+[78/80] Linking CXX executable bin\task_catalog_test.exe
+[79/80] Linking CXX executable bin\task_command_test.exe
+[80/80] Linking CXX executable bin\command_rpc_probe.exe
+Test project D:/graduationProject-deps/build/product-debug
+      Start  1: sqlite_process_reopen
+ 1/23 Test  #1: sqlite_process_reopen ............   Passed    7.50 sec
+      Start  2: server_invalid_endpoint
+ 2/23 Test  #2: server_invalid_endpoint ..........   Passed    1.55 sec
+      Start  3: chart_render
+ 3/23 Test  #3: chart_render .....................   Passed    1.82 sec
+      Start  4: rpc_and_client_smoke
+ 4/23 Test  #4: rpc_and_client_smoke .............   Passed   15.07 sec
+      Start  5: domain_rules
+ 5/23 Test  #5: domain_rules .....................   Passed    1.18 sec
+      Start  6: database_migrations
+ 6/23 Test  #6: database_migrations ..............   Passed    2.12 sec
+      Start  7: concurrent_migration_processes
+ 7/23 Test  #7: concurrent_migration_processes ...   Passed    2.78 sec
+      Start  8: protocol_contract
+ 8/23 Test  #8: protocol_contract ................   Passed    1.26 sec
+      Start  9: idempotency_policy_rules
+ 9/23 Test  #9: idempotency_policy_rules .........   Passed    1.30 sec
+      Start 10: server_runtime_unit
+10/23 Test #10: server_runtime_unit ..............   Passed    1.65 sec
+      Start 11: server_runtime_process
+11/23 Test #11: server_runtime_process ...........   Passed    8.76 sec
+      Start 12: authentication_unit
+12/23 Test #12: authentication_unit ..............   Passed   14.27 sec
+      Start 13: authentication_rpc_process
+13/23 Test #13: authentication_rpc_process .......   Passed   12.45 sec
+      Start 14: robot_catalog_unit
+14/23 Test #14: robot_catalog_unit ...............   Passed    4.18 sec
+      Start 15: robot_registry_rpc_process
+15/23 Test #15: robot_registry_rpc_process .......   Passed   15.04 sec
+      Start 16: recipe_catalog_unit
+16/23 Test #16: recipe_catalog_unit ..............   Passed    6.55 sec
+      Start 17: recipe_registry_rpc_process
+17/23 Test #17: recipe_registry_rpc_process ......   Passed    6.53 sec
+      Start 18: history_catalog_unit
+18/23 Test #18: history_catalog_unit .............   Passed    7.84 sec
+      Start 19: history_rpc_process
+19/23 Test #19: history_rpc_process ..............   Passed    5.40 sec
+      Start 20: task_catalog_unit
+20/23 Test #20: task_catalog_unit ................   Passed    6.64 sec
+      Start 21: task_rpc_process
+21/23 Test #21: task_rpc_process .................   Passed    5.78 sec
+      Start 22: task_command_unit
+22/23 Test #22: task_command_unit ................   Passed    8.53 sec
+      Start 23: task_command_rpc_process
+23/23 Test #23: task_command_rpc_process .........   Passed    6.68 sec
+
+100% tests passed, 0 tests failed out of 23
+
+Total Test time (real) = 144.99 sec

@@ -16,7 +16,7 @@ void appendText(QByteArray& data,const std::string& text) {
     appendNumber(data,text.size()); data.append(text.data(),static_cast<qsizetype>(text.size()));
 }
 }
-CommandFingerprint fingerprintTaskCommand(const v1::ExecuteTaskCommandRequest& r) {
+QByteArray canonicalTaskCommand(const v1::ExecuteTaskCommandRequest& r) {
     if (!r.has_context() || !validId(r.context().request_id()) || !validId(r.robot_id()) || !validId(r.task_id()) ||
         !r.context().has_expected_version() || r.context().expected_version()==0 ||
         r.context().expected_version()>static_cast<std::uint64_t>(std::numeric_limits<std::int64_t>::max()) ||
@@ -27,6 +27,10 @@ CommandFingerprint fingerprintTaskCommand(const v1::ExecuteTaskCommandRequest& r
     appendText(bytes,"/palletizing.v1.TaskService/ExecuteTaskCommand");
     appendText(bytes,r.robot_id()); appendText(bytes,r.task_id());
     appendNumber(bytes,r.context().expected_version()); appendNumber(bytes,r.command()); appendText(bytes,r.reason());
+    return bytes;
+}
+CommandFingerprint fingerprintTaskCommand(const v1::ExecuteTaskCommandRequest& r){
+    const auto bytes=canonicalTaskCommand(r);if(bytes.isEmpty())return {};
     return {true,QCryptographicHash::hash(bytes,QCryptographicHash::Sha256)};
 }
 ReplayDecision classifyReplay(const std::optional<QByteArray>& stored,const QByteArray& incoming) {

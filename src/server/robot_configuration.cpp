@@ -7,7 +7,7 @@
 #include <QSet>
 namespace palletizing {
 bool validRobotId(const QString& text) {
-    return QRegularExpression(QStringLiteral("^[A-Za-z0-9_.:-]{1,128}$")).match(text).hasMatch();
+    return QRegularExpression(QStringLiteral("\\A[A-Za-z0-9_.:-]{1,128}\\z")).match(text).hasMatch();
 }
 bool validRobotText(const QString& text,bool allowEmpty) {
     const auto chars=text.toUcs4();

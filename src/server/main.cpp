@@ -115,6 +115,8 @@ int main(int argc, char** argv) {
     palletizing::RecipeCatalog recipeCatalog(authentication);
     palletizing::RecipeService recipeService(recipeCatalog);
     palletizing::TaskCatalog taskCatalog(authentication,config.robots);
+    const auto recovered=taskCatalog.recover(database);
+    if(!recovered.ok())return fail("TASK_RECOVERY_FAILURE",recovered.message,3);
     palletizing::TaskService taskService(taskCatalog,authentication);
     palletizing::ProtectedAlarmService alarmService(authentication);
     palletizing::HistoryCatalog historyCatalog(authentication);

@@ -1,0 +1,108 @@
+{
+  "stage": "S22 task commands and persistent result lookup",
+  "base_commit": "e6f3fa0f1a1ff39f5ab519d04f1d1cbe53483456",
+  "checked_utc": "2026-12-21T12:24:32.448195+00:00",
+  "wsl": {
+    "build": "passed",
+    "ctest_passed": 23,
+    "ctest_total": 23,
+    "ctest_elapsed_seconds": 58.92,
+    "command_rpc_assertions": 343,
+    "command_unit_slots_including_init_cleanup": 8,
+    "migration_unit_slots_including_init_cleanup": 10,
+    "project_source_compiler_warnings": 0
+  },
+  "windows": {
+    "build": "passed",
+    "ctest_passed": 23,
+    "ctest_total": 23,
+    "ctest_elapsed_seconds": 144.99,
+    "command_rpc_assertions": 343,
+    "command_unit_slots_including_init_cleanup": 8,
+    "migration_unit_slots_including_init_cleanup": 10,
+    "project_source_compiler_warnings": 0
+  },
+  "server_only": {
+    "platform": "WSL",
+    "clean_build": "passed",
+    "build_dir": "/home/zx/.cache/graduationProject/build-server-s22",
+    "build_client": false,
+    "build_testing": false,
+    "command_rpc_assertions": 343,
+    "links_widgets": false,
+    "links_charts": false,
+    "links_x_sdk": false
+  },
+  "schema": {
+    "server": 3,
+    "client": 1,
+    "frozen_001_002_modified": false,
+    "v2_run_segments_preserved": true,
+    "clock_migration_failure_rolled_back": true
+  },
+  "implemented_rpc_methods": 21,
+  "unimplemented_business_methods_after_auth": 9,
+  "formal_accounts_or_business_fixtures_created": false,
+  "rpc_mode_alarm_and_checkpoint_use_sql_fixtures": true,
+  "periodic_checkpoint_implemented": false,
+  "motion_or_production_implemented": false,
+  "tests": {
+    "sequential_command_replays": 100,
+    "concurrent_command_replays": 12,
+    "independent_client_start_race": true,
+    "force_killed_running_tasks_recovered_paused": 2,
+    "startup_recovery_atomic_rollback_unit_test": true,
+    "real_rpc_event_count": 17,
+    "real_rpc_segment_count": 5,
+    "real_rpc_production_count": 0,
+    "rpc_deadline_seconds_unchanged": 2
+  },
+  "fixes": [
+    {
+      "id": "BUG-008",
+      "issue": "Resource ID regex accepted trailing newline before dollar anchor",
+      "fixed": true,
+      "evidence": "wsl-id-regex-diagnostic.log",
+      "regression": "Robot configuration and command-result filter reject trailing newline; 128/129-byte bounds preserved"
+    },
+    {
+      "issue": "Forced-restart test reused a failed shared subchannel even after creating a new channel object",
+      "fixed_in_test_probe": true,
+      "evidence": [
+        "wsl-first-rpc-transport-failure.log",
+        "wsl-second-rpc-transport-failure.log",
+        "wsl-independent-channel-rpc.log"
+      ],
+      "change": "Independent subchannel pools and explicit channel recreation/connection; original 2-second RPC budget; product auto reconnect still pending"
+    },
+    {
+      "issue": "Linux protobuf int64_t and Qt qint64 caused std::max template deduction failure",
+      "fixed": true,
+      "evidence": "wsl-first-build-failure.log",
+      "change": "Explicit qint64 template argument; final WSL and native builds pass"
+    }
+  ],
+  "observations": [
+    {
+      "id": "OBS-001",
+      "fixed": false,
+      "root_cause_confirmed": false,
+      "note": "Earlier authentication deadline observation not reproduced by S22 full suites"
+    },
+    {
+      "id": "OBS-002",
+      "fixed": false,
+      "root_cause_confirmed": false,
+      "note": "Earlier Windows capabilities-process 5-second budget observation not reproduced by S22 full suite"
+    }
+  ],
+  "not_completed": [
+    "S23 deterministic motion simulator and S24 production/checkpoint persistence",
+    "live telemetry and stream consistency",
+    "alarm APIs/statistics/CSV",
+    "client business UI and automatic reconnect",
+    "TLS/cross-machine/clean Windows deployment",
+    "FT01-FT30 complete acceptance",
+    "8-hour performance"
+  ]
+}

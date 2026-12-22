@@ -1,0 +1,81 @@
+[0/1] Re-running CMake...
+-- Found OpenSSL: /home/zx/.local/share/graduationProject/sysroot/usr/lib/x86_64-linux-gnu/libcrypto.a (found version "3.0.13")  
+-- Found OpenSSL: /home/zx/.local/share/graduationProject/sysroot/usr/lib/x86_64-linux-gnu/libcrypto.a (found version "3.0.13") found components: Crypto 
+-- Configuring done (5.9s)
+-- Generating done (0.3s)
+-- Build files have been written to: /home/zx/.cache/graduationProject/build-wsl-debug
+[1/93] Automatic MOC for target palletizing_server_runtime
+[2/91] Automatic MOC for target palletizing_auth
+[3/89] Linking CXX executable bin/palletizing_client
+[4/89] Automatic MOC for target sqlite_probe
+[5/88] Automatic MOC for target chart_test
+[6/87] Automatic MOC for target domain_test
+[7/85] Automatic MOC for target migration_test
+[8/84] Automatic MOC for target migration_probe
+[9/83] Building CXX object src/protocol/CMakeFiles/palletizing_protocol_rules.dir/command_fingerprint.cpp.o
+[10/83] Linking CXX static library src/protocol/libpalletizing_protocol_rules.a
+[11/83] Automatic MOC for target protocol_test
+[12/81] Automatic MOC for target contract_probe
+[13/79] Automatic MOC for target palletizing_service
+[14/79] Automatic MOC for target server_runtime_test
+[15/78] Building CXX object src/server/CMakeFiles/palletizing_service.dir/palletizing_service_autogen/mocs_compilation.cpp.o
+[16/78] Building CXX object src/server/CMakeFiles/palletizing_service.dir/robot_catalog.cpp.o
+[17/78] Building CXX object src/server/CMakeFiles/palletizing_service.dir/robot_service.cpp.o
+[18/78] Building CXX object src/server/CMakeFiles/palletizing_service.dir/recipe_service.cpp.o
+[19/78] Building CXX object src/server/CMakeFiles/palletizing_service.dir/recipe_catalog.cpp.o
+[20/78] Building CXX object src/server/CMakeFiles/palletizing_service.dir/history_query.cpp.o
+[21/78] Building CXX object src/server/CMakeFiles/palletizing_service.dir/history_catalog.cpp.o
+[22/78] Building CXX object src/server/CMakeFiles/palletizing_service.dir/history_service.cpp.o
+[23/78] Building CXX object src/server/CMakeFiles/palletizing_service.dir/task_catalog.cpp.o
+[24/78] Automatic MOC for target auth_test
+[25/77] Automatic MOC for target auth_rpc_probe
+[26/76] Automatic MOC for target robot_rpc_probe
+[27/74] Automatic MOC for target recipe_rpc_probe
+[28/72] Automatic MOC for target history_rpc_probe
+[29/70] Automatic MOC for target task_rpc_probe
+[30/69] Linking CXX executable bin/sqlite_probe
+[31/69] Linking CXX executable bin/chart_test
+[32/69] Building CXX object src/server/CMakeFiles/palletizing_service.dir/task_service.cpp.o
+[33/69] Linking CXX static library src/server/libpalletizing_service.a
+[34/69] Automatic MOC for target palletizing_server
+[35/69] Building CXX object src/server/CMakeFiles/palletizing_server.dir/palletizing_server_autogen/mocs_compilation.cpp.o
+[36/69] Building CXX object tests/CMakeFiles/migration_test.dir/unit/migration_test.cpp.o
+[37/69] Linking CXX executable bin/migration_test
+[38/69] Linking CXX executable bin/migration_probe
+[39/69] Automatic MOC for target consistency_test
+[40/68] Building CXX object src/server/CMakeFiles/palletizing_server.dir/main.cpp.o
+[41/68] Linking CXX executable bin/palletizing_server
+[42/68] Linking CXX executable bin/server_runtime_test
+[43/68] Linking CXX executable bin/auth_test
+[44/68] Building CXX object tests/CMakeFiles/consistency_test.dir/unit/consistency_test.cpp.o
+[45/68] Linking CXX executable bin/auth_rpc_probe
+[46/68] Linking CXX executable bin/consistency_test
+[47/68] Automatic MOC for target robot_catalog_test
+[48/68] Building CXX object tests/CMakeFiles/robot_catalog_test.dir/robot_catalog_test_autogen/mocs_compilation.cpp.o
+[49/68] Automatic MOC for target recipe_catalog_test
+[50/68] Building CXX object tests/CMakeFiles/recipe_catalog_test.dir/recipe_catalog_test_autogen/mocs_compilation.cpp.o
+[51/68] Building CXX object tests/CMakeFiles/robot_catalog_test.dir/unit/robot_catalog_test.cpp.o
+[52/68] Building CXX object tests/CMakeFiles/recipe_catalog_test.dir/unit/recipe_catalog_test.cpp.o
+[53/68] Linking CXX executable bin/robot_catalog_test
+[54/68] Linking CXX executable bin/recipe_catalog_test
+[55/68] Automatic MOC for target history_catalog_test
+[56/68] Building CXX object tests/CMakeFiles/history_catalog_test.dir/history_catalog_test_autogen/mocs_compilation.cpp.o
+[57/68] Automatic MOC for target task_catalog_test
+[58/68] Building CXX object tests/CMakeFiles/task_catalog_test.dir/task_catalog_test_autogen/mocs_compilation.cpp.o
+[59/68] Building CXX object tests/CMakeFiles/history_catalog_test.dir/unit/history_catalog_test.cpp.o
+[60/68] Building CXX object tests/CMakeFiles/task_catalog_test.dir/unit/task_catalog_test.cpp.o
+[61/68] Linking CXX executable bin/history_catalog_test
+[62/68] Linking CXX executable bin/task_catalog_test
+[63/68] Automatic MOC for target task_command_test
+[64/68] Building CXX object tests/CMakeFiles/task_command_test.dir/task_command_test_autogen/mocs_compilation.cpp.o
+[65/68] Building CXX object tests/CMakeFiles/task_rpc_probe.dir/integration/task_rpc_probe.cpp.o
+[66/68] Linking CXX executable bin/task_rpc_probe
+[67/68] Building CXX object tests/CMakeFiles/task_command_test.dir/unit/task_command_test.cpp.o
+/mnt/c/Users/HC2026071403/Desktop/graduationProject/tests/unit/task_command_test.cpp: In member function ‘void TaskCommandTest::lifecycleClocksReplayAndCommitSnapshot()’:
+/mnt/c/Users/HC2026071403/Desktop/graduationProject/tests/unit/task_command_test.cpp:42:9: warning: this ‘for’ clause does not guard... [-Wmisleading-indentation]
+   42 |         for(int i=0;i<100;++i)QCOMPARE(f.tasks->execute(f.id,start).payload,first.payload);auto altered=start;altered.set_reason("different");QCOMPARE(f.tasks->execute(f.id,altered).code,Code::ALREADY_EXISTS);
+      |         ^~~
+/mnt/c/Users/HC2026071403/Desktop/graduationProject/tests/unit/task_command_test.cpp:42:92: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘for’
+   42 |         for(int i=0;i<100;++i)QCOMPARE(f.tasks->execute(f.id,start).payload,first.payload);auto altered=start;altered.set_reason("different");QCOMPARE(f.tasks->execute(f.id,altered).code,Code::ALREADY_EXISTS);
+      |                                                                                            ^~~~
+[68/68] Linking CXX executable bin/task_command_test

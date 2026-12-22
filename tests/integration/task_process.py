@@ -24,7 +24,7 @@ with tempfile.TemporaryDirectory(prefix='任务快照 task ') as directory:
         except BaseException:stop(process);raise
     server,ready=start();scenario=None
     try:
-        assert ready['schema_version']==2
+        assert ready['schema_version']==3
         scenario=subprocess.Popen([probe,ready['endpoint']],stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True,encoding='utf-8');scenario.stdin.write(json.dumps({'password':password,'user_password':user_password})+'\n');scenario.stdin.flush();output=queue.Queue()
         def collect():
             for line in scenario.stdout:output.put(line)
@@ -43,7 +43,7 @@ with tempfile.TemporaryDirectory(prefix='任务快照 task ') as directory:
         stop(server)
     with closing(sqlite3.connect(database)) as db:
         assert db.execute('PRAGMA integrity_check').fetchone()[0]=='ok' and not db.execute('PRAGMA foreign_key_check').fetchall()
-        assert db.execute('PRAGMA user_version').fetchone()[0]==2 and db.execute('SELECT count(*) FROM schema_migrations').fetchone()[0]==2
+        assert db.execute('PRAGMA user_version').fetchone()[0]==3 and db.execute('SELECT count(*) FROM schema_migrations').fetchone()[0]==3
         assert db.execute('SELECT checksum FROM schema_migrations WHERE version=1').fetchone()[0]==old_checksum
         assert db.execute("SELECT value FROM bootstrap_settings WHERE key='v1-marker'").fetchone()[0]=='preserved'
         assert db.execute('SELECT count(*) FROM tasks').fetchone()[0]==5 and db.execute('SELECT count(*) FROM task_pallets').fetchone()[0]==10
@@ -66,5 +66,5 @@ with tempfile.TemporaryDirectory(prefix='任务快照 task ') as directory:
                 raw=value if isinstance(value,bytes) else value.encode();assert password.encode() not in raw and user_password.encode() not in raw
     for path in root.glob('*.jsonl*'):
         raw=path.read_text(encoding='utf-8');assert password not in raw and user_password not in raw
-report.update({'checks_description':['v1 schema fixture upgraded by real server to v2; original checksum and marker preserved','five tasks created through real RPC only; ten pallet rows, five creation events, audit and SHA256 receipt checked independently','12 concurrent replays have one creation effect; illegal targets, archived recipe, source state, role and session rejection','task snapshot unchanged after recipe edit/archive and restart; new task uses selected version; bounded signed list with filters and revision invalidation','tasks remain QUEUED; no motion, production or task commands implemented'],'task_commands_implemented':False,'business_task_rows_from_sql_fixture':False,'schema_v1_fixture_used':True,'ready':ready})
+report.update({'checks_description':['v1 schema fixture upgraded by real server to v2; original checksum and marker preserved','five tasks created through real RPC only; ten pallet rows, five creation events, audit and SHA256 receipt checked independently','12 concurrent replays have one creation effect; illegal targets, archived recipe, source state, role and session rejection','task snapshot unchanged after recipe edit/archive and restart; new task uses selected version; bounded signed list with filters and revision invalidation','tasks remain QUEUED; no motion/production; this scenario does not exercise task commands'],'task_commands_exercised':False,'business_task_rows_from_sql_fixture':False,'schema_v1_fixture_used':True,'ready':ready})
 (evidence/'tasks.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8');print(json.dumps(report,ensure_ascii=False))

@@ -1,0 +1,18 @@
+[1/22] Automatic MOC for target command_rpc_probe
+[2/21] Automatic MOC for target palletizing_server_runtime
+[3/20] Building CXX object src/server/CMakeFiles/palletizing_server_runtime.dir/robot_configuration.cpp.o
+[4/20] Linking CXX static library src/server/libpalletizing_server_runtime.a
+[5/20] Linking CXX executable bin/palletizing_server
+[6/20] Linking CXX executable bin/auth_test
+[7/20] Linking CXX executable bin/recipe_catalog_test
+[8/20] Building CXX object tests/CMakeFiles/command_rpc_probe.dir/integration/command_rpc_probe.cpp.o
+[9/20] Linking CXX executable bin/history_catalog_test
+[10/20] Linking CXX executable bin/task_catalog_test
+[11/20] Linking CXX executable bin/command_rpc_probe
+[12/20] Automatic MOC for target robot_catalog_test
+[13/19] Automatic MOC for target task_command_test
+[14/18] Linking CXX executable bin/server_runtime_test
+[15/18] Building CXX object tests/CMakeFiles/robot_catalog_test.dir/unit/robot_catalog_test.cpp.o
+[16/18] Building CXX object tests/CMakeFiles/task_command_test.dir/unit/task_command_test.cpp.o
+[17/18] Linking CXX executable bin/robot_catalog_test
+[18/18] Linking CXX executable bin/task_command_test

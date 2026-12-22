@@ -1,0 +1,3 @@
+[1/4] Automatic MOC for target command_rpc_probe
+[2/3] Building CXX object tests/CMakeFiles/command_rpc_probe.dir/integration/command_rpc_probe.cpp.o
+[3/3] Linking CXX executable bin/command_rpc_probe

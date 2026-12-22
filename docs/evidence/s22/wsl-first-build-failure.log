@@ -1,0 +1,171 @@
+[0/1] Re-running CMake...
+-- Found OpenSSL: /home/zx/.local/share/graduationProject/sysroot/usr/lib/x86_64-linux-gnu/libcrypto.a (found version "3.0.13")  
+-- Found OpenSSL: /home/zx/.local/share/graduationProject/sysroot/usr/lib/x86_64-linux-gnu/libcrypto.a (found version "3.0.13") found components: Crypto 
+-- Configuring done (6.0s)
+-- Generating done (0.2s)
+-- Build files have been written to: /home/zx/.cache/graduationProject/build-wsl-debug
+[1/41] Automatic MOC for target auth_rpc_probe
+[2/40] Automatic MOC for target palletizing_common
+[3/39] Automatic MOC for target task_rpc_probe
+[4/38] Automatic RCC for ../../migrations/migrations.qrc
+[5/38] Building CXX object src/common/CMakeFiles/palletizing_common.dir/migrations.cpp.o
+[6/38] Building CXX object src/common/CMakeFiles/palletizing_common.dir/palletizing_common_autogen/M6ZXBVXEHM/qrc_migrations.cpp.o
+[7/38] Linking CXX static library src/common/libpalletizing_common.a
+[8/38] Automatic MOC for target palletizing_service
+[9/37] Building CXX object tests/CMakeFiles/auth_rpc_probe.dir/integration/auth_rpc_probe.cpp.o
+[10/37] Building CXX object src/server/CMakeFiles/palletizing_service.dir/robot_catalog.cpp.o
+[11/37] Building CXX object src/server/CMakeFiles/palletizing_service.dir/task_catalog.cpp.o
+FAILED: src/server/CMakeFiles/palletizing_service.dir/task_catalog.cpp.o 
+/usr/bin/c++ -DQT_CORE_LIB -DQT_SQL_LIB -I/home/zx/.cache/graduationProject/build-wsl-debug/src/server/palletizing_service_autogen/include -I/home/zx/.cache/graduationProject/build-wsl-debug/proto/generated -I/mnt/c/Users/HC2026071403/Desktop/graduationProject/src/domain/.. -I/mnt/c/Users/HC2026071403/Desktop/graduationProject/src/common/.. -isystem /home/zx/.local/share/graduationProject/sysroot/usr/include -isystem /usr/include/x86_64-linux-gnu/qt6/QtCore -isystem /usr/include/x86_64-linux-gnu/qt6 -isystem /usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt6/QtSql -g -std=c++17 -Wall -Wextra -Wpedantic -fPIC -MD -MT src/server/CMakeFiles/palletizing_service.dir/task_catalog.cpp.o -MF src/server/CMakeFiles/palletizing_service.dir/task_catalog.cpp.o.d -o src/server/CMakeFiles/palletizing_service.dir/task_catalog.cpp.o -c /mnt/c/Users/HC2026071403/Desktop/graduationProject/src/server/task_catalog.cpp
+/mnt/c/Users/HC2026071403/Desktop/graduationProject/src/server/task_catalog.cpp: In lambda function:
+/mnt/c/Users/HC2026071403/Desktop/graduationProject/src/server/task_catalog.cpp:160:93: error: no matching function for call to ‘max(qint64&, int64_t)’
+  160 |         const auto taskId=QString::fromStdString(before.task_id());qint64 timestamp=std::max(now,before.created_at_utc_ms());if(before.has_started_at_utc_ms())timestamp=std::max(timestamp,before.started_at_utc_ms());
+      |                                                                                     ~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /usr/include/c++/13/bits/specfun.h:43,
+                 from /usr/include/c++/13/cmath:3699,
+                 from /usr/include/x86_64-linux-gnu/qt6/QtCore/qnumeric.h:8,
+                 from /usr/include/x86_64-linux-gnu/qt6/QtCore/qglobal.h:1405,
+                 from /usr/include/x86_64-linux-gnu/qt6/QtCore/qatomic.h:5,
+                 from /usr/include/x86_64-linux-gnu/qt6/QtCore/qrefcount.h:7,
+                 from /usr/include/x86_64-linux-gnu/qt6/QtCore/qbytearray.h:8,
+                 from /usr/include/x86_64-linux-gnu/qt6/QtCore/QByteArray:1,
+                 from /mnt/c/Users/HC2026071403/Desktop/graduationProject/src/domain/../server/auth_crypto.h:2,
+                 from /mnt/c/Users/HC2026071403/Desktop/graduationProject/src/domain/../server/auth_manager.h:2,
+                 from /mnt/c/Users/HC2026071403/Desktop/graduationProject/src/domain/../server/task_catalog.h:2,
+                 from /mnt/c/Users/HC2026071403/Desktop/graduationProject/src/server/task_catalog.cpp:1:
+/usr/include/c++/13/bits/stl_algobase.h:257:5: note: candidate: ‘template<class _Tp> constexpr const _Tp& std::max(const _Tp&, const _Tp&)’
+  257 |     max(const _Tp& __a, const _Tp& __b)
+      |     ^~~
+/usr/include/c++/13/bits/stl_algobase.h:257:5: note:   template argument deduction/substitution failed:
+/mnt/c/Users/HC2026071403/Desktop/graduationProject/src/server/task_catalog.cpp:160:93: note:   deduced conflicting types for parameter ‘const _Tp’ (‘long long int’ and ‘int64_t’ {aka ‘long int’})
+  160 |         const auto taskId=QString::fromStdString(before.task_id());qint64 timestamp=std::max(now,before.created_at_utc_ms());if(before.has_started_at_utc_ms())timestamp=std::max(timestamp,before.started_at_utc_ms());
+      |                                                                                     ~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/include/c++/13/bits/stl_algobase.h:303:5: note: candidate: ‘template<class _Tp, class _Compare> constexpr const _Tp& std::max(const _Tp&, const _Tp&, _Compare)’
+  303 |     max(const _Tp& __a, const _Tp& __b, _Compare __comp)
+      |     ^~~
+/usr/include/c++/13/bits/stl_algobase.h:303:5: note:   template argument deduction/substitution failed:
+/mnt/c/Users/HC2026071403/Desktop/graduationProject/src/server/task_catalog.cpp:160:93: note:   deduced conflicting types for parameter ‘const _Tp’ (‘long long int’ and ‘int64_t’ {aka ‘long int’})
+  160 |         const auto taskId=QString::fromStdString(before.task_id());qint64 timestamp=std::max(now,before.created_at_utc_ms());if(before.has_started_at_utc_ms())timestamp=std::max(timestamp,before.started_at_utc_ms());
+      |                                                                                     ~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /usr/include/c++/13/algorithm:61,
+                 from /usr/include/x86_64-linux-gnu/qt6/QtCore/qcontainertools_impl.h:20,
+                 from /usr/include/x86_64-linux-gnu/qt6/QtCore/qarraydataops.h:9,
+                 from /usr/include/x86_64-linux-gnu/qt6/QtCore/qarraydatapointer.h:7,
+                 from /usr/include/x86_64-linux-gnu/qt6/QtCore/qbytearray.h:11:
+/usr/include/c++/13/bits/stl_algo.h:5795:5: note: candidate: ‘template<class _Tp> constexpr _Tp std::max(initializer_list<_Tp>)’
+ 5795 |     max(initializer_list<_Tp> __l)
+      |     ^~~
+/usr/include/c++/13/bits/stl_algo.h:5795:5: note:   template argument deduction/substitution failed:
+/mnt/c/Users/HC2026071403/Desktop/graduationProject/src/server/task_catalog.cpp:160:93: note:   mismatched types ‘std::initializer_list<_Tp>’ and ‘long long int’
+  160 |         const auto taskId=QString::fromStdString(before.task_id());qint64 timestamp=std::max(now,before.created_at_utc_ms());if(before.has_started_at_utc_ms())timestamp=std::max(timestamp,before.started_at_utc_ms());
+      |                                                                                     ~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/include/c++/13/bits/stl_algo.h:5805:5: note: candidate: ‘template<class _Tp, class _Compare> constexpr _Tp std::max(initializer_list<_Tp>, _Compare)’
+ 5805 |     max(initializer_list<_Tp> __l, _Compare __comp)
+      |     ^~~
+/usr/include/c++/13/bits/stl_algo.h:5805:5: note:   template argument deduction/substitution failed:
+/mnt/c/Users/HC2026071403/Desktop/graduationProject/src/server/task_catalog.cpp:160:93: note:   mismatched types ‘std::initializer_list<_Tp>’ and ‘long long int’
+  160 |         const auto taskId=QString::fromStdString(before.task_id());qint64 timestamp=std::max(now,before.created_at_utc_ms());if(before.has_started_at_utc_ms())timestamp=std::max(timestamp,before.started_at_utc_ms());
+      |                                                                                     ~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/mnt/c/Users/HC2026071403/Desktop/graduationProject/src/server/task_catalog.cpp:160:178: error: no matching function for call to ‘max(qint64&, int64_t)’
+  160 |         const auto taskId=QString::fromStdString(before.task_id());qint64 timestamp=std::max(now,before.created_at_utc_ms());if(before.has_started_at_utc_ms())timestamp=std::max(timestamp,before.started_at_utc_ms());
+      |                                                                                                                                                                          ~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/include/c++/13/bits/stl_algobase.h:257:5: note: candidate: ‘template<class _Tp> constexpr const _Tp& std::max(const _Tp&, const _Tp&)’
+  257 |     max(const _Tp& __a, const _Tp& __b)
+      |     ^~~
+/usr/include/c++/13/bits/stl_algobase.h:257:5: note:   template argument deduction/substitution failed:
+/mnt/c/Users/HC2026071403/Desktop/graduationProject/src/server/task_catalog.cpp:160:178: note:   deduced conflicting types for parameter ‘const _Tp’ (‘long long int’ and ‘int64_t’ {aka ‘long int’})
+  160 |         const auto taskId=QString::fromStdString(before.task_id());qint64 timestamp=std::max(now,before.created_at_utc_ms());if(before.has_started_at_utc_ms())timestamp=std::max(timestamp,before.started_at_utc_ms());
+      |                                                                                                                                                                          ~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/include/c++/13/bits/stl_algobase.h:303:5: note: candidate: ‘template<class _Tp, class _Compare> constexpr const _Tp& std::max(const _Tp&, const _Tp&, _Compare)’
+  303 |     max(const _Tp& __a, const _Tp& __b, _Compare __comp)
+      |     ^~~
+/usr/include/c++/13/bits/stl_algobase.h:303:5: note:   template argument deduction/substitution failed:
+/mnt/c/Users/HC2026071403/Desktop/graduationProject/src/server/task_catalog.cpp:160:178: note:   deduced conflicting types for parameter ‘const _Tp’ (‘long long int’ and ‘int64_t’ {aka ‘long int’})
+  160 |         const auto taskId=QString::fromStdString(before.task_id());qint64 timestamp=std::max(now,before.created_at_utc_ms());if(before.has_started_at_utc_ms())timestamp=std::max(timestamp,before.started_at_utc_ms());
+      |                                                                                                                                                                          ~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/include/c++/13/bits/stl_algo.h:5795:5: note: candidate: ‘template<class _Tp> constexpr _Tp std::max(initializer_list<_Tp>)’
+ 5795 |     max(initializer_list<_Tp> __l)
+      |     ^~~
+/usr/include/c++/13/bits/stl_algo.h:5795:5: note:   template argument deduction/substitution failed:
+/mnt/c/Users/HC2026071403/Desktop/graduationProject/src/server/task_catalog.cpp:160:178: note:   mismatched types ‘std::initializer_list<_Tp>’ and ‘long long int’
+  160 |         const auto taskId=QString::fromStdString(before.task_id());qint64 timestamp=std::max(now,before.created_at_utc_ms());if(before.has_started_at_utc_ms())timestamp=std::max(timestamp,before.started_at_utc_ms());
+      |                                                                                                                                                                          ~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/include/c++/13/bits/stl_algo.h:5805:5: note: candidate: ‘template<class _Tp, class _Compare> constexpr _Tp std::max(initializer_list<_Tp>, _Compare)’
+ 5805 |     max(initializer_list<_Tp> __l, _Compare __comp)
+      |     ^~~
+/usr/include/c++/13/bits/stl_algo.h:5805:5: note:   template argument deduction/substitution failed:
+/mnt/c/Users/HC2026071403/Desktop/graduationProject/src/server/task_catalog.cpp:160:178: note:   mismatched types ‘std::initializer_list<_Tp>’ and ‘long long int’
+  160 |         const auto taskId=QString::fromStdString(before.task_id());qint64 timestamp=std::max(now,before.created_at_utc_ms());if(before.has_started_at_utc_ms())timestamp=std::max(timestamp,before.started_at_utc_ms());
+      |                                                                                                                                                                          ~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/mnt/c/Users/HC2026071403/Desktop/graduationProject/src/server/task_catalog.cpp: In lambda function:
+/mnt/c/Users/HC2026071403/Desktop/graduationProject/src/server/task_catalog.cpp:207:112: error: no matching function for call to ‘max(const qint64&, int64_t)’
+  207 |                 const auto after=storedTask(db,id.toStdString(),now);event(db,after,"RESTART_RECOVERY",std::max(now,before.created_at_utc_ms()));
+      |                                                                                                        ~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/include/c++/13/bits/stl_algobase.h:257:5: note: candidate: ‘template<class _Tp> constexpr const _Tp& std::max(const _Tp&, const _Tp&)’
+  257 |     max(const _Tp& __a, const _Tp& __b)
+      |     ^~~
+/usr/include/c++/13/bits/stl_algobase.h:257:5: note:   template argument deduction/substitution failed:
+/mnt/c/Users/HC2026071403/Desktop/graduationProject/src/server/task_catalog.cpp:207:112: note:   deduced conflicting types for parameter ‘const _Tp’ (‘long long int’ and ‘int64_t’ {aka ‘long int’})
+  207 |                 const auto after=storedTask(db,id.toStdString(),now);event(db,after,"RESTART_RECOVERY",std::max(now,before.created_at_utc_ms()));
+      |                                                                                                        ~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/include/c++/13/bits/stl_algobase.h:303:5: note: candidate: ‘template<class _Tp, class _Compare> constexpr const _Tp& std::max(const _Tp&, const _Tp&, _Compare)’
+  303 |     max(const _Tp& __a, const _Tp& __b, _Compare __comp)
+      |     ^~~
+/usr/include/c++/13/bits/stl_algobase.h:303:5: note:   template argument deduction/substitution failed:
+/mnt/c/Users/HC2026071403/Desktop/graduationProject/src/server/task_catalog.cpp:207:112: note:   deduced conflicting types for parameter ‘const _Tp’ (‘long long int’ and ‘int64_t’ {aka ‘long int’})
+  207 |                 const auto after=storedTask(db,id.toStdString(),now);event(db,after,"RESTART_RECOVERY",std::max(now,before.created_at_utc_ms()));
+      |                                                                                                        ~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/include/c++/13/bits/stl_algo.h:5795:5: note: candidate: ‘template<class _Tp> constexpr _Tp std::max(initializer_list<_Tp>)’
+ 5795 |     max(initializer_list<_Tp> __l)
+      |     ^~~
+/usr/include/c++/13/bits/stl_algo.h:5795:5: note:   template argument deduction/substitution failed:
+/mnt/c/Users/HC2026071403/Desktop/graduationProject/src/server/task_catalog.cpp:207:112: note:   mismatched types ‘std::initializer_list<_Tp>’ and ‘long long int’
+  207 |                 const auto after=storedTask(db,id.toStdString(),now);event(db,after,"RESTART_RECOVERY",std::max(now,before.created_at_utc_ms()));
+      |                                                                                                        ~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/include/c++/13/bits/stl_algo.h:5805:5: note: candidate: ‘template<class _Tp, class _Compare> constexpr _Tp std::max(initializer_list<_Tp>, _Compare)’
+ 5805 |     max(initializer_list<_Tp> __l, _Compare __comp)
+      |     ^~~
+/usr/include/c++/13/bits/stl_algo.h:5805:5: note:   template argument deduction/substitution failed:
+/mnt/c/Users/HC2026071403/Desktop/graduationProject/src/server/task_catalog.cpp:207:112: note:   mismatched types ‘std::initializer_list<_Tp>’ and ‘long long int’
+  207 |                 const auto after=storedTask(db,id.toStdString(),now);event(db,after,"RESTART_RECOVERY",std::max(now,before.created_at_utc_ms()));
+      |                                                                                                        ~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/mnt/c/Users/HC2026071403/Desktop/graduationProject/src/server/task_catalog.cpp:208:428: error: no matching function for call to ‘max(const qint64&, int64_t)’
+  208 |                 checkedQuery(db,"INSERT INTO operation_logs(actor_id,request_id,robot_id,task_id,action,before_after_json,result_code,occurred_at_ms) VALUES(NULL,NULL,?,?,'RESTART_RECOVERY',?,?,?)",{QString::fromStdString(before.robot_id()),id,QString::fromUtf8(QJsonDocument(QJsonObject{{"before",taskJson(before)},{"after",taskJson(after)}}).toJson(QJsonDocument::Compact)),QString::number(int(v1::BUSINESS_CODE_OK)),std::max(now,before.created_at_utc_ms())});
+      |                                                                                                                                                                                                                                                                                                                                                                                                                                    ~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/include/c++/13/bits/stl_algobase.h:257:5: note: candidate: ‘template<class _Tp> constexpr const _Tp& std::max(const _Tp&, const _Tp&)’
+  257 |     max(const _Tp& __a, const _Tp& __b)
+      |     ^~~
+/usr/include/c++/13/bits/stl_algobase.h:257:5: note:   template argument deduction/substitution failed:
+/mnt/c/Users/HC2026071403/Desktop/graduationProject/src/server/task_catalog.cpp:208:428: note:   deduced conflicting types for parameter ‘const _Tp’ (‘long long int’ and ‘int64_t’ {aka ‘long int’})
+  208 |                 checkedQuery(db,"INSERT INTO operation_logs(actor_id,request_id,robot_id,task_id,action,before_after_json,result_code,occurred_at_ms) VALUES(NULL,NULL,?,?,'RESTART_RECOVERY',?,?,?)",{QString::fromStdString(before.robot_id()),id,QString::fromUtf8(QJsonDocument(QJsonObject{{"before",taskJson(before)},{"after",taskJson(after)}}).toJson(QJsonDocument::Compact)),QString::number(int(v1::BUSINESS_CODE_OK)),std::max(now,before.created_at_utc_ms())});
+      |                                                                                                                                                                                                                                                                                                                                                                                                                                    ~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/include/c++/13/bits/stl_algobase.h:303:5: note: candidate: ‘template<class _Tp, class _Compare> constexpr const _Tp& std::max(const _Tp&, const _Tp&, _Compare)’
+  303 |     max(const _Tp& __a, const _Tp& __b, _Compare __comp)
+      |     ^~~
+/usr/include/c++/13/bits/stl_algobase.h:303:5: note:   template argument deduction/substitution failed:
+/mnt/c/Users/HC2026071403/Desktop/graduationProject/src/server/task_catalog.cpp:208:428: note:   deduced conflicting types for parameter ‘const _Tp’ (‘long long int’ and ‘int64_t’ {aka ‘long int’})
+  208 |                 checkedQuery(db,"INSERT INTO operation_logs(actor_id,request_id,robot_id,task_id,action,before_after_json,result_code,occurred_at_ms) VALUES(NULL,NULL,?,?,'RESTART_RECOVERY',?,?,?)",{QString::fromStdString(before.robot_id()),id,QString::fromUtf8(QJsonDocument(QJsonObject{{"before",taskJson(before)},{"after",taskJson(after)}}).toJson(QJsonDocument::Compact)),QString::number(int(v1::BUSINESS_CODE_OK)),std::max(now,before.created_at_utc_ms())});
+      |                                                                                                                                                                                                                                                                                                                                                                                                                                    ~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/include/c++/13/bits/stl_algo.h:5795:5: note: candidate: ‘template<class _Tp> constexpr _Tp std::max(initializer_list<_Tp>)’
+ 5795 |     max(initializer_list<_Tp> __l)
+      |     ^~~
+/usr/include/c++/13/bits/stl_algo.h:5795:5: note:   template argument deduction/substitution failed:
+/mnt/c/Users/HC2026071403/Desktop/graduationProject/src/server/task_catalog.cpp:208:428: note:   mismatched types ‘std::initializer_list<_Tp>’ and ‘long long int’
+  208 |                 checkedQuery(db,"INSERT INTO operation_logs(actor_id,request_id,robot_id,task_id,action,before_after_json,result_code,occurred_at_ms) VALUES(NULL,NULL,?,?,'RESTART_RECOVERY',?,?,?)",{QString::fromStdString(before.robot_id()),id,QString::fromUtf8(QJsonDocument(QJsonObject{{"before",taskJson(before)},{"after",taskJson(after)}}).toJson(QJsonDocument::Compact)),QString::number(int(v1::BUSINESS_CODE_OK)),std::max(now,before.created_at_utc_ms())});
+      |                                                                                                                                                                                                                                                                                                                                                                                                                                    ~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/include/c++/13/bits/stl_algo.h:5805:5: note: candidate: ‘template<class _Tp, class _Compare> constexpr _Tp std::max(initializer_list<_Tp>, _Compare)’
+ 5805 |     max(initializer_list<_Tp> __l, _Compare __comp)
+      |     ^~~
+/usr/include/c++/13/bits/stl_algo.h:5805:5: note:   template argument deduction/substitution failed:
+/mnt/c/Users/HC2026071403/Desktop/graduationProject/src/server/task_catalog.cpp:208:428: note:   mismatched types ‘std::initializer_list<_Tp>’ and ‘long long int’
+  208 |                 checkedQuery(db,"INSERT INTO operation_logs(actor_id,request_id,robot_id,task_id,action,before_after_json,result_code,occurred_at_ms) VALUES(NULL,NULL,?,?,'RESTART_RECOVERY',?,?,?)",{QString::fromStdString(before.robot_id()),id,QString::fromUtf8(QJsonDocument(QJsonObject{{"before",taskJson(before)},{"after",taskJson(after)}}).toJson(QJsonDocument::Compact)),QString::number(int(v1::BUSINESS_CODE_OK)),std::max(now,before.created_at_utc_ms())});
+      |                                                                                                                                                                                                                                                                                                                                                                                                                                    ~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/mnt/c/Users/HC2026071403/Desktop/graduationProject/src/server/task_catalog.cpp:208:29: error: invalid initialization of reference of type ‘const QVariantList&’ {aka ‘const QList<QVariant>&’} from expression of type ‘<brace-enclosed initializer list>’
+  208 |                 checkedQuery(db,"INSERT INTO operation_logs(actor_id,request_id,robot_id,task_id,action,before_after_json,result_code,occurred_at_ms) VALUES(NULL,NULL,?,?,'RESTART_RECOVERY',?,?,?)",{QString::fromStdString(before.robot_id()),id,QString::fromUtf8(QJsonDocument(QJsonObject{{"before",taskJson(before)},{"after",taskJson(after)}}).toJson(QJsonDocument::Compact)),QString::number(int(v1::BUSINESS_CODE_OK)),std::max(now,before.created_at_utc_ms())});
+      |                 ~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /mnt/c/Users/HC2026071403/Desktop/graduationProject/src/server/task_catalog.cpp:4:
+/mnt/c/Users/HC2026071403/Desktop/graduationProject/src/domain/../server/sql_helpers.h:7:93: note: in passing argument 3 of ‘QSqlQuery palletizing::checkedQuery(QSqlDatabase&, const QString&, const QVariantList&)’
+    7 | inline QSqlQuery checkedQuery(QSqlDatabase& db,const QString& statement,const QVariantList& values={}) {
+      |                                                                         ~~~~~~~~~~~~~~~~~~~~^~~~~~~~~
+[12/37] Building CXX object src/server/CMakeFiles/palletizing_service.dir/task_service.cpp.o
+ninja: build stopped: subcommand failed.

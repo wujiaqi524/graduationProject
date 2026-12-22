@@ -1,0 +1,21 @@
+Internal ctest changing into directory: /home/zx/.cache/graduationProject/build-wsl-debug
+Test project /home/zx/.cache/graduationProject/build-wsl-debug
+    Start 23: task_command_rpc_process
+1/1 Test #23: task_command_rpc_process .........***Failed    2.84 sec
+Traceback (most recent call last):
+  File "/mnt/c/Users/HC2026071403/Desktop/graduationProject/tests/integration/command_process.py", line 43, in <module>
+    server.kill();server.wait(timeout=8);server,ready=start(ready['endpoint']);resume();scenario.stdin.close();report=phase();assert report['phase']=='complete' and report['checks']>=250;assert scenario.wait(timeout=5)==0,scenario.stderr.read()
+                                                                                                                      ^^^^^^^
+  File "/mnt/c/Users/HC2026071403/Desktop/graduationProject/tests/integration/command_process.py", line 27, in phase
+    scenario.wait(timeout=5);raise AssertionError((scenario.returncode,scenario.stderr.read()))
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: (1, 'GetTask expected=0 actual=14 Socket closed\n')
+
+
+0% tests passed, 1 tests failed out of 1
+
+Total Test time (real) =   2.84 sec
+
+The following tests FAILED:
+	 23 - task_command_rpc_process (Failed)
+Errors while running CTest

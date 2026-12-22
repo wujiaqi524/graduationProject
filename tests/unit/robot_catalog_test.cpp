@@ -51,6 +51,7 @@ class RobotCatalogTest:public QObject {
     Q_OBJECT
 private slots:
     void configurationValidation() {
+        QVERIFY(!validRobotId("robot-001\n"));QVERIFY(validRobotId(QString(128,'x')));QVERIFY(!validRobotId(QString(129,'x')));
         QJsonArray robots;
         for(int i=1;i<=2;++i)robots.append(QJsonObject{{"robot_id",QString("line-%1").arg(i)},{"name","中文设备"},{"group",""},{"mode",i==1?"AUTO":"MAINTENANCE"},
             {"axes",QJsonArray{QJsonObject{{"axis_id","slide"},{"kind","LINEAR_MM"}}}}});

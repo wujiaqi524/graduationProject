@@ -37,7 +37,7 @@ private slots:
         QVERIFY2(initializeDatabase(path,DatabaseKind::Server,&error),qPrintable(error));
         QString value; QVERIFY(readSetting(path,"last_endpoint",&value,&error)); QCOMPARE(value,QString("127.0.0.1:50051"));
         QVERIFY(withSqliteDatabase(path,&error,[&](QSqlDatabase& db,QString*) {
-            return scalar(db,"PRAGMA user_version").toInt()==2 && scalar(db,"SELECT count(*) FROM schema_migrations").toInt()==2
+            return scalar(db,"PRAGMA user_version").toInt()==3 && scalar(db,"SELECT count(*) FROM schema_migrations").toInt()==3
                 && scalar(db,"PRAGMA integrity_check").toString()=="ok" && scalar(db,"PRAGMA foreign_keys").toInt()==1;
         }));
         QVERIFY(!initializeDatabase(path,DatabaseKind::Client,&error)); QVERIFY(error.contains("mismatch"));
@@ -53,13 +53,13 @@ private slots:
         QVERIFY(initializeDatabase(path,DatabaseKind::Server,&error));
         QVERIFY(withSqliteDatabase(path,&error,[&](QSqlDatabase& db,QString* e) {
             auto migrations=bundledMigrations(DatabaseKind::Server);
-            migrations.append({3,"deliberate_failure",{"CREATE TABLE temporary_upgrade (id INTEGER)","INSERT INTO no_such_table VALUES(1)"}});
+            migrations.append({4,"deliberate_failure",{"CREATE TABLE temporary_upgrade (id INTEGER)","INSERT INTO no_such_table VALUES(1)"}});
             const bool rejected=!migrateDatabase(db,DatabaseKind::Server,migrations,e);
-            return rejected && scalar(db,"PRAGMA user_version").toInt()==2
+            return rejected && scalar(db,"PRAGMA user_version").toInt()==3
                 && scalar(db,"SELECT count(*) FROM sqlite_master WHERE name='temporary_upgrade'").toInt()==0
-                && scalar(db,"SELECT count(*) FROM schema_migrations").toInt()==2;
+                && scalar(db,"SELECT count(*) FROM schema_migrations").toInt()==3;
         }));
-        QVERIFY(error.contains("Migration 3"));
+        QVERIFY(error.contains("Migration 4"));
         QVERIFY(initializeDatabase(path,DatabaseKind::Server,&error));
     }
     void v1UpgradePreservesRowsAndRepairsTriggerAtomically(){
@@ -82,7 +82,25 @@ private slots:
             if(!exec(db,"BEGIN")||!exec(db,"UPDATE bootstrap_settings SET value='9223372036854775807' WHERE key='tasks_revision'"))return false;
             if(exec(db,"UPDATE task_pallets SET completed_boxes=2 WHERE task_id='t1' AND side='LEFT'")||!exec(db,"ROLLBACK"))return false;
             return scalar(db,"SELECT completed_boxes FROM task_pallets WHERE task_id='t1' AND side='LEFT'").toInt()==1
-                &&scalar(db,"PRAGMA user_version").toInt()==2&&scalar(db,"PRAGMA integrity_check").toString()=="ok";
+                &&scalar(db,"PRAGMA user_version").toInt()==3&&scalar(db,"PRAGMA integrity_check").toString()=="ok";
+        }),qPrintable(error));
+    }
+    void v2RunSegmentsSurviveClockMigration(){
+        QTemporaryDir temp;QString error;
+        QVERIFY2(withSqliteDatabase(temp.filePath("v2.db"),&error,[&](QSqlDatabase& db,QString* e){
+            const auto all=bundledMigrations(DatabaseKind::Server);const QList<Migration> old{all[0],all[1]};
+            if(!migrateDatabase(db,DatabaseKind::Server,old,e)||!seed(db))return false;
+            if(!exec(db,"INSERT INTO task_run_segments(segment_id,task_id,started_at_ms,ended_at_ms,checkpoint_at_ms,duration_ms) VALUES('old','t1',0,10,10,5)"))return false;
+            auto broken=all;broken[2].statements.append("INSERT INTO no_such_table VALUES(1)");
+            if(migrateDatabase(db,DatabaseKind::Server,broken,e)||scalar(db,"PRAGMA user_version").toInt()!=2)return false;
+            if(scalar(db,"SELECT count(*) FROM pragma_table_info('task_run_segments') WHERE name='boot_id'").toInt()!=0)return false;
+            if(!migrateDatabase(db,DatabaseKind::Server,all,e))return false;
+            if(scalar(db,"SELECT duration_ms FROM task_run_segments WHERE segment_id='old'").toInt()!=5)return false;
+            if(!scalar(db,"SELECT boot_id='' AND started_steady_ms IS NULL FROM task_run_segments WHERE segment_id='old'").toBool())return false;
+            if(exec(db,"INSERT INTO task_run_segments(segment_id,task_id,started_at_ms,checkpoint_at_ms,duration_ms) VALUES('bad','t1',20,20,0)"))return false;
+            if(!exec(db,"INSERT INTO task_run_segments(segment_id,task_id,started_at_ms,checkpoint_at_ms,duration_ms,boot_id,started_steady_ms) VALUES('new','t1',20,20,0,'boot',5)"))return false;
+            if(exec(db,"UPDATE task_run_segments SET started_steady_ms=6 WHERE segment_id='new'"))return false;
+            return scalar(db,"PRAGMA user_version").toInt()==3&&scalar(db,"PRAGMA integrity_check").toString()=="ok";
         }),qPrintable(error));
     }
     void failedFirstInstallIsEmptyAndRecoverable() {
