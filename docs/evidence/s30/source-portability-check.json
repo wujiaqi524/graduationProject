@@ -1,0 +1,7 @@
+{
+  "status": "passed",
+  "files_scanned": 63,
+  "violations": 0,
+  "checks": ["bare long", "pointer-to-integer casts"],
+  "allowlisted_platform_branches": ["Q_OS_WIN in auth_crypto.cpp and runtime_config.cpp"]
+}
