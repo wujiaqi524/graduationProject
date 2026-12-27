@@ -43,6 +43,7 @@ private:
     QLabel* version_;
     QTableWidget* robots_;
     QTableWidget* alarmsTable_;
+    QTableWidget* telemetryTable_;
     QListWidget* features_;
     QPushButton* connect_;
     QPushButton* login_;
