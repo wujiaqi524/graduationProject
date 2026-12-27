@@ -7,6 +7,7 @@ class QLineEdit;
 class QLabel;
 class QTableWidget;
 class QListWidget;
+class QTimer;
 class QPushButton;
 namespace palletizing {
 struct CapabilityResult {
@@ -51,5 +52,6 @@ private:
     QFutureWatcher<AlarmResult> alarmWatcher_;
     QFutureWatcher<TelemetryResult> telemetryWatcher_;
     QFutureWatcher<SubscriptionResult> subscriptionWatcher_;
+    QTimer* subscriptionTimer_;
 };
 }

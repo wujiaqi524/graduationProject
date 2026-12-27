@@ -12,6 +12,7 @@
 #include <QPainter>
 #include <QPushButton>
 #include <QTableWidget>
+#include <QTimer>
 #include <QVBoxLayout>
 #include <QtConcurrent/QtConcurrentRun>
 #include <chrono>
@@ -38,6 +39,8 @@ MonitorWindow::MonitorWindow(QString endpoint, QString database, QWidget* parent
     telemetry_ = new QPushButton(QStringLiteral("刷新遥测统计")); telemetry_->setObjectName("telemetry"); telemetry_->setEnabled(false);
     subscribe_ = new QPushButton(QStringLiteral("订阅首帧")); subscribe_->setObjectName("subscribe"); subscribe_->setEnabled(false);
     authRow->addWidget(new QLabel(QStringLiteral("账号"))); authRow->addWidget(username_); authRow->addWidget(password_); authRow->addWidget(login_); authRow->addWidget(alarms_); authRow->addWidget(telemetry_); authRow->addWidget(subscribe_); layout->addLayout(authRow);
+    subscriptionTimer_ = new QTimer(this); subscriptionTimer_->setInterval(5000);
+    connect(subscriptionTimer_, &QTimer::timeout, this, &MonitorWindow::subscribeSnapshot);
     status_ = new QLabel(QStringLiteral("未连接")); status_->setObjectName("connectionStatus");
     version_ = new QLabel(QStringLiteral("服务端版本：—")); version_->setObjectName("serverVersion");
     layout->addWidget(status_); layout->addWidget(version_);
@@ -92,7 +95,7 @@ MonitorWindow::MonitorWindow(QString endpoint, QString database, QWidget* parent
     connect(&loginWatcher_, &QFutureWatcher<LoginResult>::finished, this, [this] {
         login_->setEnabled(true); const auto result=loginWatcher_.result();
         if(!result.ok){status_->setText(QStringLiteral("登录失败：")+result.error);return;}
-        sessionToken_=QString::fromStdString(result.response.session_token());alarms_->setEnabled(true);telemetry_->setEnabled(true);subscribe_->setEnabled(true);
+        sessionToken_=QString::fromStdString(result.response.session_token());alarms_->setEnabled(true);telemetry_->setEnabled(true);subscribe_->setEnabled(true);subscriptionTimer_->start();
         const auto& s=result.snapshot;status_->setText(QStringLiteral("已登录 %1 · %2 · 状态 %3 · 速度 %4 mm/s · 采样 %5")
             .arg(username_->text()).arg(QString::fromStdString(s.robot().robot_id())).arg(int(s.state())).arg(s.speed_mm_per_s(),0,'f',1).arg(s.sample_seq()));
     });
