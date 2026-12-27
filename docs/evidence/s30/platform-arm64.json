@@ -1,0 +1,23 @@
+{
+  "platform": "Linux ARM64",
+  "uname_m": "aarch64",
+  "cmake_target": "Linux/Unix ARM64",
+  "pointer_bits": 64,
+  "tests": 31,
+  "passed": 31,
+  "failed": 0,
+  "total_time_seconds": 75.98,
+  "checks": [
+    "platform_info fixed-width integer and target metadata",
+    "client and server build",
+    "authentication, robot, recipe, history and task RPC processes",
+    "task command concurrency and idempotency",
+    "deterministic simulation and restart recovery",
+    "atomic production commit and rollback",
+    "SQLite integrity and foreign-key checks"
+  ],
+  "limitations": [
+    "Windows x86_64 native final regression not run in this environment",
+    "ARM64 TLS and LAN deployment not run"
+  ]
+}

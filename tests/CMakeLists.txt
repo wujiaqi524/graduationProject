@@ -1,4 +1,7 @@
 find_package(Qt6 6.4 REQUIRED COMPONENTS Test)
+add_executable(platform_info_test unit/platform_info_test.cpp)
+target_link_libraries(platform_info_test PRIVATE Qt6::Test)
+add_test(NAME platform_info COMMAND platform_info_test)
 add_executable(sqlite_probe unit/sqlite_probe.cpp)
 target_link_libraries(sqlite_probe PRIVATE palletizing_common)
 find_package(Python3 REQUIRED COMPONENTS Interpreter)
