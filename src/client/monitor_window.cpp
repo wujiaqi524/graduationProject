@@ -160,7 +160,22 @@ void MonitorWindow::exportProduction() {
     const auto path=QFileDialog::getSaveFileName(this,QStringLiteral("导出生产记录"),QStringLiteral("production.csv"),QStringLiteral("CSV 文件 (*.csv)"));
     if(path.isEmpty()) return;
     const auto endpoint=endpoint_->text().trimmed().toStdString(),token=sessionToken_.toStdString();export_->setEnabled(false);
-    exportWatcher_.setFuture(QtConcurrent::run([endpoint,token,path]{ExportResult result;auto stub=v1::HistoryService::NewStub(grpc::CreateChannel(endpoint,grpc::InsecureChannelCredentials()));grpc::ClientContext context;context.set_deadline(std::chrono::system_clock::now()+std::chrono::seconds(5));context.AddMetadata("authorization","Bearer "+token);v1::QueryProductionRequest request;request.mutable_filter()->mutable_page()->set_page_size(200);v1::QueryProductionResponse response;const auto status=stub->QueryProduction(&context,request,&response);if(!status.ok()){result.error=QString::fromStdString(status.error_message());return result;}QFile file(path);if(!file.open(QIODevice::WriteOnly|QIODevice::Truncate)){result.error=file.errorString();return result;}file.write("\xEF\xBB\xBFrecord_id,task_id,robot_id,side,placement_seq,box_delta,pallet_delta,completed_at_utc_ms,event_id\r\n");for(const auto& row:response.records()){const auto csv=[](const std::string& value){QString text=QString::fromStdString(value);text.replace('"',"\"\"");return QStringLiteral("\"")+text+QStringLiteral("\"");};const QString line=csv(row.record_id())+','+csv(row.task_id())+','+csv(row.robot_id())+','+QString::number(int(row.side()))+','+QString::number(row.placement_seq())+','+QString::number(row.box_delta())+','+QString::number(row.pallet_delta())+','+QString::number(row.completed_at_utc_ms())+','+csv(row.event_id())+"\r\n";file.write(line.toUtf8());}file.close();result.ok=true;result.rows=response.records_size();result.path=path;return result;}));
+    exportWatcher_.setFuture(QtConcurrent::run([endpoint,token,path]{
+        ExportResult result; auto stub=v1::HistoryService::NewStub(grpc::CreateChannel(endpoint,grpc::InsecureChannelCredentials()));
+        QFile file(path); if(!file.open(QIODevice::WriteOnly|QIODevice::Truncate)){result.error=file.errorString();return result;}
+        file.write("\xEF\xBB\xBFrecord_id,task_id,robot_id,side,placement_seq,box_delta,pallet_delta,completed_at_utc_ms,event_id\r\n");
+        std::string pageToken; int total=0;
+        const auto csv=[](const std::string& value){QString text=QString::fromStdString(value);text.replace('"',"\"\"");return QStringLiteral("\"")+text+QStringLiteral("\"");};
+        for(int page=0;page<100;++page){
+            grpc::ClientContext context;context.set_deadline(std::chrono::system_clock::now()+std::chrono::seconds(5));context.AddMetadata("authorization","Bearer "+token);
+            v1::QueryProductionRequest request;request.mutable_filter()->mutable_page()->set_page_size(200);request.mutable_filter()->mutable_page()->set_page_token(pageToken);v1::QueryProductionResponse response;
+            const auto status=stub->QueryProduction(&context,request,&response);if(!status.ok()){result.error=QString::fromStdString(status.error_message());return result;}
+            for(const auto& row:response.records()){const QString line=csv(row.record_id())+','+csv(row.task_id())+','+csv(row.robot_id())+','+QString::number(int(row.side()))+','+QString::number(row.placement_seq())+','+QString::number(row.box_delta())+','+QString::number(row.pallet_delta())+','+QString::number(row.completed_at_utc_ms())+','+csv(row.event_id())+"\r\n";if(file.write(line.toUtf8())<0){result.error=file.errorString();return result;}++total;}
+            const auto next=response.page().next_page_token();if(next.empty())break;if(next==pageToken){result.error=QStringLiteral("服务端返回重复分页游标");return result;}pageToken=next;
+            if(page==99){result.error=QStringLiteral("导出页数超过限制");return result;}
+        }
+        file.close();result.ok=true;result.rows=total;result.path=path;return result;
+    }));
 }
 bool MonitorWindow::hasDisplayedCapabilities() const {
     if (robots_->rowCount() == 0 || features_->count() == 0 || !version_->text().contains(QStringLiteral("协议 v1"))) return false;
