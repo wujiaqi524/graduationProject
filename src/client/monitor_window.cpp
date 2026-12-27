@@ -184,7 +184,9 @@ void MonitorWindow::exportProduction() {
     }));
 }
 void MonitorWindow::refreshTasks() {
-    if(taskWatcher_.isRunning()||sessionToken_.isEmpty())return;const auto endpoint=endpoint_->text().trimmed().toStdString(),token=sessionToken_.toStdString();tasks_->setEnabled(false);taskWatcher_.setFuture(QtConcurrent::run([endpoint,token]{TaskListResult result;auto stub=v1::TaskService::NewStub(grpc::CreateChannel(endpoint,grpc::InsecureChannelCredentials()));grpc::ClientContext context;context.set_deadline(std::chrono::system_clock::now()+std::chrono::seconds(3));context.AddMetadata("authorization","Bearer "+token);v1::ListTasksRequest request;request.mutable_filter()->mutable_page()->set_page_size(50);const auto status=stub->ListTasks(&context,request,&result.response);result.ok=status.ok();if(!status.ok())result.error=QString::fromStdString(status.error_message());return result;}));
+    if(taskWatcher_.isRunning()||sessionToken_.isEmpty()) return;
+    const auto endpoint=endpoint_->text().trimmed().toStdString(),token=sessionToken_.toStdString();tasks_->setEnabled(false);
+    taskWatcher_.setFuture(QtConcurrent::run([endpoint,token]{TaskListResult result;auto stub=v1::TaskService::NewStub(grpc::CreateChannel(endpoint,grpc::InsecureChannelCredentials()));grpc::ClientContext context;context.set_deadline(std::chrono::system_clock::now()+std::chrono::seconds(3));context.AddMetadata("authorization","Bearer "+token);v1::ListTasksRequest request;request.mutable_filter()->mutable_page()->set_page_size(50);const auto status=stub->ListTasks(&context,request,&result.response);result.ok=status.ok();if(!status.ok())result.error=QString::fromStdString(status.error_message());return result;}));
 }
 bool MonitorWindow::hasDisplayedCapabilities() const {
     if (robots_->rowCount() == 0 || features_->count() == 0 || !version_->text().contains(QStringLiteral("协议 v1"))) return false;
