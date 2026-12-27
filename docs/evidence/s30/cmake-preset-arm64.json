@@ -1,0 +1,14 @@
+{
+  "preset": "linux-arm64",
+  "build_directory": "build/linux-arm64",
+  "configure": "passed",
+  "build": "passed",
+  "target": "Linux/Unix ARM64",
+  "targeted_tests": {
+    "platform_info": "passed",
+    "rpc_and_client_smoke": "passed"
+  },
+  "limitations": [
+    "This preset validation does not replace the Windows native run"
+  ]
+}
