@@ -19,6 +19,18 @@
         "CMAKE_PREFIX_PATH": "$env{QT_MSVC_ROOT}"
       },
       "generator": "Ninja"
+    },
+    {
+      "name": "linux-arm64",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/linux-arm64-release",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "BUILD_CLIENT": "ON",
+        "BUILD_SERVER": "ON",
+        "BUILD_TESTING": "ON",
+        "PALLETIZING_REQUIRE_LINUX_ARM64": "ON"
+      }
     }
   ],
   "buildPresets": [
@@ -26,12 +38,24 @@
       "name": "windows-msvc-x64",
       "configurePreset": "windows-msvc-x64",
       "jobs": 2
+    },
+    {
+      "name": "linux-arm64",
+      "configurePreset": "linux-arm64",
+      "jobs": 2
     }
   ],
   "testPresets": [
     {
       "name": "windows-msvc-x64",
       "configurePreset": "windows-msvc-x64",
+      "output": {
+        "outputOnFailure": true
+      }
+    },
+    {
+      "name": "linux-arm64",
+      "configurePreset": "linux-arm64",
       "output": {
         "outputOnFailure": true
       }

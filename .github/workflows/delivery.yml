@@ -1,0 +1,74 @@
+name: Desktop delivery
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  linux-arm64:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Install native dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ninja-build qt6-base-dev qt6-charts-dev libqt6sql6-sqlite qt6-qpa-plugins libgrpc++-dev protobuf-compiler-grpc protobuf-compiler libprotobuf-dev libssl-dev libre2-dev
+      - run: cmake --preset linux-arm64
+      - run: cmake --build --preset linux-arm64
+      - run: ctest --preset linux-arm64 --no-tests=error --output-junit "$GITHUB_WORKSPACE/tests-arm64.xml"
+      - name: Verify extracted archive
+        run: |
+          bash packaging/linux-arm64.sh
+          tar -C "$RUNNER_TEMP" -xzf out/palletizing-linux-arm64.tar.gz
+          python3 tests/integration/package_smoke.py "$RUNNER_TEMP/palletizing-linux-arm64"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: linux-arm64
+          path: out/palletizing-linux-arm64.tar.gz
+          if-no-files-found: error
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: linux-test-report
+          path: tests-arm64.xml
+
+  windows-x64:
+    runs-on: windows-2022
+    timeout-minutes: 150
+    env:
+      VCPKG_ROOT: C:\vp
+      VCPKG_DEFAULT_BINARY_CACHE: C:\vp-cache
+      VCPKG_DISABLE_METRICS: '1'
+      QT_MSVC_ROOT: C:\Qt
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: C:\vp-cache
+          key: windows-x64-v1-${{ hashFiles('vcpkg.json') }}
+      - name: Install pinned dependencies and build MSVC Release
+        run: .\scripts\windows-ci.ps1
+      - run: ctest --test-dir build/release --output-on-failure --no-tests=error --output-junit "$env:GITHUB_WORKSPACE\tests-x64.xml"
+      - name: Deploy Qt and verify package
+        run: |
+          .\packaging\package.ps1 -BuildDir "$PWD\build\release" -OutputDir "$PWD\out\windows-x64" -QtBin "$env:QT_MSVC_ROOT\bin"
+          python tests/integration/package_smoke.py out/windows-x64
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: windows-x64
+          path: out/windows-x64/
+          if-no-files-found: error
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: windows-test-report
+          path: tests-x64.xml
