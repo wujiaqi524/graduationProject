@@ -1,0 +1,12 @@
+{
+  "status": "passed",
+  "native_execution": false,
+  "checks": [
+    "x64 and ARM64 architecture parameters",
+    "windeployqt invocation",
+    "client and server artifact collection",
+    "package manifest generation",
+    "runtime database, key, log and token boundary"
+  ],
+  "command": "python3 scripts/check-windows-release-script.py"
+}
