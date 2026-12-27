@@ -1,7 +1,0 @@
-{
-  "platform_os": "Linux/Unix",
-  "platform_arch": "ARM64",
-  "pointer_bits": 64,
-  "source": "palletizing_server server_ready JSON",
-  "status": "validated by ARM64 build after implementation"
-}

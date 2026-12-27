@@ -1,7 +1,0 @@
-{
-  "preset": "linux-x86_64-cross",
-  "matrix_check": "passed",
-  "configure_without_sysroot": "rejected as expected",
-  "expected_error": "Set PALLETIZING_X86_SYSROOT to an x86_64 Linux sysroot",
-  "note": "No x86_64 compiler or sysroot is installed in the current ARM64 environment"
-}

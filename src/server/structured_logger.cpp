@@ -51,7 +51,7 @@ bool StructuredLogger::write(const QString& level, const QString& event, const Q
     std::lock_guard<std::mutex> lock(mutex_);
     if (!file_.isOpen() || !QSet<QString>{"info","warn","error"}.contains(level) ||
         !QRegularExpression(QStringLiteral("^[a-z0-9_.-]{1,64}$")).match(event).hasMatch()) return false;
-    static const QSet<QString> allowed{"endpoint","version","protocol_major","robot_count","schema_version",
+    static const QSet<QString> allowed{"endpoint","version","protocol_major","robot_count","schema_version","platform_os","platform_arch","pointer_bits",
         "error_code","reason_code","queue_capacity","busy_timeout_ms","duration_ms","actor_id","robot_id","task_id","request_id"};
     QJsonObject safe;
     for (auto i = fields.begin(); i != fields.end(); ++i) {

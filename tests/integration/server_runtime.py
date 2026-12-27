@@ -16,6 +16,10 @@ with tempfile.TemporaryDirectory(prefix="基础设施 config ") as folder:
         assert db.execute("select value from bootstrap_settings where key='server_version'").fetchone()[0]=="0.1.0"
     logs=[json.loads(x) for x in (root/"数据/日志/server.jsonl").read_text(encoding="utf-8").splitlines()]
     assert [x["event"] for x in logs]==["server_starting","server_ready","server_stopped"]
+    for field in ("platform_os", "platform_arch", "pointer_bits"):
+        assert logs[1]["fields"][field] == ready[field]
+    if sys.platform == "win32":
+        assert (ready["platform_os"],ready["platform_arch"],ready["pointer_bits"]) == ("Windows","x86_64",64)
     checks.append("relative config/data/log paths, durable writer startup, readiness, graceful auto shutdown, SQLite reopen")
     for content,expected in [({"unknown_password":"SECRET_MUST_NOT_LEAK"},"INVALID_CONFIGURATION"),
                              ({"listen":"0.0.0.0:40000"},"INVALID_CONFIGURATION"),

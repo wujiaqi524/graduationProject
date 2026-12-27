@@ -14,3 +14,5 @@ __pycache__/
 *.auth-keys.json
 auth-keys.json
 *.keyring.json
+
+/dist/
