@@ -1,0 +1,9 @@
+{
+  "platform": "Linux",
+  "architecture": "ARM64",
+  "manifest_generated": true,
+  "runtime_database_included": false,
+  "runtime_credentials_included": false,
+  "runtime_logs_included": false,
+  "validated_with": "packaging/package.sh build/linux-arm64"
+}
