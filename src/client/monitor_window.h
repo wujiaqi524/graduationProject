@@ -3,6 +3,7 @@
 #include "palletizing/v1/management.grpc.pb.h"
 #include <QFutureWatcher>
 #include <QMainWindow>
+#include <vector>
 class QLineEdit;
 class QLabel;
 class QTableWidget;
@@ -22,6 +23,7 @@ struct TelemetryResult { bool ok=false; QString error; v1::QueryTelemetryRespons
 struct SubscriptionResult { bool ok=false; QString error; v1::RobotStreamMessage message; };
 struct ExportResult { bool ok=false; QString error; int rows=0; QString path; };
 struct TaskListResult { bool ok=false; QString error; v1::ListTasksResponse response; };
+struct CommandResult { bool ok=false; QString error; v1::ExecuteTaskCommandResponse response; };
 class MonitorWindow : public QMainWindow {
     Q_OBJECT
 public:
@@ -34,6 +36,7 @@ public:
     void subscribeSnapshot();
     void exportProduction();
     void refreshTasks();
+    void commandTask(v1::TaskCommand command);
     bool hasDisplayedCapabilities() const;
 signals:
     void connectionFinished(bool ok);
@@ -57,6 +60,10 @@ private:
     QPushButton* subscribe_;
     QPushButton* export_;
     QPushButton* tasks_;
+    QPushButton* startTask_;
+    QPushButton* pauseTask_;
+    QPushButton* resumeTask_;
+    QPushButton* cancelTask_;
     QString sessionToken_;
     QFutureWatcher<CapabilityResult> watcher_;
     QFutureWatcher<LoginResult> loginWatcher_;
@@ -65,6 +72,8 @@ private:
     QFutureWatcher<SubscriptionResult> subscriptionWatcher_;
     QFutureWatcher<ExportResult> exportWatcher_;
     QFutureWatcher<TaskListResult> taskWatcher_;
+    QFutureWatcher<CommandResult> commandWatcher_;
+    std::vector<v1::TaskSnapshot> taskSnapshots_;
     QTimer* subscriptionTimer_;
 };
 }

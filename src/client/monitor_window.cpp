@@ -13,6 +13,7 @@
 #include <QPushButton>
 #include <QTableWidget>
 #include <QTimer>
+#include <QDateTime>
 #include <QFile>
 #include <QFileDialog>
 #include <QVBoxLayout>
@@ -42,7 +43,9 @@ MonitorWindow::MonitorWindow(QString endpoint, QString database, QWidget* parent
     subscribe_ = new QPushButton(QStringLiteral("订阅首帧")); subscribe_->setObjectName("subscribe"); subscribe_->setEnabled(false);
     export_ = new QPushButton(QStringLiteral("导出生产 CSV")); export_->setObjectName("export"); export_->setEnabled(false);
     tasks_ = new QPushButton(QStringLiteral("刷新任务")); tasks_->setObjectName("tasks"); tasks_->setEnabled(false);
-    authRow->addWidget(new QLabel(QStringLiteral("账号"))); authRow->addWidget(username_); authRow->addWidget(password_); authRow->addWidget(login_); authRow->addWidget(alarms_); authRow->addWidget(telemetry_); authRow->addWidget(subscribe_); authRow->addWidget(export_); authRow->addWidget(tasks_); layout->addLayout(authRow);
+    startTask_=new QPushButton(QStringLiteral("启动"));pauseTask_=new QPushButton(QStringLiteral("暂停"));resumeTask_=new QPushButton(QStringLiteral("继续"));cancelTask_=new QPushButton(QStringLiteral("取消"));
+    for(auto* button:{startTask_,pauseTask_,resumeTask_,cancelTask_})button->setEnabled(false);
+    authRow->addWidget(new QLabel(QStringLiteral("账号"))); authRow->addWidget(username_); authRow->addWidget(password_); authRow->addWidget(login_); authRow->addWidget(alarms_); authRow->addWidget(telemetry_); authRow->addWidget(subscribe_); authRow->addWidget(export_); authRow->addWidget(tasks_);authRow->addWidget(startTask_);authRow->addWidget(pauseTask_);authRow->addWidget(resumeTask_);authRow->addWidget(cancelTask_); layout->addLayout(authRow);
     subscriptionTimer_ = new QTimer(this); subscriptionTimer_->setInterval(5000);
     connect(subscriptionTimer_, &QTimer::timeout, this, &MonitorWindow::subscribeSnapshot);
     status_ = new QLabel(QStringLiteral("未连接")); status_->setObjectName("connectionStatus");
@@ -72,6 +75,7 @@ MonitorWindow::MonitorWindow(QString endpoint, QString database, QWidget* parent
     connect(subscribe_, &QPushButton::clicked, this, &MonitorWindow::subscribeSnapshot);
     connect(export_, &QPushButton::clicked, this, &MonitorWindow::exportProduction);
     connect(tasks_, &QPushButton::clicked, this, &MonitorWindow::refreshTasks);
+    connect(startTask_,&QPushButton::clicked,this,[this]{commandTask(v1::TASK_COMMAND_START);});connect(pauseTask_,&QPushButton::clicked,this,[this]{commandTask(v1::TASK_COMMAND_PAUSE);});connect(resumeTask_,&QPushButton::clicked,this,[this]{commandTask(v1::TASK_COMMAND_RESUME);});connect(cancelTask_,&QPushButton::clicked,this,[this]{commandTask(v1::TASK_COMMAND_CANCEL);});
     connect(&watcher_, &QFutureWatcher<CapabilityResult>::finished, this, [this] {
         const auto result = watcher_.result();
         connect_->setEnabled(true); endpoint_->setEnabled(true);
@@ -112,9 +116,10 @@ MonitorWindow::MonitorWindow(QString endpoint, QString database, QWidget* parent
     connect(&telemetryWatcher_, &QFutureWatcher<TelemetryResult>::finished, this, [this] { telemetry_->setEnabled(true);const auto result=telemetryWatcher_.result();if(!result.ok){status_->setText(QStringLiteral("遥测查询失败：")+result.error);return;}telemetryTable_->setRowCount(result.telemetry.samples_size());trendSeries_->clear();trendSeries_->setName(QStringLiteral("服务端遥测速度 mm/s"));for(int row=0;row<result.telemetry.samples_size();++row){const auto& sample=result.telemetry.samples(row);const QStringList cells{QString::number(sample.sample_seq()),QString::fromStdString(sample.robot_id()),QString::number(int(sample.state())),QString::number(sample.speed_mm_per_s(),'f',1),QString::number(sample.sampled_at_utc_ms())};for(int col=0;col<cells.size();++col)telemetryTable_->setItem(row,col,new QTableWidgetItem(cells[col]));trendSeries_->append(sample.sample_seq(),sample.speed_mm_per_s());}status_->setText(QStringLiteral("遥测 %1 条 · 实际箱数 %2 · 完成任务箱数 %3").arg(result.telemetry.samples_size()).arg(result.statistics.actual_boxes()).arg(result.statistics.completed_task_boxes())); });
     connect(&subscriptionWatcher_, &QFutureWatcher<SubscriptionResult>::finished, this, [this] { subscribe_->setEnabled(true);const auto result=subscriptionWatcher_.result();if(!result.ok){status_->setText(QStringLiteral("订阅失败：")+result.error);return;}const auto& snapshot=result.message.snapshot().snapshot();status_->setText(QStringLiteral("订阅首帧 · %1 · 状态 %2 · 事件游标 %3").arg(QString::fromStdString(snapshot.robot().robot_id())).arg(int(snapshot.state())).arg(snapshot.event_seq())); });
     connect(&exportWatcher_, &QFutureWatcher<ExportResult>::finished, this, [this] { export_->setEnabled(true);const auto result=exportWatcher_.result();if(!result.ok){status_->setText(QStringLiteral("CSV 导出失败：")+result.error);return;}status_->setText(QStringLiteral("已导出 %1 条生产记录：%2").arg(result.rows).arg(result.path)); });
-    connect(&taskWatcher_, &QFutureWatcher<TaskListResult>::finished, this, [this] { tasks_->setEnabled(true);const auto result=taskWatcher_.result();if(!result.ok){status_->setText(QStringLiteral("任务查询失败：")+result.error);return;}tasksTable_->setRowCount(result.response.tasks_size());for(int row=0;row<result.response.tasks_size();++row){const auto& task=result.response.tasks(row);const QStringList cells{QString::fromStdString(task.task_id()),QString::fromStdString(task.robot_id()),QString::number(int(task.status())),QString::number(task.left().completed_boxes()),QString::number(task.right().completed_boxes()),QString::number(task.effective_run_ms())};for(int col=0;col<cells.size();++col)tasksTable_->setItem(row,col,new QTableWidgetItem(cells[col]));}status_->setText(QStringLiteral("任务历史 %1 条").arg(result.response.tasks_size())); });
+    connect(&taskWatcher_, &QFutureWatcher<TaskListResult>::finished, this, [this] { tasks_->setEnabled(true);const auto result=taskWatcher_.result();if(!result.ok){status_->setText(QStringLiteral("任务查询失败：")+result.error);return;}taskSnapshots_.clear();for(const auto& task:result.response.tasks())taskSnapshots_.push_back(task);for(auto* button:{startTask_,pauseTask_,resumeTask_,cancelTask_})button->setEnabled(!taskSnapshots_.empty());tasksTable_->setRowCount(result.response.tasks_size());for(int row=0;row<result.response.tasks_size();++row){const auto& task=result.response.tasks(row);const QStringList cells{QString::fromStdString(task.task_id()),QString::fromStdString(task.robot_id()),QString::number(int(task.status())),QString::number(task.left().completed_boxes()),QString::number(task.right().completed_boxes()),QString::number(task.effective_run_ms())};for(int col=0;col<cells.size();++col)tasksTable_->setItem(row,col,new QTableWidgetItem(cells[col]));}status_->setText(QStringLiteral("任务历史 %1 条").arg(result.response.tasks_size())); });
+    connect(&commandWatcher_, &QFutureWatcher<CommandResult>::finished, this, [this] {for(auto* button:{startTask_,pauseTask_,resumeTask_,cancelTask_})button->setEnabled(true);const auto result=commandWatcher_.result();if(!result.ok){status_->setText(QStringLiteral("任务指令失败：")+result.error);return;}status_->setText(QStringLiteral("任务指令已提交，状态 %1").arg(int(result.response.task().status())));refreshTasks();});
 }
-MonitorWindow::~MonitorWindow() { watcher_.waitForFinished(); loginWatcher_.waitForFinished(); alarmWatcher_.waitForFinished(); telemetryWatcher_.waitForFinished(); subscriptionWatcher_.waitForFinished(); exportWatcher_.waitForFinished(); taskWatcher_.waitForFinished(); }
+MonitorWindow::~MonitorWindow() { watcher_.waitForFinished(); loginWatcher_.waitForFinished(); alarmWatcher_.waitForFinished(); telemetryWatcher_.waitForFinished(); subscriptionWatcher_.waitForFinished(); exportWatcher_.waitForFinished(); taskWatcher_.waitForFinished(); commandWatcher_.waitForFinished(); }
 void MonitorWindow::connectToServer() {
     if (watcher_.isRunning()) return;
     const auto endpoint = endpoint_->text().trimmed().toStdString();
@@ -187,6 +192,12 @@ void MonitorWindow::refreshTasks() {
     if(taskWatcher_.isRunning()||sessionToken_.isEmpty()) return;
     const auto endpoint=endpoint_->text().trimmed().toStdString(),token=sessionToken_.toStdString();tasks_->setEnabled(false);
     taskWatcher_.setFuture(QtConcurrent::run([endpoint,token]{TaskListResult result;auto stub=v1::TaskService::NewStub(grpc::CreateChannel(endpoint,grpc::InsecureChannelCredentials()));grpc::ClientContext context;context.set_deadline(std::chrono::system_clock::now()+std::chrono::seconds(3));context.AddMetadata("authorization","Bearer "+token);v1::ListTasksRequest request;request.mutable_filter()->mutable_page()->set_page_size(50);const auto status=stub->ListTasks(&context,request,&result.response);result.ok=status.ok();if(!status.ok())result.error=QString::fromStdString(status.error_message());return result;}));
+}
+void MonitorWindow::commandTask(v1::TaskCommand command) {
+    if(commandWatcher_.isRunning()||sessionToken_.isEmpty()||taskSnapshots_.empty()) return;
+    const auto task=taskSnapshots_.front();const auto endpoint=endpoint_->text().trimmed().toStdString(),token=sessionToken_.toStdString();
+    for(auto* button:{startTask_,pauseTask_,resumeTask_,cancelTask_})button->setEnabled(false);
+    commandWatcher_.setFuture(QtConcurrent::run([endpoint,token,task,command]{CommandResult result;auto stub=v1::TaskService::NewStub(grpc::CreateChannel(endpoint,grpc::InsecureChannelCredentials()));grpc::ClientContext context;context.set_deadline(std::chrono::system_clock::now()+std::chrono::seconds(5));context.AddMetadata("authorization","Bearer "+token);v1::ExecuteTaskCommandRequest request;request.set_robot_id(task.robot_id());request.set_task_id(task.task_id());request.set_command(command);request.mutable_context()->set_request_id(QStringLiteral("client-%1").arg(QString::number(QDateTime::currentMSecsSinceEpoch())).toStdString());request.mutable_context()->set_expected_version(task.version());const auto status=stub->ExecuteTaskCommand(&context,request,&result.response);result.ok=status.ok();if(!status.ok())result.error=QString::fromStdString(status.error_message());return result;}));
 }
 bool MonitorWindow::hasDisplayedCapabilities() const {
     if (robots_->rowCount() == 0 || features_->count() == 0 || !version_->text().contains(QStringLiteral("协议 v1"))) return false;
