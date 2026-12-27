@@ -6,8 +6,10 @@
   "target": "Linux/Unix ARM64",
   "targeted_tests": {
     "platform_info": "passed",
-    "rpc_and_client_smoke": "passed"
+    "rpc_and_client_smoke": "passed",
+    "full_ctest": "31/31 passed"
   },
+  "full_ctest_time_seconds": 70.38,
   "limitations": [
     "This preset validation does not replace the Windows native run"
   ]
