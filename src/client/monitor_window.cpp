@@ -13,6 +13,8 @@
 #include <QPushButton>
 #include <QTableWidget>
 #include <QTimer>
+#include <QFile>
+#include <QFileDialog>
 #include <QVBoxLayout>
 #include <QtConcurrent/QtConcurrentRun>
 #include <chrono>
@@ -38,7 +40,8 @@ MonitorWindow::MonitorWindow(QString endpoint, QString database, QWidget* parent
     alarms_ = new QPushButton(QStringLiteral("刷新报警")); alarms_->setObjectName("alarms"); alarms_->setEnabled(false);
     telemetry_ = new QPushButton(QStringLiteral("刷新遥测统计")); telemetry_->setObjectName("telemetry"); telemetry_->setEnabled(false);
     subscribe_ = new QPushButton(QStringLiteral("订阅首帧")); subscribe_->setObjectName("subscribe"); subscribe_->setEnabled(false);
-    authRow->addWidget(new QLabel(QStringLiteral("账号"))); authRow->addWidget(username_); authRow->addWidget(password_); authRow->addWidget(login_); authRow->addWidget(alarms_); authRow->addWidget(telemetry_); authRow->addWidget(subscribe_); layout->addLayout(authRow);
+    export_ = new QPushButton(QStringLiteral("导出生产 CSV")); export_->setObjectName("export"); export_->setEnabled(false);
+    authRow->addWidget(new QLabel(QStringLiteral("账号"))); authRow->addWidget(username_); authRow->addWidget(password_); authRow->addWidget(login_); authRow->addWidget(alarms_); authRow->addWidget(telemetry_); authRow->addWidget(subscribe_); authRow->addWidget(export_); layout->addLayout(authRow);
     subscriptionTimer_ = new QTimer(this); subscriptionTimer_->setInterval(5000);
     connect(subscriptionTimer_, &QTimer::timeout, this, &MonitorWindow::subscribeSnapshot);
     status_ = new QLabel(QStringLiteral("未连接")); status_->setObjectName("connectionStatus");
@@ -63,6 +66,7 @@ MonitorWindow::MonitorWindow(QString endpoint, QString database, QWidget* parent
     connect(alarms_, &QPushButton::clicked, this, &MonitorWindow::refreshAlarms);
     connect(telemetry_, &QPushButton::clicked, this, &MonitorWindow::refreshTelemetry);
     connect(subscribe_, &QPushButton::clicked, this, &MonitorWindow::subscribeSnapshot);
+    connect(export_, &QPushButton::clicked, this, &MonitorWindow::exportProduction);
     connect(&watcher_, &QFutureWatcher<CapabilityResult>::finished, this, [this] {
         const auto result = watcher_.result();
         connect_->setEnabled(true); endpoint_->setEnabled(true);
@@ -95,15 +99,16 @@ MonitorWindow::MonitorWindow(QString endpoint, QString database, QWidget* parent
     connect(&loginWatcher_, &QFutureWatcher<LoginResult>::finished, this, [this] {
         login_->setEnabled(true); const auto result=loginWatcher_.result();
         if(!result.ok){status_->setText(QStringLiteral("登录失败：")+result.error);return;}
-        sessionToken_=QString::fromStdString(result.response.session_token());alarms_->setEnabled(true);telemetry_->setEnabled(true);subscribe_->setEnabled(true);subscriptionTimer_->start();
+        sessionToken_=QString::fromStdString(result.response.session_token());alarms_->setEnabled(true);telemetry_->setEnabled(true);subscribe_->setEnabled(true);export_->setEnabled(true);subscriptionTimer_->start();
         const auto& s=result.snapshot;status_->setText(QStringLiteral("已登录 %1 · %2 · 状态 %3 · 速度 %4 mm/s · 采样 %5")
             .arg(username_->text()).arg(QString::fromStdString(s.robot().robot_id())).arg(int(s.state())).arg(s.speed_mm_per_s(),0,'f',1).arg(s.sample_seq()));
     });
     connect(&alarmWatcher_, &QFutureWatcher<AlarmResult>::finished, this, [this] { alarms_->setEnabled(true);const auto result=alarmWatcher_.result();if(!result.ok){status_->setText(QStringLiteral("报警查询失败：")+result.error);return;}status_->setText(QStringLiteral("已登录 %1 · 活动报警 %2 条").arg(username_->text()).arg(result.response.alarms_size())); });
     connect(&telemetryWatcher_, &QFutureWatcher<TelemetryResult>::finished, this, [this] { telemetry_->setEnabled(true);const auto result=telemetryWatcher_.result();if(!result.ok){status_->setText(QStringLiteral("遥测查询失败：")+result.error);return;}status_->setText(QStringLiteral("遥测 %1 条 · 实际箱数 %2 · 完成任务箱数 %3").arg(result.telemetry.samples_size()).arg(result.statistics.actual_boxes()).arg(result.statistics.completed_task_boxes())); });
     connect(&subscriptionWatcher_, &QFutureWatcher<SubscriptionResult>::finished, this, [this] { subscribe_->setEnabled(true);const auto result=subscriptionWatcher_.result();if(!result.ok){status_->setText(QStringLiteral("订阅失败：")+result.error);return;}const auto& snapshot=result.message.snapshot().snapshot();status_->setText(QStringLiteral("订阅首帧 · %1 · 状态 %2 · 事件游标 %3").arg(QString::fromStdString(snapshot.robot().robot_id())).arg(int(snapshot.state())).arg(snapshot.event_seq())); });
+    connect(&exportWatcher_, &QFutureWatcher<ExportResult>::finished, this, [this] { export_->setEnabled(true);const auto result=exportWatcher_.result();if(!result.ok){status_->setText(QStringLiteral("CSV 导出失败：")+result.error);return;}status_->setText(QStringLiteral("已导出 %1 条生产记录：%2").arg(result.rows).arg(result.path)); });
 }
-MonitorWindow::~MonitorWindow() { watcher_.waitForFinished(); loginWatcher_.waitForFinished(); alarmWatcher_.waitForFinished(); telemetryWatcher_.waitForFinished(); subscriptionWatcher_.waitForFinished(); }
+MonitorWindow::~MonitorWindow() { watcher_.waitForFinished(); loginWatcher_.waitForFinished(); alarmWatcher_.waitForFinished(); telemetryWatcher_.waitForFinished(); subscriptionWatcher_.waitForFinished(); exportWatcher_.waitForFinished(); }
 void MonitorWindow::connectToServer() {
     if (watcher_.isRunning()) return;
     const auto endpoint = endpoint_->text().trimmed().toStdString();
@@ -149,6 +154,13 @@ void MonitorWindow::subscribeSnapshot() {
     const auto endpoint=endpoint_->text().trimmed().toStdString(),token=sessionToken_.toStdString(),robot=robots_->item(0,0)->text().toStdString();
     subscribe_->setEnabled(false);
     subscriptionWatcher_.setFuture(QtConcurrent::run([endpoint,token,robot]{SubscriptionResult result;auto stub=v1::RobotService::NewStub(grpc::CreateChannel(endpoint,grpc::InsecureChannelCredentials()));grpc::ClientContext context;context.set_deadline(std::chrono::system_clock::now()+std::chrono::seconds(3));context.AddMetadata("authorization","Bearer "+token);v1::SubscribeRobotRequest request;request.set_robot_id(robot);auto stream=stub->SubscribeRobot(&context,request);if(!stream->Read(&result.message)){const auto status=stream->Finish();result.error=QString::fromStdString(status.error_message());return result;}const auto status=stream->Finish();result.ok=result.message.has_snapshot()&&status.ok();if(!result.ok)result.error=QString::fromStdString(status.error_message());return result;}));
+}
+void MonitorWindow::exportProduction() {
+    if(exportWatcher_.isRunning()||sessionToken_.isEmpty()) return;
+    const auto path=QFileDialog::getSaveFileName(this,QStringLiteral("导出生产记录"),QStringLiteral("production.csv"),QStringLiteral("CSV 文件 (*.csv)"));
+    if(path.isEmpty()) return;
+    const auto endpoint=endpoint_->text().trimmed().toStdString(),token=sessionToken_.toStdString();export_->setEnabled(false);
+    exportWatcher_.setFuture(QtConcurrent::run([endpoint,token,path]{ExportResult result;auto stub=v1::HistoryService::NewStub(grpc::CreateChannel(endpoint,grpc::InsecureChannelCredentials()));grpc::ClientContext context;context.set_deadline(std::chrono::system_clock::now()+std::chrono::seconds(5));context.AddMetadata("authorization","Bearer "+token);v1::QueryProductionRequest request;request.mutable_filter()->mutable_page()->set_page_size(200);v1::QueryProductionResponse response;const auto status=stub->QueryProduction(&context,request,&response);if(!status.ok()){result.error=QString::fromStdString(status.error_message());return result;}QFile file(path);if(!file.open(QIODevice::WriteOnly|QIODevice::Truncate)){result.error=file.errorString();return result;}file.write("\xEF\xBB\xBFrecord_id,task_id,robot_id,side,placement_seq,box_delta,pallet_delta,completed_at_utc_ms,event_id\r\n");for(const auto& row:response.records()){const auto csv=[](const std::string& value){QString text=QString::fromStdString(value);text.replace('"',"\"\"");return QStringLiteral("\"")+text+QStringLiteral("\"");};const QString line=csv(row.record_id())+','+csv(row.task_id())+','+csv(row.robot_id())+','+QString::number(int(row.side()))+','+QString::number(row.placement_seq())+','+QString::number(row.box_delta())+','+QString::number(row.pallet_delta())+','+QString::number(row.completed_at_utc_ms())+','+csv(row.event_id())+"\r\n";file.write(line.toUtf8());}file.close();result.ok=true;result.rows=response.records_size();result.path=path;return result;}));
 }
 bool MonitorWindow::hasDisplayedCapabilities() const {
     if (robots_->rowCount() == 0 || features_->count() == 0 || !version_->text().contains(QStringLiteral("协议 v1"))) return false;

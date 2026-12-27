@@ -19,6 +19,7 @@ struct LoginResult { bool ok=false; QString error; v1::LoginResponse response; v
 struct AlarmResult { bool ok=false; QString error; v1::ListAlarmsResponse response; };
 struct TelemetryResult { bool ok=false; QString error; v1::QueryTelemetryResponse telemetry; v1::ProductionStatistics statistics; };
 struct SubscriptionResult { bool ok=false; QString error; v1::RobotStreamMessage message; };
+struct ExportResult { bool ok=false; QString error; int rows=0; QString path; };
 class MonitorWindow : public QMainWindow {
     Q_OBJECT
 public:
@@ -29,6 +30,7 @@ public:
     void refreshAlarms();
     void refreshTelemetry();
     void subscribeSnapshot();
+    void exportProduction();
     bool hasDisplayedCapabilities() const;
 signals:
     void connectionFinished(bool ok);
@@ -46,12 +48,14 @@ private:
     QPushButton* alarms_;
     QPushButton* telemetry_;
     QPushButton* subscribe_;
+    QPushButton* export_;
     QString sessionToken_;
     QFutureWatcher<CapabilityResult> watcher_;
     QFutureWatcher<LoginResult> loginWatcher_;
     QFutureWatcher<AlarmResult> alarmWatcher_;
     QFutureWatcher<TelemetryResult> telemetryWatcher_;
     QFutureWatcher<SubscriptionResult> subscriptionWatcher_;
+    QFutureWatcher<ExportResult> exportWatcher_;
     QTimer* subscriptionTimer_;
 };
 }
