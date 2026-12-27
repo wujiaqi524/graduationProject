@@ -55,7 +55,7 @@ with tempfile.TemporaryDirectory(prefix='原子生产 production ') as directory
         assert db.execute("SELECT count(*) FROM business_events WHERE kind='TASK_COMPLETED'").fetchone()[0]==1
         assert db.execute("SELECT count(*) FROM business_events WHERE kind='RESTART_RECOVERY'").fetchone()[0]==1
         assert db.execute("SELECT count(*) FROM operation_logs WHERE action='TASK_COMPLETED' AND actor_id IS NULL").fetchone()[0]==1
-        assert db.execute('SELECT count(*) FROM telemetry_samples').fetchone()[0]==0
+        assert db.execute('SELECT count(*) FROM telemetry_samples').fetchone()[0]>0
         production_rows=db.execute('SELECT count(*) FROM production_records').fetchone()[0]
         for table,column in [('operation_logs','before_after_json'),('business_events','payload_json'),('command_results','result_body')]:
             for (value,) in db.execute(f'SELECT {column} FROM {table}'):

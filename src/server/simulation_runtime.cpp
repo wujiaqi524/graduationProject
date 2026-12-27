@@ -6,6 +6,7 @@
 #include <limits>
 #include <memory>
 #include <stdexcept>
+#include <google/protobuf/util/json_util.h>
 namespace palletizing {
 namespace {
 domain::Task taskModel(const v1::TaskSnapshot& value){
@@ -75,6 +76,15 @@ RuntimeResult SimulationRuntime::poll(){
         *candidate=robots_;const auto utc=tasks_.utcNow(),steady=tasks_.steadyNow();
         for(auto& pair:*candidate) {
             auto snapshot=observe(db,pair.second,utc,steady);
+            if(commitPlacements_) {
+                std::string json;
+                google::protobuf::util::JsonPrintOptions options; options.preserve_proto_field_names=true;
+                if(!google::protobuf::util::MessageToJsonString(snapshot,&json,options).ok()||json.size()>16384)throw DatabaseFailure{};
+                QVariantList telemetryValues{QVariant(pair.first),QVariant(QString::fromStdString(snapshot.boot_id())),QVariant::fromValue<qlonglong>(qint64(snapshot.sample_seq())),QVariant::fromValue<qlonglong>(utc)};
+                telemetryValues.push_back(snapshot.has_active_task()?QVariant(QString::fromStdString(snapshot.active_task().task_id())):QVariant());
+                telemetryValues.push_back(QString::fromStdString(json));
+                checkedQuery(db,"INSERT INTO telemetry_samples(robot_id,boot_id,sample_seq,sampled_at_ms,task_id,state_payload_json) VALUES(?,?,?,?,?,json(?))",telemetryValues);
+            }
             const auto pending=pair.second.adapter.frame().pending;
             if(commitPlacements_&&snapshot.has_active_task()&&snapshot.active_task().status()==v1::TASK_STATUS_RUNNING) {
                 if(pending&&snapshot.state()==v1::ROBOT_STATE_RUNNING) {

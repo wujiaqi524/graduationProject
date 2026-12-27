@@ -7,6 +7,7 @@ public:
     AuthResult audit(const RpcIdentity&,const v1::QueryAuditRequest&);
     AuthResult events(const RpcIdentity&,const v1::QueryEventsRequest&);
     AuthResult production(const RpcIdentity&,const v1::QueryProductionRequest&);
+    AuthResult telemetry(const RpcIdentity&,const v1::QueryTelemetryRequest&);
 private:AuthManager& auth_;
 };
 }

@@ -68,6 +68,7 @@ int main(int argc,char** argv) {
             const auto& token=tokens[role];const auto readCode=role==3?Code::UNAUTHENTICATED:Code::UNIMPLEMENTED;
             const auto alarmReadCode=role==3?Code::UNAUTHENTICATED:Code::OK;
             const auto alarmOperateCode=role==3?Code::UNAUTHENTICATED:role==2?Code::PERMISSION_DENIED:Code::INVALID_ARGUMENT;
+            const auto telemetryCode=role==3?Code::UNAUTHENTICATED:Code::OK;
             const auto adminCode=role==3?Code::UNAUTHENTICATED:role==0?Code::UNIMPLEMENTED:Code::PERMISSION_DENIED;
             {v1::ListRobotsRequest request;v1::ListRobotsResponse reply;RPC(robots,ListRobots,request,reply,token,role==3?Code::UNAUTHENTICATED:Code::OK);}
             {v1::GetRobotSnapshotRequest request;v1::RobotSnapshot reply;RPC(robots,GetRobotSnapshot,request,reply,token,role==3?Code::UNAUTHENTICATED:Code::INVALID_ARGUMENT);}
@@ -84,7 +85,7 @@ int main(int argc,char** argv) {
             {v1::ListAlarmsRequest request;v1::ListAlarmsResponse reply;RPC(alarms,ListAlarms,request,reply,token,alarmReadCode);}
             {v1::AcknowledgeAlarmRequest request;v1::AcknowledgeAlarmResponse reply;RPC(alarms,AcknowledgeAlarm,request,reply,token,alarmOperateCode);}
             {v1::QueryEventsRequest request;v1::QueryEventsResponse reply;RPC(history,QueryEvents,request,reply,token,role==3?Code::UNAUTHENTICATED:Code::OK);}
-            {v1::QueryTelemetryRequest request;v1::QueryTelemetryResponse reply;RPC(history,QueryTelemetry,request,reply,token,readCode);}
+            {v1::QueryTelemetryRequest request;v1::QueryTelemetryResponse reply;RPC(history,QueryTelemetry,request,reply,token,telemetryCode);}
             {v1::QueryAuditRequest request;v1::QueryAuditResponse reply;RPC(history,QueryAudit,request,reply,token,role==3?Code::UNAUTHENTICATED:Code::OK);}
             {v1::QueryProductionRequest request;v1::QueryProductionResponse reply;RPC(history,QueryProduction,request,reply,token,role==3?Code::UNAUTHENTICATED:Code::OK);}
             {v1::GetProductionStatisticsRequest request;v1::ProductionStatistics reply;RPC(history,GetProductionStatistics,request,reply,token,readCode);}

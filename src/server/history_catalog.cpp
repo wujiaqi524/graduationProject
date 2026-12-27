@@ -2,6 +2,7 @@
 #include "server/sql_helpers.h"
 #include <limits>
 #include <QSqlError>
+#include <google/protobuf/util/json_util.h>
 namespace palletizing {
 namespace {
 using Code=grpc::StatusCode;
@@ -88,6 +89,18 @@ AuthResult HistoryCatalog::production(const RpcIdentity& identity,const v1::Quer
         if(q.lastError().isValid())throw DatabaseFailure{};
         if(more)response.mutable_page()->set_next_page_token(nextHistoryPage(auth_,page,scope,principal.user_id(),last));
         return result(response);
+    });
+}
+AuthResult HistoryCatalog::telemetry(const RpcIdentity& identity,const v1::QueryTelemetryRequest& request){
+    return auth_.queryAuthorized(identity,"/palletizing.v1.HistoryService/QueryTelemetry",[request](QSqlDatabase& db,const v1::UserInfo&,qint64){
+        if(!validHistoryFilter(request.filter())||!validHistoryId(request.filter().robot_id())||!request.filter().page().page_token().empty())return invalid();
+        const int size=request.filter().page().page_size()==0?50:int(request.filter().page().page_size());if(size>200)return invalid();
+        QString condition="1=1";QVariantList values;if(!request.filter().robot_id().empty()){condition+=" AND robot_id=?";values.push_back(QString::fromStdString(request.filter().robot_id()));}
+        if(request.filter().time().has_from_utc_ms()){condition+=" AND sampled_at_ms>=?";values.push_back(QVariant::fromValue<qlonglong>(request.filter().time().from_utc_ms()));}
+        if(request.filter().time().has_to_utc_ms()){condition+=" AND sampled_at_ms<?";values.push_back(QVariant::fromValue<qlonglong>(request.filter().time().to_utc_ms()));}
+        values.push_back(size+1);auto q=checkedQuery(db,"SELECT robot_id,boot_id,sample_seq,sampled_at_ms,substr(CAST(state_payload_json AS BLOB),1,16385) FROM telemetry_samples WHERE "+condition+" ORDER BY sampled_at_ms,sample_seq LIMIT ?",values);
+        v1::QueryTelemetryResponse response;bool more=false;while(q.next()){if(response.samples_size()==size){more=true;break;}if(q.value(4).toByteArray().size()>kHistoryPayloadBytes)return tooLarge();v1::RobotSnapshot snapshot;if(!google::protobuf::util::JsonStringToMessage(q.value(4).toByteArray().toStdString(),&snapshot).ok())return malformed();if(snapshot.robot().robot_id()!=q.value(0).toString().toStdString()||snapshot.boot_id()!=q.value(1).toString().toStdString()||snapshot.sample_seq()!=q.value(2).toULongLong())return malformed();auto* sample=response.add_samples();sample->set_robot_id(snapshot.robot().robot_id());sample->set_boot_id(snapshot.boot_id());sample->set_sample_seq(snapshot.sample_seq());sample->set_sampled_at_utc_ms(q.value(3).toLongLong());sample->set_state(snapshot.state());sample->set_speed_mm_per_s(snapshot.speed_mm_per_s());sample->set_task_id(snapshot.has_active_task()?snapshot.active_task().task_id():"");for(const auto& axis:snapshot.axes())*sample->add_axes()=axis;if(snapshot.has_active_task()){*sample->mutable_left()=snapshot.active_task().left();*sample->mutable_right()=snapshot.active_task().right();}}
+        if(more)response.mutable_page()->set_next_page_token("telemetry-pagination-pending");return result(response);
     });
 }
 }
