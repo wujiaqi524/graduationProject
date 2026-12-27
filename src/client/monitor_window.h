@@ -35,6 +35,8 @@ public:
     void refreshTelemetry();
     void subscribeSnapshot();
     void exportProduction();
+    void exportTasks();
+    void exportAlarms();
     void refreshTasks();
     void commandTask(v1::TaskCommand command);
     bool hasDisplayedCapabilities() const;
@@ -60,6 +62,8 @@ private:
     QPushButton* subscribe_;
     QPushButton* export_;
     QPushButton* tasks_;
+    QPushButton* exportTasks_;
+    QPushButton* exportAlarms_;
     QPushButton* startTask_;
     QPushButton* pauseTask_;
     QPushButton* resumeTask_;

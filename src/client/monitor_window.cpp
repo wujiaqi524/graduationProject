@@ -43,9 +43,10 @@ MonitorWindow::MonitorWindow(QString endpoint, QString database, QWidget* parent
     subscribe_ = new QPushButton(QStringLiteral("订阅首帧")); subscribe_->setObjectName("subscribe"); subscribe_->setEnabled(false);
     export_ = new QPushButton(QStringLiteral("导出生产 CSV")); export_->setObjectName("export"); export_->setEnabled(false);
     tasks_ = new QPushButton(QStringLiteral("刷新任务")); tasks_->setObjectName("tasks"); tasks_->setEnabled(false);
+    exportTasks_=new QPushButton(QStringLiteral("任务 CSV"));exportAlarms_=new QPushButton(QStringLiteral("报警 CSV"));exportTasks_->setEnabled(false);exportAlarms_->setEnabled(false);
     startTask_=new QPushButton(QStringLiteral("启动"));pauseTask_=new QPushButton(QStringLiteral("暂停"));resumeTask_=new QPushButton(QStringLiteral("继续"));cancelTask_=new QPushButton(QStringLiteral("取消"));
     for(auto* button:{startTask_,pauseTask_,resumeTask_,cancelTask_})button->setEnabled(false);
-    authRow->addWidget(new QLabel(QStringLiteral("账号"))); authRow->addWidget(username_); authRow->addWidget(password_); authRow->addWidget(login_); authRow->addWidget(alarms_); authRow->addWidget(telemetry_); authRow->addWidget(subscribe_); authRow->addWidget(export_); authRow->addWidget(tasks_);authRow->addWidget(startTask_);authRow->addWidget(pauseTask_);authRow->addWidget(resumeTask_);authRow->addWidget(cancelTask_); layout->addLayout(authRow);
+    authRow->addWidget(new QLabel(QStringLiteral("账号"))); authRow->addWidget(username_); authRow->addWidget(password_); authRow->addWidget(login_); authRow->addWidget(alarms_); authRow->addWidget(telemetry_); authRow->addWidget(subscribe_); authRow->addWidget(export_); authRow->addWidget(exportTasks_);authRow->addWidget(exportAlarms_);authRow->addWidget(tasks_);authRow->addWidget(startTask_);authRow->addWidget(pauseTask_);authRow->addWidget(resumeTask_);authRow->addWidget(cancelTask_); layout->addLayout(authRow);
     subscriptionTimer_ = new QTimer(this); subscriptionTimer_->setInterval(5000);
     connect(subscriptionTimer_, &QTimer::timeout, this, &MonitorWindow::subscribeSnapshot);
     status_ = new QLabel(QStringLiteral("未连接")); status_->setObjectName("connectionStatus");
@@ -75,6 +76,7 @@ MonitorWindow::MonitorWindow(QString endpoint, QString database, QWidget* parent
     connect(subscribe_, &QPushButton::clicked, this, &MonitorWindow::subscribeSnapshot);
     connect(export_, &QPushButton::clicked, this, &MonitorWindow::exportProduction);
     connect(tasks_, &QPushButton::clicked, this, &MonitorWindow::refreshTasks);
+    connect(exportTasks_,&QPushButton::clicked,this,&MonitorWindow::exportTasks);connect(exportAlarms_,&QPushButton::clicked,this,&MonitorWindow::exportAlarms);
     connect(startTask_,&QPushButton::clicked,this,[this]{commandTask(v1::TASK_COMMAND_START);});connect(pauseTask_,&QPushButton::clicked,this,[this]{commandTask(v1::TASK_COMMAND_PAUSE);});connect(resumeTask_,&QPushButton::clicked,this,[this]{commandTask(v1::TASK_COMMAND_RESUME);});connect(cancelTask_,&QPushButton::clicked,this,[this]{commandTask(v1::TASK_COMMAND_CANCEL);});
     connect(&watcher_, &QFutureWatcher<CapabilityResult>::finished, this, [this] {
         const auto result = watcher_.result();
@@ -108,7 +110,7 @@ MonitorWindow::MonitorWindow(QString endpoint, QString database, QWidget* parent
     connect(&loginWatcher_, &QFutureWatcher<LoginResult>::finished, this, [this] {
         login_->setEnabled(true); const auto result=loginWatcher_.result();
         if(!result.ok){status_->setText(QStringLiteral("登录失败：")+result.error);return;}
-        sessionToken_=QString::fromStdString(result.response.session_token());alarms_->setEnabled(true);telemetry_->setEnabled(true);subscribe_->setEnabled(true);export_->setEnabled(true);tasks_->setEnabled(true);subscriptionTimer_->start();
+        sessionToken_=QString::fromStdString(result.response.session_token());alarms_->setEnabled(true);telemetry_->setEnabled(true);subscribe_->setEnabled(true);export_->setEnabled(true);exportTasks_->setEnabled(true);exportAlarms_->setEnabled(true);tasks_->setEnabled(true);subscriptionTimer_->start();
         const auto& s=result.snapshot;status_->setText(QStringLiteral("已登录 %1 · %2 · 状态 %3 · 速度 %4 mm/s · 采样 %5")
             .arg(username_->text()).arg(QString::fromStdString(s.robot().robot_id())).arg(int(s.state())).arg(s.speed_mm_per_s(),0,'f',1).arg(s.sample_seq()));
     });
@@ -192,6 +194,20 @@ void MonitorWindow::refreshTasks() {
     if(taskWatcher_.isRunning()||sessionToken_.isEmpty()) return;
     const auto endpoint=endpoint_->text().trimmed().toStdString(),token=sessionToken_.toStdString();tasks_->setEnabled(false);
     taskWatcher_.setFuture(QtConcurrent::run([endpoint,token]{TaskListResult result;auto stub=v1::TaskService::NewStub(grpc::CreateChannel(endpoint,grpc::InsecureChannelCredentials()));grpc::ClientContext context;context.set_deadline(std::chrono::system_clock::now()+std::chrono::seconds(3));context.AddMetadata("authorization","Bearer "+token);v1::ListTasksRequest request;request.mutable_filter()->mutable_page()->set_page_size(50);const auto status=stub->ListTasks(&context,request,&result.response);result.ok=status.ok();if(!status.ok())result.error=QString::fromStdString(status.error_message());return result;}));
+}
+void MonitorWindow::exportTasks() {
+    if(exportWatcher_.isRunning()||sessionToken_.isEmpty()) return;
+    const auto path=QFileDialog::getSaveFileName(this,QStringLiteral("导出任务历史"),QStringLiteral("tasks.csv"),QStringLiteral("CSV 文件 (*.csv)"));
+    if(path.isEmpty()) return;
+    const auto endpoint=endpoint_->text().trimmed().toStdString(),token=sessionToken_.toStdString();exportTasks_->setEnabled(false);
+    exportWatcher_.setFuture(QtConcurrent::run([endpoint,token,path]{ExportResult result;auto stub=v1::TaskService::NewStub(grpc::CreateChannel(endpoint,grpc::InsecureChannelCredentials()));grpc::ClientContext context;context.set_deadline(std::chrono::system_clock::now()+std::chrono::seconds(5));context.AddMetadata("authorization","Bearer "+token);v1::ListTasksRequest request;request.mutable_filter()->mutable_page()->set_page_size(200);v1::ListTasksResponse response;const auto status=stub->ListTasks(&context,request,&response);if(!status.ok()){result.error=QString::fromStdString(status.error_message());return result;}QFile file(path);if(!file.open(QIODevice::WriteOnly|QIODevice::Truncate)){result.error=file.errorString();return result;}file.write(QByteArray::fromHex("efbbbf")+"task_id,robot_id,status,left_boxes,right_boxes,effective_run_ms,natural_elapsed_ms\r\n");for(const auto& row:response.tasks()){const QString line=QString::fromStdString(row.task_id())+','+QString::fromStdString(row.robot_id())+','+QString::number(int(row.status()))+','+QString::number(row.left().completed_boxes())+','+QString::number(row.right().completed_boxes())+','+QString::number(row.effective_run_ms())+','+QString::number(row.natural_elapsed_ms())+"\r\n";file.write(line.toUtf8());}file.close();result.ok=true;result.rows=response.tasks_size();result.path=path;return result;}));
+}
+void MonitorWindow::exportAlarms() {
+    if(exportWatcher_.isRunning()||sessionToken_.isEmpty()) return;
+    const auto path=QFileDialog::getSaveFileName(this,QStringLiteral("导出报警历史"),QStringLiteral("alarms.csv"),QStringLiteral("CSV 文件 (*.csv)"));
+    if(path.isEmpty()) return;
+    const auto endpoint=endpoint_->text().trimmed().toStdString(),token=sessionToken_.toStdString();exportAlarms_->setEnabled(false);
+    exportWatcher_.setFuture(QtConcurrent::run([endpoint,token,path]{ExportResult result;auto stub=v1::AlarmService::NewStub(grpc::CreateChannel(endpoint,grpc::InsecureChannelCredentials()));grpc::ClientContext context;context.set_deadline(std::chrono::system_clock::now()+std::chrono::seconds(5));context.AddMetadata("authorization","Bearer "+token);v1::ListAlarmsRequest request;request.mutable_filter()->mutable_page()->set_page_size(200);v1::ListAlarmsResponse response;const auto status=stub->ListAlarms(&context,request,&response);if(!status.ok()){result.error=QString::fromStdString(status.error_message());return result;}QFile file(path);if(!file.open(QIODevice::WriteOnly|QIODevice::Truncate)){result.error=file.errorString();return result;}file.write(QByteArray::fromHex("efbbbf")+"alarm_id,robot_id,code,blocking,acknowledged,occurred_at_utc_ms,recovered_at_utc_ms\r\n");for(const auto& row:response.alarms()){const QString line=QString::fromStdString(row.alarm_id())+','+QString::fromStdString(row.robot_id())+','+QString::fromStdString(row.code())+','+QString::number(row.blocking())+','+QString::number(row.has_acknowledged_at_utc_ms())+','+QString::number(row.occurred_at_utc_ms())+','+(row.has_recovered_at_utc_ms()?QString::number(row.recovered_at_utc_ms()):QString())+"\r\n";file.write(line.toUtf8());}file.close();result.ok=true;result.rows=response.alarms_size();result.path=path;return result;}));
 }
 void MonitorWindow::commandTask(v1::TaskCommand command) {
     if(commandWatcher_.isRunning()||sessionToken_.isEmpty()||taskSnapshots_.empty()) return;
