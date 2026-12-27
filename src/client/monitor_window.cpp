@@ -5,6 +5,7 @@
 #include <QChartView>
 #include <QHeaderView>
 #include <QLabel>
+#include <QListWidget>
 #include <QLineEdit>
 #include <QLineSeries>
 #include <QPainter>
@@ -36,6 +37,8 @@ MonitorWindow::MonitorWindow(QString endpoint, QString database, QWidget* parent
     robots_->horizontalHeader()->setSectionResizeMode(QHeaderView::Stretch);
     robots_->setEditTriggers(QAbstractItemView::NoEditTriggers);
     robots_->setMaximumHeight(175); layout->addWidget(robots_);
+    features_ = new QListWidget; features_->setObjectName("featureList"); features_->setMaximumHeight(110);
+    layout->addWidget(new QLabel(QStringLiteral("已实现服务端能力"))); layout->addWidget(features_);
     auto* series = new QLineSeries; series->setName(QStringLiteral("合成验证数据"));
     for (int i = 0; i < 20; ++i) series->append(i, 10.0 + (i % 7) * 2.0);
     auto* chart = new QChart; chart->addSeries(series); chart->createDefaultAxes();
@@ -54,6 +57,8 @@ MonitorWindow::MonitorWindow(QString endpoint, QString database, QWidget* parent
         version_->setText(QStringLiteral("服务端版本：%1 · 协议 v%2")
             .arg(QString::fromStdString(result.response.server_version())).arg(result.response.protocol_major()));
         robots_->setRowCount(result.response.robots_size());
+        features_->clear();
+        for (const auto& feature : result.response.features()) features_->addItem(QString::fromStdString(feature));
         int rowIndex = 0;
         for (const auto& robot : result.response.robots()) {
             const QStringList cells{QString::fromStdString(robot.robot_id()), QString::fromStdString(robot.name()),
@@ -92,7 +97,7 @@ void MonitorWindow::connectToServer() {
     }));
 }
 bool MonitorWindow::hasDisplayedCapabilities() const {
-    if (robots_->rowCount() == 0 || !version_->text().contains(QStringLiteral("协议 v1"))) return false;
+    if (robots_->rowCount() == 0 || features_->count() == 0 || !version_->text().contains(QStringLiteral("协议 v1"))) return false;
     for (int row = 0; row < robots_->rowCount(); ++row)
         for (int col = 0; col < 4; ++col)
             if (!robots_->item(row, col) || robots_->item(row, col)->text().isEmpty()) return false;

@@ -5,6 +5,7 @@
 class QLineEdit;
 class QLabel;
 class QTableWidget;
+class QListWidget;
 class QPushButton;
 namespace palletizing {
 struct CapabilityResult {
@@ -27,6 +28,7 @@ private:
     QLabel* status_;
     QLabel* version_;
     QTableWidget* robots_;
+    QListWidget* features_;
     QPushButton* connect_;
     QFutureWatcher<CapabilityResult> watcher_;
 };
