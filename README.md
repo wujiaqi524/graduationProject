@@ -1,5 +1,7 @@
 # 码垛机器人监控与远程任务管理
 
+[Windows 11 虚拟机操作指南与 Codex 提示词](docs/S30_Windows演示脚本.md)
+
 毕业设计：基于gRPC的码垛机器人监控与远程任务管理系统设计与实现。
 
 当前为0.1.0开发版，已完成 S24 原子放箱计数与 S26 报警、遥测查询、订阅首帧、生产统计、仿真故障注入/清除和场景配置加载。仿真完成周期后实际写入侧进度、生产记录、事件和遥测采样，COMMIT 后才确认模型进度；报警与故障接口支持服务端鉴权、幂等回执和审计。订阅接口在鉴权后发送一个权威机器人快照并结束流。S23 预览可用 `--simulation-preview` 保留。当前 30/30 个 RPC 都有业务处理器。Qt 客户端仍只有能力清单和合成曲线，持续订阅、CSV、TLS 与完整断线恢复待后续。真实验证结果见进度记录。
@@ -74,7 +76,7 @@ $env:VCPKG_ROOT = 'D:\graduationProject-deps\vcpkg' # 独立固定baseline check
 
 WSL下可核验或重建相同Qt包：`python3 scripts/fetch-windows-qt.py --verify-only`；首次安装去掉`--verify-only`，默认写D盘独立目录，可用`--base`调整。包URL/大小/SHA-256固定于`config/dependencies/windows-qt-6.8.3.json`；不改旧Qt、全局代理或证书校验。新机器vcpkg需单独克隆官方仓库并checkout manifest中的baseline，示例代理仅对命令进程生效。
 
-PowerShell脚本接受 `-QtRoot`、`-VcpkgRoot`、`-BuildDir`、`-ProgramArgs`，不包含机器固定路径。`windows-msvc-debug` preset使用相同环境变量。Windows缺少依赖时脚本应报错，不能将仅检查语法视为编译通过。发布时仍需后续windeployqt及运行库收集/干净环境验证。
+PowerShell脚本接受 `-QtRoot`、`-VcpkgRoot`、`-BuildDir`、`-ProgramArgs`，不包含机器固定路径。`windows-msvc-x64` preset使用相同环境变量。Windows缺少依赖时脚本应报错，不能将仅检查语法视为编译通过。发布时仍需后续windeployqt及运行库收集/干净环境验证。
 
 ## 测试与排错
 
