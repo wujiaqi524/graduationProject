@@ -8,6 +8,7 @@ class QLabel;
 class QTableWidget;
 class QListWidget;
 class QTimer;
+class QLineSeries;
 class QPushButton;
 namespace palletizing {
 struct CapabilityResult {
@@ -47,6 +48,7 @@ private:
     QTableWidget* alarmsTable_;
     QTableWidget* telemetryTable_;
     QTableWidget* tasksTable_;
+    QLineSeries* trendSeries_;
     QListWidget* features_;
     QPushButton* connect_;
     QPushButton* login_;
