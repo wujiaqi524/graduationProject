@@ -22,7 +22,7 @@ MonitorWindow::MonitorWindow(QString endpoint, QString database, QWidget* parent
     auto* title = new QLabel(QStringLiteral("码垛机器人监控"));
     title->setStyleSheet(QStringLiteral("font-size:24px;font-weight:600;color:#123953"));
     layout->addWidget(title);
-    layout->addWidget(new QLabel(QStringLiteral("本阶段：设备能力查询、SQLite 与图表验证。任务、权限及遥测尚未实现。")));
+    layout->addWidget(new QLabel(QStringLiteral("当前：设备能力查询已接通。服务端已支持任务、遥测、报警、统计和仿真控制，客户端业务页面正在接入。")));
     auto* row = new QHBoxLayout;
     endpoint_ = new QLineEdit(std::move(endpoint)); endpoint_->setObjectName("endpoint");
     connect_ = new QPushButton(QStringLiteral("连接并查询设备"));
