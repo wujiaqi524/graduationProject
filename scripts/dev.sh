@@ -19,5 +19,8 @@ case "$action" in
   probe) shift; exec "$build_dir/bin/capabilities_probe" "$@" ;;
   scenario) shift; exec python3 "$project_dir/tools/scenario_runner/business_scenario.py" \
     --server "$build_dir/bin/palletizing_server" --probe "$build_dir/bin/production_rpc_probe" "$@" ;;
-  *) echo "Usage: bash scripts/dev.sh {configure|build|test|verify|server|client|probe|scenario} [arguments]" >&2; exit 2 ;;
+  stability) shift; exec python3 "$project_dir/tools/stability_experiment.py" \
+    --server "$build_dir/bin/palletizing_server" --probe "$build_dir/bin/production_rpc_probe" \
+    --evidence "$project_dir/evidence/stability" "$@" ;;
+  *) echo "Usage: bash scripts/dev.sh {configure|build|test|verify|server|client|probe|scenario|stability} [arguments]" >&2; exit 2 ;;
 esac
