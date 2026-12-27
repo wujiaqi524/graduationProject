@@ -8,6 +8,7 @@ public:
     AuthResult events(const RpcIdentity&,const v1::QueryEventsRequest&);
     AuthResult production(const RpcIdentity&,const v1::QueryProductionRequest&);
     AuthResult telemetry(const RpcIdentity&,const v1::QueryTelemetryRequest&);
+    AuthResult statistics(const RpcIdentity&,const v1::GetProductionStatisticsRequest&);
 private:AuthManager& auth_;
 };
 }

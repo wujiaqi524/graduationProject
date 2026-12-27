@@ -65,10 +65,11 @@ int main(int argc,char** argv) {
         login.set_username("viewer-one");v1::LoginResponse viewer;RPC(auth,Login,login,viewer,"",Code::OK);
         const std::string tokens[]{adminToken,op.session_token(),viewer.session_token(),""};
         for(int role=0;role<4;++role) {
-            const auto& token=tokens[role];const auto readCode=role==3?Code::UNAUTHENTICATED:Code::UNIMPLEMENTED;
+            const auto& token=tokens[role];
             const auto alarmReadCode=role==3?Code::UNAUTHENTICATED:Code::OK;
             const auto alarmOperateCode=role==3?Code::UNAUTHENTICATED:role==2?Code::PERMISSION_DENIED:Code::INVALID_ARGUMENT;
             const auto telemetryCode=role==3?Code::UNAUTHENTICATED:Code::OK;
+            const auto statisticsCode=role==3?Code::UNAUTHENTICATED:Code::OK;
             const auto adminCode=role==3?Code::UNAUTHENTICATED:role==0?Code::UNIMPLEMENTED:Code::PERMISSION_DENIED;
             {v1::ListRobotsRequest request;v1::ListRobotsResponse reply;RPC(robots,ListRobots,request,reply,token,role==3?Code::UNAUTHENTICATED:Code::OK);}
             {v1::GetRobotSnapshotRequest request;v1::RobotSnapshot reply;RPC(robots,GetRobotSnapshot,request,reply,token,role==3?Code::UNAUTHENTICATED:Code::INVALID_ARGUMENT);}
@@ -88,7 +89,7 @@ int main(int argc,char** argv) {
             {v1::QueryTelemetryRequest request;v1::QueryTelemetryResponse reply;RPC(history,QueryTelemetry,request,reply,token,telemetryCode);}
             {v1::QueryAuditRequest request;v1::QueryAuditResponse reply;RPC(history,QueryAudit,request,reply,token,role==3?Code::UNAUTHENTICATED:Code::OK);}
             {v1::QueryProductionRequest request;v1::QueryProductionResponse reply;RPC(history,QueryProduction,request,reply,token,role==3?Code::UNAUTHENTICATED:Code::OK);}
-            {v1::GetProductionStatisticsRequest request;v1::ProductionStatistics reply;RPC(history,GetProductionStatistics,request,reply,token,readCode);}
+            {v1::GetProductionStatisticsRequest request;v1::ProductionStatistics reply;RPC(history,GetProductionStatistics,request,reply,token,statisticsCode);}
             {v1::LoadScenarioRequest request;v1::MutationResult reply;RPC(simulator,LoadScenario,request,reply,token,adminCode);}
             {v1::InjectFaultRequest request;v1::MutationResult reply;RPC(simulator,InjectFault,request,reply,token,adminCode);}
             {v1::ClearFaultRequest request;v1::MutationResult reply;RPC(simulator,ClearFault,request,reply,token,adminCode);}

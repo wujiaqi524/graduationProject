@@ -106,4 +106,12 @@ AuthResult HistoryCatalog::telemetry(const RpcIdentity& identity,const v1::Query
         return result(response);
     });
 }
+AuthResult HistoryCatalog::statistics(const RpcIdentity& identity,const v1::GetProductionStatisticsRequest& request){
+    return auth_.queryAuthorized(identity,"/palletizing.v1.HistoryService/GetProductionStatistics",[request](QSqlDatabase& db,const v1::UserInfo&,qint64){
+        if(!validHistoryId(request.robot_id(),true)||(request.time().has_from_utc_ms()&&request.time().from_utc_ms()<0)||(request.time().has_to_utc_ms()&&request.time().to_utc_ms()<0)||(request.time().has_from_utc_ms()&&request.time().has_to_utc_ms()&&request.time().from_utc_ms()>request.time().to_utc_ms()))return invalid();
+        QString production="1=1",summary="1=1";QVariantList values,summaryValues;if(!request.robot_id().empty()){production+=" AND robot_id=?";values.push_back(QString::fromStdString(request.robot_id()));summary+=" AND robot_id=?";summaryValues.push_back(QString::fromStdString(request.robot_id()));}
+        if(request.time().has_from_utc_ms()){production+=" AND completed_at_ms>=?";values.push_back(QVariant::fromValue<qlonglong>(request.time().from_utc_ms()));summary+=" AND ended_at_ms>=?";summaryValues.push_back(QVariant::fromValue<qlonglong>(request.time().from_utc_ms()));}if(request.time().has_to_utc_ms()){production+=" AND completed_at_ms<?";values.push_back(QVariant::fromValue<qlonglong>(request.time().to_utc_ms()));summary+=" AND ended_at_ms<?";summaryValues.push_back(QVariant::fromValue<qlonglong>(request.time().to_utc_ms()));}
+        auto p=checkedQuery(db,"SELECT coalesce(sum(box_delta),0) FROM production_records WHERE "+production,values);auto s=checkedQuery(db,"SELECT coalesce(sum(CASE WHEN status='COMPLETED' THEN completed_boxes ELSE 0 END),0),coalesce(sum(CASE WHEN status IN ('CANCELED','FAILED') THEN completed_boxes ELSE 0 END),0),coalesce(sum(completed_pallets),0),count(*),coalesce(sum(effective_run_ms),0),coalesce(sum(natural_elapsed_ms),0) FROM task_summaries WHERE "+summary,summaryValues);if(!p.next()||!s.next())throw DatabaseFailure{};v1::ProductionStatistics stats;stats.set_actual_boxes(p.value(0).toULongLong());stats.set_completed_task_boxes(s.value(0).toULongLong());stats.set_partial_task_boxes(s.value(1).toULongLong());stats.set_completed_pallets(s.value(2).toULongLong());stats.set_terminal_tasks(s.value(3).toULongLong());stats.set_task_effective_run_ms(s.value(4).toULongLong());stats.set_task_natural_elapsed_ms(s.value(5).toULongLong());return result(stats);
+    });
+}
 }

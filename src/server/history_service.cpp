@@ -16,5 +16,5 @@ grpc::Status HistoryService::QueryAudit(grpc::ServerContext* c,const v1::QueryAu
 grpc::Status HistoryService::QueryEvents(grpc::ServerContext* c,const v1::QueryEventsRequest* q,v1::QueryEventsResponse* r){return invoke(c,r,[&](const RpcIdentity& id){return catalog_.events(id,*q);});}
 grpc::Status HistoryService::QueryProduction(grpc::ServerContext* c,const v1::QueryProductionRequest* q,v1::QueryProductionResponse* r){return invoke(c,r,[&](const RpcIdentity& id){return catalog_.production(id,*q);});}
 grpc::Status HistoryService::QueryTelemetry(grpc::ServerContext* c,const v1::QueryTelemetryRequest* q,v1::QueryTelemetryResponse* r){return invoke(c,r,[&](const RpcIdentity& id){return catalog_.telemetry(id,*q);});}
-grpc::Status HistoryService::GetProductionStatistics(grpc::ServerContext* c,const v1::GetProductionStatisticsRequest*,v1::ProductionStatistics*){return guardedUnavailable(auth_,c,"/palletizing.v1.HistoryService/GetProductionStatistics");}
+grpc::Status HistoryService::GetProductionStatistics(grpc::ServerContext* c,const v1::GetProductionStatisticsRequest* q,v1::ProductionStatistics* r){return invoke(c,r,[&](const RpcIdentity& id){return catalog_.statistics(id,*q);});}
 }
