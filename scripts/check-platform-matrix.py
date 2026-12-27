@@ -9,7 +9,7 @@ required = ["CMakeLists.txt", "CMakePresets.json", "packaging/package.sh", "pack
 missing = [path for path in required if not (ROOT / path).is_file()]
 presets = json.loads((ROOT / "CMakePresets.json").read_text(encoding="utf-8")) if not missing else {}
 names = {item["name"] for item in presets.get("configurePresets", [])}
-expected = {"linux-arm64", "linux-x86_64", "windows-msvc-x64"}
+expected = {"linux-arm64", "linux-x86_64", "linux-x86_64-cross", "windows-msvc-x64"}
 missing_presets = sorted(expected - names)
 if missing or missing_presets:
     print(json.dumps({"ok": False, "missing": missing, "missing_presets": missing_presets}, ensure_ascii=False))
