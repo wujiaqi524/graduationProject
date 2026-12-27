@@ -1,0 +1,13 @@
+{
+  "platform": "Linux ARM64",
+  "build_directory": "build/linux-arm64",
+  "command": "bash packaging/package.sh build/linux-arm64 dist/arm64-palletizing-monitor",
+  "status": "passed",
+  "file_count": 14,
+  "contains_client": true,
+  "contains_server": true,
+  "contains_examples": true,
+  "contains_migrations": true,
+  "forbidden_runtime_artifacts": false,
+  "forbidden_runtime_artifacts_checked": ["database", "key", "jsonl log", "token"]
+}
