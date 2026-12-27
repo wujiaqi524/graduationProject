@@ -31,7 +31,11 @@ bash scripts/dev.sh server
 bash scripts/dev.sh client
 # 终端3；独立命令行查询
 bash scripts/dev.sh probe --robot-id robot-001
+# 无 GUI 业务闭环演示，使用临时数据库并输出 evidence/production-rpc.json
+bash scripts/dev.sh scenario
 ```
+
+`scenario` 会在隔离的临时目录中完成管理员登录、配方和任务创建、启动/暂停/继续/取消、真实放箱计数、服务端强制重启恢复以及 SQLite 历史核对。成功时输出一行 JSON 摘要，不会修改 `runtime/` 下的开发数据库。
 
 覆盖依赖目录：`GRADUATION_DEPS=/path/to/sysroot`；覆盖编译并行度：`GRADUATION_JOBS=2`。`dev.sh configure`、`build`、`test` 可分开执行。环境变量仅在脚本进程/当前shell生效，不修改全局配置。
 

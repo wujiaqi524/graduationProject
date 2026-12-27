@@ -17,5 +17,7 @@ case "$action" in
   server) shift; cd "$project_dir"; exec "$build_dir/bin/palletizing_server" "$@" ;;
   client) shift; cd "$project_dir"; exec "$build_dir/bin/palletizing_client" "$@" ;;
   probe) shift; exec "$build_dir/bin/capabilities_probe" "$@" ;;
-  *) echo "Usage: bash scripts/dev.sh {configure|build|test|verify|server|client|probe} [arguments]" >&2; exit 2 ;;
+  scenario) shift; exec python3 "$project_dir/tools/scenario_runner/business_scenario.py" \
+    --server "$build_dir/bin/palletizing_server" --probe "$build_dir/bin/production_rpc_probe" "$@" ;;
+  *) echo "Usage: bash scripts/dev.sh {configure|build|test|verify|server|client|probe|scenario} [arguments]" >&2; exit 2 ;;
 esac
