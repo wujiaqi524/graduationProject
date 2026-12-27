@@ -6,18 +6,21 @@
     {"name": "linux-arm64", "inherits": "linux-base", "cacheVariables": {"CMAKE_PREFIX_PATH": "$env{GRADUATION_DEPS}/usr"}},
     {"name": "linux-x86_64", "inherits": "linux-base", "cacheVariables": {"CMAKE_PREFIX_PATH": "$env{GRADUATION_DEPS}/usr"}},
     {"name": "linux-x86_64-cross", "inherits": "linux-base", "cacheVariables": {"CMAKE_TOOLCHAIN_FILE": "${sourceDir}/cmake/toolchains/linux-x86_64-cross.cmake", "PALLETIZING_X86_SYSROOT": "$env{PALLETIZING_X86_SYSROOT}", "CMAKE_PREFIX_PATH": "$env{PALLETIZING_X86_SYSROOT}/usr"}},
-    {"name": "windows-msvc-x64", "inherits": "linux-base", "binaryDir": "${sourceDir}/build/windows-msvc-debug", "cacheVariables": {"CMAKE_TOOLCHAIN_FILE": "$env{VCPKG_ROOT}/scripts/buildsystems/vcpkg.cmake", "VCPKG_TARGET_TRIPLET": "x64-windows", "CMAKE_PREFIX_PATH": "$env{QT_MSVC_ROOT}", "CMAKE_GENERATOR_PLATFORM": "x64"}}
+    {"name": "windows-msvc-x64", "inherits": "linux-base", "binaryDir": "${sourceDir}/build/windows-msvc-debug", "cacheVariables": {"CMAKE_TOOLCHAIN_FILE": "$env{VCPKG_ROOT}/scripts/buildsystems/vcpkg.cmake", "VCPKG_TARGET_TRIPLET": "x64-windows", "CMAKE_PREFIX_PATH": "$env{QT_MSVC_ROOT}", "CMAKE_GENERATOR_PLATFORM": "x64"}},
+    {"name": "windows-msvc-arm64", "inherits": "linux-base", "binaryDir": "${sourceDir}/build/windows-msvc-arm64-debug", "cacheVariables": {"CMAKE_TOOLCHAIN_FILE": "$env{VCPKG_ROOT}/scripts/buildsystems/vcpkg.cmake", "VCPKG_TARGET_TRIPLET": "arm64-windows", "CMAKE_PREFIX_PATH": "$env{QT_MSVC_ARM64_ROOT}", "CMAKE_GENERATOR_PLATFORM": "ARM64"}}
   ],
   "buildPresets": [
     {"name": "linux-arm64", "configurePreset": "linux-arm64", "jobs": 2},
     {"name": "linux-x86_64", "configurePreset": "linux-x86_64", "jobs": 2},
     {"name": "linux-x86_64-cross", "configurePreset": "linux-x86_64-cross", "jobs": 2},
-    {"name": "windows-msvc-x64", "configurePreset": "windows-msvc-x64", "jobs": 2}
+    {"name": "windows-msvc-x64", "configurePreset": "windows-msvc-x64", "jobs": 2},
+    {"name": "windows-msvc-arm64", "configurePreset": "windows-msvc-arm64", "jobs": 2}
   ],
   "testPresets": [
     {"name": "linux-arm64", "configurePreset": "linux-arm64", "output": {"outputOnFailure": true}},
     {"name": "linux-x86_64", "configurePreset": "linux-x86_64", "output": {"outputOnFailure": true}},
     {"name": "linux-x86_64-cross", "configurePreset": "linux-x86_64-cross", "output": {"outputOnFailure": true}},
-    {"name": "windows-msvc-x64", "configurePreset": "windows-msvc-x64", "output": {"outputOnFailure": true}}
+    {"name": "windows-msvc-x64", "configurePreset": "windows-msvc-x64", "output": {"outputOnFailure": true}},
+    {"name": "windows-msvc-arm64", "configurePreset": "windows-msvc-arm64", "output": {"outputOnFailure": true}}
   ]
 }

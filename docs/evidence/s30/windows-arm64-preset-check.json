@@ -1,0 +1,8 @@
+{
+  "preset": "windows-msvc-arm64",
+  "matrix_check": "passed",
+  "triplet": "arm64-windows",
+  "required_environment": ["Visual Studio ARM64 tools", "ARM64 Qt6", "vcpkg arm64-windows dependencies"],
+  "native_build": "not run",
+  "reason": "Current environment is Linux ARM64 and has no Windows ARM64 toolchain"
+}
