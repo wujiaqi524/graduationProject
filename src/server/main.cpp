@@ -127,7 +127,8 @@ int main(int argc, char** argv) {
     palletizing::ProtectedAlarmService alarmService(authentication,alarmCatalog);
     palletizing::HistoryCatalog historyCatalog(authentication);
     palletizing::HistoryService historyService(historyCatalog,authentication);
-    palletizing::ProtectedSimulatorService simulatorService(authentication);
+    palletizing::SimulatorCatalog simulatorCatalog(authentication);
+    palletizing::ProtectedSimulatorService simulatorService(authentication,simulatorCatalog);
     grpc::ServerBuilder builder;
     builder.SetSyncServerOption(grpc::ServerBuilder::NUM_CQS, 1);
     builder.SetSyncServerOption(grpc::ServerBuilder::MIN_POLLERS, 1);

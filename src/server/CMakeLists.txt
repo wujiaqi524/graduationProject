@@ -1,7 +1,7 @@
 find_package(OpenSSL REQUIRED COMPONENTS Crypto)
 add_library(palletizing_server_runtime runtime_config.cpp structured_logger.cpp database_executor.cpp robot_configuration.cpp)
 target_link_libraries(palletizing_server_runtime PUBLIC palletizing_common Threads::Threads palletizing_simulator)
-add_library(palletizing_auth auth_crypto.cpp auth_manager.cpp auth_services.cpp alarm_catalog.cpp)
+add_library(palletizing_auth auth_crypto.cpp auth_manager.cpp auth_services.cpp alarm_catalog.cpp simulator_catalog.cpp)
 target_link_libraries(palletizing_auth PUBLIC palletizing_server_runtime palletizing_proto palletizing_domain OpenSSL::Crypto)
 if(UNIX AND CMAKE_LIBRARY_ARCHITECTURE AND EXISTS "${OPENSSL_INCLUDE_DIR}/${CMAKE_LIBRARY_ARCHITECTURE}/openssl/opensslconf.h")
   target_include_directories(palletizing_auth SYSTEM PRIVATE "${OPENSSL_INCLUDE_DIR}/${CMAKE_LIBRARY_ARCHITECTURE}")
