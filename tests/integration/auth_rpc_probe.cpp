@@ -71,7 +71,7 @@ int main(int argc,char** argv) {
             const auto telemetryCode=role==3?Code::UNAUTHENTICATED:Code::OK;
             const auto statisticsCode=role==3?Code::UNAUTHENTICATED:Code::OK;
             const auto faultCode=role==3?Code::UNAUTHENTICATED:role==0?Code::INVALID_ARGUMENT:Code::PERMISSION_DENIED;
-            const auto adminCode=role==3?Code::UNAUTHENTICATED:role==0?Code::UNIMPLEMENTED:Code::PERMISSION_DENIED;
+            const auto scenarioCode=faultCode;
             {v1::ListRobotsRequest request;v1::ListRobotsResponse reply;RPC(robots,ListRobots,request,reply,token,role==3?Code::UNAUTHENTICATED:Code::OK);}
             {v1::GetRobotSnapshotRequest request;v1::RobotSnapshot reply;RPC(robots,GetRobotSnapshot,request,reply,token,role==3?Code::UNAUTHENTICATED:Code::INVALID_ARGUMENT);}
             {v1::UpdateRobotMetadataRequest request;v1::UpdateRobotMetadataResponse reply;RPC(robots,UpdateRobotMetadata,request,reply,token,role==3?Code::UNAUTHENTICATED:role==0?Code::INVALID_ARGUMENT:Code::PERMISSION_DENIED);}
@@ -91,7 +91,7 @@ int main(int argc,char** argv) {
             {v1::QueryAuditRequest request;v1::QueryAuditResponse reply;RPC(history,QueryAudit,request,reply,token,role==3?Code::UNAUTHENTICATED:Code::OK);}
             {v1::QueryProductionRequest request;v1::QueryProductionResponse reply;RPC(history,QueryProduction,request,reply,token,role==3?Code::UNAUTHENTICATED:Code::OK);}
             {v1::GetProductionStatisticsRequest request;v1::ProductionStatistics reply;RPC(history,GetProductionStatistics,request,reply,token,statisticsCode);}
-            {v1::LoadScenarioRequest request;v1::MutationResult reply;RPC(simulator,LoadScenario,request,reply,token,adminCode);}
+            {v1::LoadScenarioRequest request;v1::MutationResult reply;RPC(simulator,LoadScenario,request,reply,token,scenarioCode);}
             {v1::InjectFaultRequest request;v1::MutationResult reply;RPC(simulator,InjectFault,request,reply,token,faultCode);}
             {v1::ClearFaultRequest request;v1::MutationResult reply;RPC(simulator,ClearFault,request,reply,token,faultCode);}
             {

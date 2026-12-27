@@ -47,6 +47,7 @@ grpc::Status UserService::UpdateUser(grpc::ServerContext* context,const v1::Upda
 }
 grpc::Status ProtectedAlarmService::ListAlarms(grpc::ServerContext* context,const v1::ListAlarmsRequest* request,v1::ListAlarmsResponse* reply){return alarmAuthenticated(context,reply,[&](const RpcIdentity& id){return catalog_.list(id,*request);});}
 grpc::Status ProtectedAlarmService::AcknowledgeAlarm(grpc::ServerContext* context,const v1::AcknowledgeAlarmRequest* request,v1::AcknowledgeAlarmResponse* reply){return alarmAuthenticated(context,reply,[&](const RpcIdentity& id){return catalog_.acknowledge(id,*request);},request->context().request_id());}
+grpc::Status ProtectedSimulatorService::LoadScenario(grpc::ServerContext* context,const v1::LoadScenarioRequest* request,v1::MutationResult* reply){return alarmAuthenticated(context,reply,[&](const RpcIdentity& id){return catalog_.load(id,*request);},request->context().request_id());}
 grpc::Status ProtectedSimulatorService::InjectFault(grpc::ServerContext* context,const v1::InjectFaultRequest* request,v1::MutationResult* reply){return alarmAuthenticated(context,reply,[&](const RpcIdentity& id){return catalog_.inject(id,*request);},request->context().request_id());}
 grpc::Status ProtectedSimulatorService::ClearFault(grpc::ServerContext* context,const v1::ClearFaultRequest* request,v1::MutationResult* reply){return alarmAuthenticated(context,reply,[&](const RpcIdentity& id){return catalog_.clear(id,*request);},request->context().request_id());}
 }

@@ -31,7 +31,7 @@ private: AuthManager& auth_; AlarmCatalog& catalog_;
 class ProtectedSimulatorService final : public v1::SimulatorService::Service {
 public:
     ProtectedSimulatorService(AuthManager& auth,SimulatorCatalog& catalog):auth_(auth),catalog_(catalog){}
-    grpc::Status LoadScenario(grpc::ServerContext* context,const v1::LoadScenarioRequest*,v1::MutationResult*) override {return guardedUnavailable(auth_,context,"/palletizing.v1.SimulatorService/LoadScenario");}
+    grpc::Status LoadScenario(grpc::ServerContext*,const v1::LoadScenarioRequest*,v1::MutationResult*) override;
     grpc::Status InjectFault(grpc::ServerContext*,const v1::InjectFaultRequest*,v1::MutationResult*) override;
     grpc::Status ClearFault(grpc::ServerContext*,const v1::ClearFaultRequest*,v1::MutationResult*) override;
 private: AuthManager& auth_; SimulatorCatalog& catalog_;
