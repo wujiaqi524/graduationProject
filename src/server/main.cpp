@@ -20,6 +20,7 @@
 #include <iostream>
 #include <thread>
 #include <limits>
+#include "platform_config.h"
 namespace {
 volatile std::sig_atomic_t stopping = 0;
 void requestStop(int) { stopping = 1; }
@@ -148,12 +149,12 @@ int main(int argc, char** argv) {
     std::signal(SIGINT, requestStop); std::signal(SIGTERM, requestStop);
     const auto endpoint = QStringLiteral("127.0.0.1:%1").arg(selectedPort);
     const auto metadata = database.startupResult().value.toMap();
-    if (!logger.write("info","server_ready",{{"endpoint",endpoint},{"schema_version",metadata["schema_version"].toInt()},{"robot_count",catalog.size()}})) {
+    if (!logger.write("info","server_ready",{{"endpoint",endpoint},{"schema_version",metadata["schema_version"].toInt()},{"robot_count",catalog.size()},{"platform_os",PALLETIZING_PLATFORM_OS},{"platform_arch",PALLETIZING_PLATFORM_ARCH},{"pointer_bits",PALLETIZING_PLATFORM_POINTER_BITS}})) {
         server->Shutdown(); return fail("LOG_FAILURE", "Cannot write readiness record", 3);
     }
     const QJsonObject ready{{"event","server_ready"},{"endpoint",endpoint},{"version",palletizing::kServerVersion},
                             {"robots",catalog.size()},{"simulation_commit_placements",config.simulationCommitPlacements},{"auth_initialized",initialized},{"database",config.databasePath},{"log_file",config.logPath},
-                            {"schema_version",metadata["schema_version"].toInt()},{"journal_mode",metadata["journal_mode"].toString()}};
+                            {"schema_version",metadata["schema_version"].toInt()},{"journal_mode",metadata["journal_mode"].toString()},{"platform_os",PALLETIZING_PLATFORM_OS},{"platform_arch",PALLETIZING_PLATFORM_ARCH},{"pointer_bits",PALLETIZING_PLATFORM_POINTER_BITS}};
     std::cout << QJsonDocument(ready).toJson(QJsonDocument::Compact).constData() << std::endl;
     const auto started = std::chrono::steady_clock::now();
     auto nextTick=started;bool simulationFault=false;
