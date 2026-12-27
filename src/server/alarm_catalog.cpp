@@ -20,15 +20,19 @@ v1::Alarm row(QSqlQuery& q){
 bool validAlarmId(const std::string& id){return validHistoryId(id,false);}
 }
 AuthResult AlarmCatalog::list(const RpcIdentity& identity,const v1::ListAlarmsRequest& request){
-    return auth_.queryAuthorized(identity,"/palletizing.v1.AlarmService/ListAlarms",[request](QSqlDatabase& db,const v1::UserInfo&,qint64){
-        if(!validHistoryFilter(request.filter())||!validHistoryId(request.filter().robot_id())||request.filter().page().page_size()>200||!request.filter().page().page_token().empty())return failure(Code::INVALID_ARGUMENT,v1::BUSINESS_CODE_INVALID_ARGUMENT,"Invalid alarm filters");
+    return auth_.queryAuthorized(identity,"/palletizing.v1.AlarmService/ListAlarms",[this,request](QSqlDatabase& db,const v1::UserInfo& principal,qint64){
+        if(!validHistoryFilter(request.filter())||!validHistoryId(request.filter().robot_id())||request.filter().page().page_size()>200)return failure(Code::INVALID_ARGUMENT,v1::BUSINESS_CODE_INVALID_ARGUMENT,"Invalid alarm filters");
+        const int size=request.filter().page().page_size()==0?50:int(request.filter().page().page_size());
+        const auto binding=historyFilterBinding(request.filter(),QString::number(request.has_active()?int(request.active()):-1)+QString::number(request.has_acknowledged()?int(request.acknowledged()):-1));
+        qint64 offset=0;
+        if(!request.filter().page().page_token().empty()) { QJsonObject cursor; if(!auth_.decodeCursor(request.filter().page().page_token(),&cursor)||cursor["scope"]!="alarms:v1"||cursor["actor"]!=QString::fromStdString(principal.user_id())||cursor["size"].toInt()!=size||cursor["binding"].toString()!=binding||!cursor["offset"].isString()) return failure(Code::INVALID_ARGUMENT,v1::BUSINESS_CODE_INVALID_ARGUMENT,"Invalid alarm cursor"); bool ok=false;offset=cursor["offset"].toString().toLongLong(&ok);if(!ok||offset<0||offset>std::numeric_limits<qint64>::max()-size)return failure(Code::INVALID_ARGUMENT,v1::BUSINESS_CODE_INVALID_ARGUMENT,"Invalid alarm cursor"); }
         QString condition="1=1";QVariantList values;if(!request.filter().robot_id().empty()){condition+=" AND robot_id=?";values.push_back(QString::fromStdString(request.filter().robot_id()));}
         if(request.filter().time().has_from_utc_ms()){condition+=" AND occurred_at_ms>=?";values.push_back(QVariant::fromValue<qlonglong>(request.filter().time().from_utc_ms()));}
         if(request.filter().time().has_to_utc_ms()){condition+=" AND occurred_at_ms<?";values.push_back(QVariant::fromValue<qlonglong>(request.filter().time().to_utc_ms()));}
         if(request.has_active()) condition+=request.active()?" AND recovered_at_ms IS NULL":" AND recovered_at_ms IS NOT NULL";
         if(request.has_acknowledged()) condition+=request.acknowledged()?" AND acknowledged_at_ms IS NOT NULL":" AND acknowledged_at_ms IS NULL";
-        const int size=request.filter().page().page_size()==0?50:int(request.filter().page().page_size());values.push_back(size+1);auto q=checkedQuery(db,"SELECT alarm_id,robot_id,coalesce(task_id,''),code,severity,blocking,occurred_at_ms,acknowledged_at_ms,coalesce(acknowledged_by,''),version,recovered_at_ms FROM alarms WHERE "+condition+" ORDER BY occurred_at_ms DESC,alarm_id DESC LIMIT ?",values);
-        v1::ListAlarmsResponse result;while(q.next()){if(result.alarms_size()==size){result.mutable_page()->set_next_page_token("unsupported");break;}if(q.value(6).toLongLong()<0||q.value(9).toLongLong()<1)return failure(Code::DATA_LOSS,v1::BUSINESS_CODE_STORAGE_FAILURE,"Stored alarm is invalid");*result.add_alarms()=row(q);}return encoded(result);
+        values.push_back(size+1);values.push_back(offset);auto q=checkedQuery(db,"SELECT alarm_id,robot_id,coalesce(task_id,''),code,severity,blocking,occurred_at_ms,acknowledged_at_ms,coalesce(acknowledged_by,''),version,recovered_at_ms FROM alarms WHERE "+condition+" ORDER BY occurred_at_ms DESC,alarm_id DESC LIMIT ? OFFSET ?",values);
+        v1::ListAlarmsResponse result;bool more=false;while(q.next()){if(result.alarms_size()==size){more=true;break;}if(q.value(6).toLongLong()<0||q.value(9).toLongLong()<1)return failure(Code::DATA_LOSS,v1::BUSINESS_CODE_STORAGE_FAILURE,"Stored alarm is invalid");*result.add_alarms()=row(q);}if(more)result.mutable_page()->set_next_page_token(auth_.signCursor({{"scope","alarms:v1"},{"actor",QString::fromStdString(principal.user_id())},{"size",size},{"binding",binding},{"offset",QString::number(offset+size)}}));return encoded(result);
     });
 }
 AuthResult AlarmCatalog::acknowledge(const RpcIdentity& identity,const v1::AcknowledgeAlarmRequest& request){
