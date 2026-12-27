@@ -95,9 +95,10 @@ int main(int argc,char** argv) {
             {
                 grpc::ClientContext context;context.set_deadline(std::chrono::system_clock::now()+std::chrono::seconds(2));
                 if(!token.empty())context.AddMetadata("authorization","Bearer "+token);
-                v1::SubscribeRobotRequest request;v1::RobotStreamMessage frame;
-                auto stream=robots->SubscribeRobot(&context,request);require(!stream->Read(&frame),"Unimplemented stream emitted a frame");
-                require(stream->Finish().error_code()==readCode,"Subscription authentication policy differs");
+                v1::SubscribeRobotRequest request;request.set_robot_id("robot-001");v1::RobotStreamMessage frame;
+                auto stream=robots->SubscribeRobot(&context,request);const bool got=stream->Read(&frame);const auto status=stream->Finish();
+                if(role==3)require(!got&&status.error_code()==Code::UNAUTHENTICATED,"Subscription authentication policy differs");
+                else if(!(got&&frame.has_snapshot()&&status.error_code()==Code::OK))throw std::runtime_error("Subscription failed got="+std::to_string(got)+" code="+std::to_string(status.error_code())+" message="+status.error_message());
             }
             v1::CreateUserResponse forbidden;RPC(users,CreateUser,create,forbidden,token,role==0?Code::OK:role==3?Code::UNAUTHENTICATED:Code::PERMISSION_DENIED);
             v1::ListUsersRequest list;v1::ListUsersResponse listed;RPC(users,ListUsers,list,listed,token,role==0?Code::OK:role==3?Code::UNAUTHENTICATED:Code::PERMISSION_DENIED);

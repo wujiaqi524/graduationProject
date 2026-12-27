@@ -28,5 +28,13 @@ grpc::Status RobotService::UpdateRobotMetadata(grpc::ServerContext* context,cons
     return invoke(context,response,[&](const RpcIdentity& identity){return catalog_.update(identity,*request);},request->context().request_id());
 }
 grpc::Status RobotService::GetRobotSnapshot(grpc::ServerContext* context,const v1::GetRobotSnapshotRequest* request,v1::RobotSnapshot* response) {return invoke(context,response,[&](const RpcIdentity& identity){return simulation_.snapshot(identity,*request);});}
-grpc::Status RobotService::SubscribeRobot(grpc::ServerContext* context,const v1::SubscribeRobotRequest*,grpc::ServerWriter<v1::RobotStreamMessage>*) {return guardedUnavailable(auth_,context,"/palletizing.v1.RobotService/SubscribeRobot");}
+grpc::Status RobotService::SubscribeRobot(grpc::ServerContext* context,const v1::SubscribeRobotRequest* request,grpc::ServerWriter<v1::RobotStreamMessage>* writer) {
+    try { RpcIdentity identity;const auto parsed=identityFromContext(context,&identity);if(!parsed.ok())return finishAuth(context,parsed);
+        v1::GetRobotSnapshotRequest snapshotRequest;snapshotRequest.set_robot_id(request->robot_id());const auto result=simulation_.snapshot(identity,snapshotRequest);if(!result.ok())return finishAuth(context,result);
+        v1::RobotSnapshot snapshot;if(!snapshot.ParseFromArray(result.payload.constData(),int(result.payload.size())))return finishAuth(context,unexpected());
+        v1::RobotStreamMessage boundary;*boundary.mutable_snapshot()->mutable_snapshot()=snapshot;boundary.mutable_snapshot()->set_event_cursor(snapshot.event_seq());boundary.mutable_snapshot()->set_replay_from_exclusive(request->last_event_seq());
+        if(!writer->Write(boundary)) return grpc::Status::OK;
+        return grpc::Status::OK;
+    } catch(...) {return finishAuth(context,unexpected());}
+}
 }
