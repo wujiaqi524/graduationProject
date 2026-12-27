@@ -35,7 +35,8 @@ MonitorWindow::MonitorWindow(QString endpoint, QString database, QWidget* parent
     password_ = new QLineEdit; password_->setPlaceholderText(QStringLiteral("密码")); password_->setEchoMode(QLineEdit::Password); password_->setObjectName("password");
     login_ = new QPushButton(QStringLiteral("登录并读取状态")); login_->setObjectName("login");
     alarms_ = new QPushButton(QStringLiteral("刷新报警")); alarms_->setObjectName("alarms"); alarms_->setEnabled(false);
-    authRow->addWidget(new QLabel(QStringLiteral("账号"))); authRow->addWidget(username_); authRow->addWidget(password_); authRow->addWidget(login_); authRow->addWidget(alarms_); layout->addLayout(authRow);
+    telemetry_ = new QPushButton(QStringLiteral("刷新遥测统计")); telemetry_->setObjectName("telemetry"); telemetry_->setEnabled(false);
+    authRow->addWidget(new QLabel(QStringLiteral("账号"))); authRow->addWidget(username_); authRow->addWidget(password_); authRow->addWidget(login_); authRow->addWidget(alarms_); authRow->addWidget(telemetry_); layout->addLayout(authRow);
     status_ = new QLabel(QStringLiteral("未连接")); status_->setObjectName("connectionStatus");
     version_ = new QLabel(QStringLiteral("服务端版本：—")); version_->setObjectName("serverVersion");
     layout->addWidget(status_); layout->addWidget(version_);
@@ -56,6 +57,7 @@ MonitorWindow::MonitorWindow(QString endpoint, QString database, QWidget* parent
     connect(connect_, &QPushButton::clicked, this, &MonitorWindow::connectToServer);
     connect(login_, &QPushButton::clicked, this, &MonitorWindow::login);
     connect(alarms_, &QPushButton::clicked, this, &MonitorWindow::refreshAlarms);
+    connect(telemetry_, &QPushButton::clicked, this, &MonitorWindow::refreshTelemetry);
     connect(&watcher_, &QFutureWatcher<CapabilityResult>::finished, this, [this] {
         const auto result = watcher_.result();
         connect_->setEnabled(true); endpoint_->setEnabled(true);
@@ -88,13 +90,14 @@ MonitorWindow::MonitorWindow(QString endpoint, QString database, QWidget* parent
     connect(&loginWatcher_, &QFutureWatcher<LoginResult>::finished, this, [this] {
         login_->setEnabled(true); const auto result=loginWatcher_.result();
         if(!result.ok){status_->setText(QStringLiteral("登录失败：")+result.error);return;}
-        sessionToken_=QString::fromStdString(result.response.session_token());alarms_->setEnabled(true);
+        sessionToken_=QString::fromStdString(result.response.session_token());alarms_->setEnabled(true);telemetry_->setEnabled(true);
         const auto& s=result.snapshot;status_->setText(QStringLiteral("已登录 %1 · %2 · 状态 %3 · 速度 %4 mm/s · 采样 %5")
             .arg(username_->text()).arg(QString::fromStdString(s.robot().robot_id())).arg(int(s.state())).arg(s.speed_mm_per_s(),0,'f',1).arg(s.sample_seq()));
     });
     connect(&alarmWatcher_, &QFutureWatcher<AlarmResult>::finished, this, [this] { alarms_->setEnabled(true);const auto result=alarmWatcher_.result();if(!result.ok){status_->setText(QStringLiteral("报警查询失败：")+result.error);return;}status_->setText(QStringLiteral("已登录 %1 · 活动报警 %2 条").arg(username_->text()).arg(result.response.alarms_size())); });
+    connect(&telemetryWatcher_, &QFutureWatcher<TelemetryResult>::finished, this, [this] { telemetry_->setEnabled(true);const auto result=telemetryWatcher_.result();if(!result.ok){status_->setText(QStringLiteral("遥测查询失败：")+result.error);return;}status_->setText(QStringLiteral("遥测 %1 条 · 实际箱数 %2 · 完成任务箱数 %3").arg(result.telemetry.samples_size()).arg(result.statistics.actual_boxes()).arg(result.statistics.completed_task_boxes())); });
 }
-MonitorWindow::~MonitorWindow() { watcher_.waitForFinished(); loginWatcher_.waitForFinished(); alarmWatcher_.waitForFinished(); }
+MonitorWindow::~MonitorWindow() { watcher_.waitForFinished(); loginWatcher_.waitForFinished(); alarmWatcher_.waitForFinished(); telemetryWatcher_.waitForFinished(); }
 void MonitorWindow::connectToServer() {
     if (watcher_.isRunning()) return;
     const auto endpoint = endpoint_->text().trimmed().toStdString();
@@ -128,6 +131,12 @@ void MonitorWindow::refreshAlarms() {
     const auto endpoint=endpoint_->text().trimmed().toStdString(),token=sessionToken_.toStdString();
     alarms_->setEnabled(false);
     alarmWatcher_.setFuture(QtConcurrent::run([endpoint,token]{AlarmResult result;auto stub=v1::AlarmService::NewStub(grpc::CreateChannel(endpoint,grpc::InsecureChannelCredentials()));grpc::ClientContext context;context.set_deadline(std::chrono::system_clock::now()+std::chrono::seconds(3));context.AddMetadata("authorization","Bearer "+token);v1::ListAlarmsRequest request;request.mutable_filter()->mutable_page()->set_page_size(50);const auto status=stub->ListAlarms(&context,request,&result.response);result.ok=status.ok();if(!status.ok())result.error=QString::fromStdString(status.error_message());return result;}));
+}
+void MonitorWindow::refreshTelemetry() {
+    if(telemetryWatcher_.isRunning()||sessionToken_.isEmpty()||robots_->rowCount()==0) return;
+    const auto endpoint=endpoint_->text().trimmed().toStdString(),token=sessionToken_.toStdString(),robot=robots_->item(0,0)->text().toStdString();
+    telemetry_->setEnabled(false);
+    telemetryWatcher_.setFuture(QtConcurrent::run([endpoint,token,robot]{TelemetryResult result;auto stub=v1::HistoryService::NewStub(grpc::CreateChannel(endpoint,grpc::InsecureChannelCredentials()));grpc::ClientContext context;context.set_deadline(std::chrono::system_clock::now()+std::chrono::seconds(3));context.AddMetadata("authorization","Bearer "+token);v1::QueryTelemetryRequest telemetryRequest;telemetryRequest.mutable_filter()->set_robot_id(robot);telemetryRequest.mutable_filter()->mutable_page()->set_page_size(1);auto status=stub->QueryTelemetry(&context,telemetryRequest,&result.telemetry);if(!status.ok()){result.error=QString::fromStdString(status.error_message());return result;}grpc::ClientContext statsContext;statsContext.set_deadline(std::chrono::system_clock::now()+std::chrono::seconds(3));statsContext.AddMetadata("authorization","Bearer "+token);v1::GetProductionStatisticsRequest statsRequest;statsRequest.set_robot_id(robot);status=stub->GetProductionStatistics(&statsContext,statsRequest,&result.statistics);result.ok=status.ok();if(!status.ok())result.error=QString::fromStdString(status.error_message());return result;}));
 }
 bool MonitorWindow::hasDisplayedCapabilities() const {
     if (robots_->rowCount() == 0 || features_->count() == 0 || !version_->text().contains(QStringLiteral("协议 v1"))) return false;

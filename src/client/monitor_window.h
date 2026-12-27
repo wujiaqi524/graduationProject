@@ -16,6 +16,7 @@ struct CapabilityResult {
 };
 struct LoginResult { bool ok=false; QString error; v1::LoginResponse response; v1::RobotSnapshot snapshot; };
 struct AlarmResult { bool ok=false; QString error; v1::ListAlarmsResponse response; };
+struct TelemetryResult { bool ok=false; QString error; v1::QueryTelemetryResponse telemetry; v1::ProductionStatistics statistics; };
 class MonitorWindow : public QMainWindow {
     Q_OBJECT
 public:
@@ -24,6 +25,7 @@ public:
     void connectToServer();
     void login();
     void refreshAlarms();
+    void refreshTelemetry();
     bool hasDisplayedCapabilities() const;
 signals:
     void connectionFinished(bool ok);
@@ -39,9 +41,11 @@ private:
     QPushButton* connect_;
     QPushButton* login_;
     QPushButton* alarms_;
+    QPushButton* telemetry_;
     QString sessionToken_;
     QFutureWatcher<CapabilityResult> watcher_;
     QFutureWatcher<LoginResult> loginWatcher_;
     QFutureWatcher<AlarmResult> alarmWatcher_;
+    QFutureWatcher<TelemetryResult> telemetryWatcher_;
 };
 }
