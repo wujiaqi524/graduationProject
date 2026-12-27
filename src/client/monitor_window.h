@@ -20,6 +20,7 @@ struct AlarmResult { bool ok=false; QString error; v1::ListAlarmsResponse respon
 struct TelemetryResult { bool ok=false; QString error; v1::QueryTelemetryResponse telemetry; v1::ProductionStatistics statistics; };
 struct SubscriptionResult { bool ok=false; QString error; v1::RobotStreamMessage message; };
 struct ExportResult { bool ok=false; QString error; int rows=0; QString path; };
+struct TaskListResult { bool ok=false; QString error; v1::ListTasksResponse response; };
 class MonitorWindow : public QMainWindow {
     Q_OBJECT
 public:
@@ -31,6 +32,7 @@ public:
     void refreshTelemetry();
     void subscribeSnapshot();
     void exportProduction();
+    void refreshTasks();
     bool hasDisplayedCapabilities() const;
 signals:
     void connectionFinished(bool ok);
@@ -44,6 +46,7 @@ private:
     QTableWidget* robots_;
     QTableWidget* alarmsTable_;
     QTableWidget* telemetryTable_;
+    QTableWidget* tasksTable_;
     QListWidget* features_;
     QPushButton* connect_;
     QPushButton* login_;
@@ -51,6 +54,7 @@ private:
     QPushButton* telemetry_;
     QPushButton* subscribe_;
     QPushButton* export_;
+    QPushButton* tasks_;
     QString sessionToken_;
     QFutureWatcher<CapabilityResult> watcher_;
     QFutureWatcher<LoginResult> loginWatcher_;
@@ -58,6 +62,7 @@ private:
     QFutureWatcher<TelemetryResult> telemetryWatcher_;
     QFutureWatcher<SubscriptionResult> subscriptionWatcher_;
     QFutureWatcher<ExportResult> exportWatcher_;
+    QFutureWatcher<TaskListResult> taskWatcher_;
     QTimer* subscriptionTimer_;
 };
 }
