@@ -66,7 +66,8 @@ int main(int argc,char** argv) {
         const std::string tokens[]{adminToken,op.session_token(),viewer.session_token(),""};
         for(int role=0;role<4;++role) {
             const auto& token=tokens[role];const auto readCode=role==3?Code::UNAUTHENTICATED:Code::UNIMPLEMENTED;
-            const auto operateCode=role==3?Code::UNAUTHENTICATED:role==2?Code::PERMISSION_DENIED:Code::UNIMPLEMENTED;
+            const auto alarmReadCode=role==3?Code::UNAUTHENTICATED:Code::OK;
+            const auto alarmOperateCode=role==3?Code::UNAUTHENTICATED:role==2?Code::PERMISSION_DENIED:Code::INVALID_ARGUMENT;
             const auto adminCode=role==3?Code::UNAUTHENTICATED:role==0?Code::UNIMPLEMENTED:Code::PERMISSION_DENIED;
             {v1::ListRobotsRequest request;v1::ListRobotsResponse reply;RPC(robots,ListRobots,request,reply,token,role==3?Code::UNAUTHENTICATED:Code::OK);}
             {v1::GetRobotSnapshotRequest request;v1::RobotSnapshot reply;RPC(robots,GetRobotSnapshot,request,reply,token,role==3?Code::UNAUTHENTICATED:Code::INVALID_ARGUMENT);}
@@ -80,8 +81,8 @@ int main(int argc,char** argv) {
             {v1::GetTaskRequest request;v1::TaskSnapshot reply;RPC(tasks,GetTask,request,reply,token,role==3?Code::UNAUTHENTICATED:Code::INVALID_ARGUMENT);}
             {v1::ListTasksRequest request;v1::ListTasksResponse reply;RPC(tasks,ListTasks,request,reply,token,role==3?Code::UNAUTHENTICATED:Code::OK);}
             {v1::GetCommandResultRequest request;v1::GetCommandResultResponse reply;RPC(tasks,GetCommandResult,request,reply,token,role==3?Code::UNAUTHENTICATED:Code::INVALID_ARGUMENT);}
-            {v1::ListAlarmsRequest request;v1::ListAlarmsResponse reply;RPC(alarms,ListAlarms,request,reply,token,readCode);}
-            {v1::AcknowledgeAlarmRequest request;v1::AcknowledgeAlarmResponse reply;RPC(alarms,AcknowledgeAlarm,request,reply,token,operateCode);}
+            {v1::ListAlarmsRequest request;v1::ListAlarmsResponse reply;RPC(alarms,ListAlarms,request,reply,token,alarmReadCode);}
+            {v1::AcknowledgeAlarmRequest request;v1::AcknowledgeAlarmResponse reply;RPC(alarms,AcknowledgeAlarm,request,reply,token,alarmOperateCode);}
             {v1::QueryEventsRequest request;v1::QueryEventsResponse reply;RPC(history,QueryEvents,request,reply,token,role==3?Code::UNAUTHENTICATED:Code::OK);}
             {v1::QueryTelemetryRequest request;v1::QueryTelemetryResponse reply;RPC(history,QueryTelemetry,request,reply,token,readCode);}
             {v1::QueryAuditRequest request;v1::QueryAuditResponse reply;RPC(history,QueryAudit,request,reply,token,role==3?Code::UNAUTHENTICATED:Code::OK);}

@@ -11,6 +11,10 @@ grpc::Status authenticated(grpc::ServerContext* context,Reply* reply,Work work,c
         return grpc::Status::OK;
     }catch(...){return finishAuth(context,unexpected());}
 }
+template<class Reply,class Work>
+grpc::Status alarmAuthenticated(grpc::ServerContext* context,Reply* reply,Work work,const std::string& requestId={}) {
+    try {RpcIdentity identity;const auto parsed=identityFromContext(context,&identity);if(!parsed.ok())return finishAuth(context,parsed);const auto result=work(identity);if(!result.ok())return finishAuth(context,result,requestId);if(!reply->ParseFromArray(result.payload.constData(),int(result.payload.size())))return finishAuth(context,unexpected());return grpc::Status::OK;}catch(...){return finishAuth(context,unexpected());}
+}
 }
 grpc::Status guardedUnavailable(AuthManager& auth,grpc::ServerContext* context,const char* method) {
     v1::Empty ignored;
@@ -41,4 +45,6 @@ grpc::Status UserService::CreateUser(grpc::ServerContext* context,const v1::Crea
 grpc::Status UserService::UpdateUser(grpc::ServerContext* context,const v1::UpdateUserRequest* request,v1::UpdateUserResponse* reply) {
     return authenticated(context,reply,[&](const RpcIdentity& identity){return auth_.updateUser(identity,*request);},request->context().request_id());
 }
+grpc::Status ProtectedAlarmService::ListAlarms(grpc::ServerContext* context,const v1::ListAlarmsRequest* request,v1::ListAlarmsResponse* reply){return alarmAuthenticated(context,reply,[&](const RpcIdentity& id){return catalog_.list(id,*request);});}
+grpc::Status ProtectedAlarmService::AcknowledgeAlarm(grpc::ServerContext* context,const v1::AcknowledgeAlarmRequest* request,v1::AcknowledgeAlarmResponse* reply){return alarmAuthenticated(context,reply,[&](const RpcIdentity& id){return catalog_.acknowledge(id,*request);},request->context().request_id());}
 }

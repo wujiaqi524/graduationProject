@@ -1,5 +1,6 @@
 #pragma once
 #include "server/auth_manager.h"
+#include "server/alarm_catalog.h"
 #include "palletizing/v1/management.grpc.pb.h"
 namespace palletizing {
 grpc::Status guardedUnavailable(AuthManager&,grpc::ServerContext*,const char* fullMethod);
@@ -21,10 +22,10 @@ private: AuthManager& auth_;
 };
 class ProtectedAlarmService final : public v1::AlarmService::Service {
 public:
-    explicit ProtectedAlarmService(AuthManager& auth):auth_(auth){}
-    grpc::Status ListAlarms(grpc::ServerContext* context,const v1::ListAlarmsRequest*,v1::ListAlarmsResponse*) override {return guardedUnavailable(auth_,context,"/palletizing.v1.AlarmService/ListAlarms");}
-    grpc::Status AcknowledgeAlarm(grpc::ServerContext* context,const v1::AcknowledgeAlarmRequest*,v1::AcknowledgeAlarmResponse*) override {return guardedUnavailable(auth_,context,"/palletizing.v1.AlarmService/AcknowledgeAlarm");}
-private: AuthManager& auth_;
+    ProtectedAlarmService(AuthManager& auth,AlarmCatalog& catalog):auth_(auth),catalog_(catalog){}
+    grpc::Status ListAlarms(grpc::ServerContext*,const v1::ListAlarmsRequest*,v1::ListAlarmsResponse*) override;
+    grpc::Status AcknowledgeAlarm(grpc::ServerContext*,const v1::AcknowledgeAlarmRequest*,v1::AcknowledgeAlarmResponse*) override;
+private: AuthManager& auth_; AlarmCatalog& catalog_;
 };
 class ProtectedSimulatorService final : public v1::SimulatorService::Service {
 public:

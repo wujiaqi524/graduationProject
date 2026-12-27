@@ -123,7 +123,8 @@ int main(int argc, char** argv) {
     if(!simulated.ok())return fail("SIMULATION_FAILURE",simulated.message,3);
     palletizing::RobotService service(authentication,catalog,simulation);
     palletizing::TaskService taskService(taskCatalog,authentication);
-    palletizing::ProtectedAlarmService alarmService(authentication);
+    palletizing::AlarmCatalog alarmCatalog(authentication);
+    palletizing::ProtectedAlarmService alarmService(authentication,alarmCatalog);
     palletizing::HistoryCatalog historyCatalog(authentication);
     palletizing::HistoryService historyService(historyCatalog,authentication);
     palletizing::ProtectedSimulatorService simulatorService(authentication);
