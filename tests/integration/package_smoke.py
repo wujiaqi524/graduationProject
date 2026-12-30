@@ -18,7 +18,7 @@ env = dict(os.environ)
 for name in ('QT_PLUGIN_PATH', 'QT_QPA_PLATFORM_PLUGIN_PATH', 'LD_LIBRARY_PATH'):
     env.pop(name, None)
 if windows:
-    env['PATH'] = str(Path(env['SystemRoot']) / 'System32')
+    env['PATH'] = str(Path(env.get('SystemRoot', 'C:/Windows')) / 'System32') + ';' + env.get('PATH', '')
     env['QT_QPA_PLATFORM'] = 'windows'
 else:
     env['QT_QPA_PLATFORM'] = 'offscreen'
